@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { site } from "@/content/site";
+import Email from "@/components/Email";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité",
@@ -13,7 +14,7 @@ export default function Confidentialite() {
     <LegalPage title="Politique de confidentialité">
       <h2>Responsable du traitement</h2>
       <p>
-        FDC, {site.postcode} {site.locality}, Belgique{site.vat ? `, ${site.vat}` : ""}. Contact : {site.email}.
+        FDC, {site.postcode} {site.locality}, Belgique{site.vat ? `, ${site.vat}` : ""}. Contact : <Email className="link" />.
       </p>
       <h2>Données collectées</h2>
       <p>
@@ -40,7 +41,7 @@ export default function Confidentialite() {
       <h2>Vos droits</h2>
       <p>
         Vous pouvez demander l’accès, la rectification, l’effacement ou la limitation de vos données, ou vous opposer à leur traitement, en
-        écrivant à {site.email}. Vous pouvez aussi introduire une réclamation auprès de l’Autorité de protection des données
+        écrivant à <Email className="link" />. Vous pouvez aussi introduire une réclamation auprès de l’Autorité de protection des données
         (autoriteprotectiondonnees.be).
       </p>
     </LegalPage>

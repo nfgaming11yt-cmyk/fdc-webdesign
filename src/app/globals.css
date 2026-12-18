@@ -180,7 +180,7 @@ body {
 
 /* ── Home intro: the page inside a laptop, scroll to zoom in ───────────
    Driven by CSS vars set from DeviceIntro.tsx: --p (progress 0→1),
-   --e (eased), --tilt, --c (page offset once zoomed), --s0, --ty0.
+   --e (eased), --c (page offset once zoomed), --s0, --ty0.
    Default (no JS, reduced motion): the device parts are hidden, the hero is flat. */
 .intro-shapes,
 .intro-lead,
@@ -194,7 +194,6 @@ body {
   .intro[data-ready] {
     --p: 0;
     --e: 0;
-    --tilt: 0;
     --c: 0px;
     --s0: 0.6;
     --ty0: 30svh;
@@ -203,7 +202,9 @@ body {
   .intro[data-ready] .intro-stage {
     position: sticky;
     top: 0;
+    height: 100vh;
     height: 100svh;
+    overflow: hidden;
     overflow: clip;
   }
   .intro[data-ready] :is(.intro-shapes, .intro-lead, .intro-bezel, .intro-base, .intro-nav) {
@@ -213,7 +214,7 @@ body {
   /* Intro line above the device, gone in the first third of the zoom */
   .intro[data-ready] .intro-lead {
     position: absolute;
-    inset: max(20px, 5svh) 0 auto;
+    inset: max(20px, 5vh) 0 auto;
     opacity: calc(1 - var(--p) * 3.2);
     translate: 0 calc(var(--p) * -60px);
   }
@@ -241,18 +242,17 @@ body {
   .intro[data-ready] .intro-device {
     position: absolute;
     inset: 0 0 auto;
+    height: 100vh;
     height: 100svh;
     transform-origin: 50% 0;
     transform: translateY(calc(var(--ty0) * (1 - var(--e))))
       scale(calc(var(--s0) + (1 - var(--s0)) * var(--e)));
-    perspective: 2400px;
     will-change: transform;
   }
+  /* Flat on purpose: 3D tilt + rounded clipped content renders badly in Safari. */
   .intro[data-ready] .intro-lid {
     position: relative;
     height: 100%;
-    transform-origin: 50% 100%;
-    transform: rotateX(calc((1 - var(--tilt)) * 12deg));
   }
   .intro-bezel {
     position: absolute;
@@ -263,6 +263,7 @@ body {
   .intro[data-ready] .intro-screen {
     position: relative;
     height: 100%;
+    overflow: hidden;
     overflow: clip;
     background: var(--paper);
     border-radius: calc(16px * (1 - var(--e)));
@@ -311,7 +312,6 @@ body {
     .intro-bezel { inset: -12px; border-radius: 48px; }
     .intro[data-ready] .intro-screen { border-radius: calc(38px * (1 - var(--e))); }
     .intro[data-ready] .intro-base { display: none; }
-    .intro[data-ready] .intro-lid { transform: none; }
     .shape-a { width: 44px; height: 44px; border-radius: 14px; left: 3%; top: 62%; }
     .shape-b { width: 90px; height: 36px; right: -4%; top: 40%; }
     .shape-c, .shape-e { display: none; }

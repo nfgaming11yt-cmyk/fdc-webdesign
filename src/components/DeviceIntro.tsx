@@ -55,7 +55,6 @@ export default function DeviceIntro({ children }: { children: React.ReactNode })
       const e = ease(p);
       section.style.setProperty("--p", p.toFixed(4));
       section.style.setProperty("--e", e.toFixed(4));
-      section.style.setProperty("--tilt", clamp(p / 0.65).toFixed(4));
       section.style.setProperty("--c", `${-Math.round(clamp(y - zoom, 0, rest))}px`);
       section.dataset.state = p >= 1 ? "in" : "out";
     };

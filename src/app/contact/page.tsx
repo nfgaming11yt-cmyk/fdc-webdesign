@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import { site } from "@/content/site";
+import Email from "@/components/Email";
 
 export const metadata: Metadata = {
   title: "Contact — votre maquette gratuite en 72 h",
@@ -32,7 +33,7 @@ export default function Contact() {
           <dl className="mt-10 grid gap-5 sm:grid-cols-2">
             <div>
               <dt className="text-[14px] font-semibold text-steel">E-mail</dt>
-              <dd className="mt-1"><a href={`mailto:${site.email}`} className="link">{site.email}</a></dd>
+              <dd className="mt-1"><Email className="link" /></dd>
             </div>
             <div>
               <dt className="text-[14px] font-semibold text-steel">Téléphone</dt>

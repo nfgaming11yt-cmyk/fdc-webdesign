@@ -146,7 +146,7 @@ One family: **Figtree** (Google Fonts, SIL Open Font License, free for commercia
 
 ### Motion
 
-One orchestrated moment only, on the home page: the site is first shown inside a laptop (a phone on mobile), drawn flat in Encre with a Filet base, surrounded by a few floating soft shapes in the brand colours. Scrolling zooms into the screen until it becomes the page. Inside it, the hero's three panels settle in one after the other (a short rise and fade). The device is the only place where depth (a slight lid tilt) is allowed. Everything else is still, apart from feedback on what the user does (pricing toggle, form sent). All motion is disabled under `prefers-reduced-motion`.
+One orchestrated moment only, on the home page: the site is first shown inside a laptop (a phone on mobile), drawn flat in Encre with a Filet base, surrounded by a few floating soft shapes in the brand colours. Scrolling zooms into the screen until it becomes the page. Inside it, the hero's three panels settle in one after the other (a short rise and fade). The device stays flat (no 3D tilt). Everything else is still, apart from feedback on what the user does (pricing toggle, form sent). All motion is disabled under `prefers-reduced-motion`.
 
 ---
 

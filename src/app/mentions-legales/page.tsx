@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { site } from "@/content/site";
+import Email from "@/components/Email";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
@@ -19,7 +20,7 @@ export default function MentionsLegales() {
         <br />
         Numéro d’entreprise / TVA : {site.vat ?? "en cours d’attribution"}
         <br />
-        E-mail : {site.email} · Téléphone : {site.phone}
+        E-mail : <Email className="link" /> · Téléphone : {site.phone}
       </p>
       <h2>Hébergement</h2>
       <p>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { legalLinks, nav, site } from "@/content/site";
 import Logo from "./Logo";
+import Email from "@/components/Email";
 
 export default function Footer() {
   return (
@@ -30,7 +31,7 @@ export default function Footer() {
             ))}
           </FooterCol>
           <FooterCol title="Contact">
-            <li><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></li>
+            <li><Email className="hover:text-white" /></li>
             <li><a href={site.phoneHref} className="hover:text-white">{site.phone}</a></li>
             <li>{site.locality}, {site.region}</li>
           </FooterCol>
