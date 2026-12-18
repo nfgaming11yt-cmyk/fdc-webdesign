@@ -1,82 +1,84 @@
 @import "tailwindcss";
 
-/* ── Design tokens: "Orbite" (Direction D) ─────────────────────────── */
+/* ── Design tokens: "Carré doux" (FDC brand, 2027) ─────────────────────
+   Soft, rounded, still on the 12-column grid. Source of truth: brand/BRAND.md */
 :root {
-  --ink: #0e0f12;
-  --paper: #f3f3ef;
-  --white: #ffffff;
-  --mist: #a7a8a3;
-  --steel: #55575c;
-  --graphite: #44464b;
-  --line: #deded8;
-  --blue: #2b4bff;
-  --volt: #c6f432;
-  --on-ink: #b9bab4;
-  --on-ink-dim: #8a8c91;
+  --ink: #1d1d1f;         /* Encre: text, dark panels */
+  --paper: #faf9f7;       /* Lait: page background */
+  --white: #ffffff;       /* cards, fields */
+  --sand: #f1efea;        /* Sable: soft neutral panels */
+  --blush: #fce9e6;       /* Rose pâle: soft red panels, never under red text */
+  --signal: #d2352b;      /* Rouge tomate, ≈ RAL 3028: symbol, primary buttons (white text 4.9:1) */
+  --signal-dark: #b02a21; /* hover / pressed */
+  --steel: #5f5e5b;       /* secondary text on paper/sand/blush (≥ 5.5:1) */
+  --rule: #e7e4df;        /* soft dividers */
+  --on-ink: #c9c7c3;      /* secondary text on ink */
 }
 
 @theme inline {
   --color-ink: var(--ink);
   --color-paper: var(--paper);
   --color-white: var(--white);
-  --color-mist: var(--mist);
+  --color-sand: var(--sand);
+  --color-blush: var(--blush);
+  --color-signal: var(--signal);
+  --color-signal-dark: var(--signal-dark);
   --color-steel: var(--steel);
-  --color-graphite: var(--graphite);
-  --color-line: var(--line);
-  --color-blue: var(--blue);
-  --color-volt: var(--volt);
+  --color-rule: var(--rule);
   --color-on-ink: var(--on-ink);
-  --color-on-ink-dim: var(--on-ink-dim);
-  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --radius-soft: 28px;
+  --radius-card: 20px;
 }
 
 html {
   background: var(--paper);
-  scroll-behavior: smooth;
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--volt);
+  background: var(--blush);
   color: var(--ink);
 }
 
+/* Soft but clearly visible focus ring; follows the element's radius. */
 :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 .on-ink :focus-visible,
-.on-ink:focus-visible {
-  outline-color: var(--volt);
+.on-signal :focus-visible {
+  outline-color: var(--white);
 }
 
-/* ── Typography helpers ────────────────────────────────────────────── */
+/* Component classes sit in a layer so Tailwind utilities can override them. */
+@layer components {
+/* ── Typography: Figtree, one family ─────────────────────────────── */
 .display {
-  font-weight: 400;
-  letter-spacing: -0.045em;
-  line-height: 0.98;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
 }
-.label {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.title {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
 }
 
 .container-x {
   width: 100%;
   max-width: 1280px;
   margin-inline: auto;
-  padding-inline: 16px;
+  padding-inline: 20px;
 }
 @media (min-width: 640px) {
   .container-x {
@@ -84,248 +86,283 @@ body {
   }
 }
 
-/* Decorative rings */
-.ring-deco {
-  position: absolute;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  pointer-events: none;
+.panel {
+  border-radius: var(--radius-soft);
 }
-.on-ink .ring-deco {
-  border-color: rgba(255, 255, 255, 0.09);
+.card {
+  border-radius: var(--radius-card);
 }
 
-/* ── Hero orbit ────────────────────────────────────────────────────── */
-.orbit {
-  --size: 760px;
-  position: relative;
-  width: var(--size);
-  height: var(--size);
-  flex: none;
-}
-.orbit-wrap {
-  height: 760px;
-  display: flex;
+/* ── Buttons: soft pills ──────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
   justify-content: center;
-  overflow: hidden;
-}
-@media (max-width: 800px) {
-  .orbit-wrap {
-    height: 400px;
-  }
-  .orbit {
-    transform: scale(0.5);
-    transform-origin: top center;
-  }
-}
-.orbit-dial {
-  position: absolute;
-  inset: 40px;
-  border-radius: 50%;
-  background: repeating-conic-gradient(from 0deg, var(--steel) 0deg 0.35deg, transparent 0.35deg 6deg);
-  -webkit-mask: radial-gradient(circle, transparent 0 calc(50% - 14px), #000 calc(50% - 13px) 50%, transparent calc(50% + 1px));
-  mask: radial-gradient(circle, transparent 0 calc(50% - 14px), #000 calc(50% - 13px) 50%, transparent calc(50% + 1px));
-  opacity: 0.55;
-  animation: spin 120s linear infinite reverse;
-}
-.orbit-track {
-  position: absolute;
-  inset: 0;
-  animation: spin 70s linear infinite;
-}
-.orbit-item {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 0;
-  height: 0;
-  transform: rotate(var(--a)) translateY(-300px) rotate(calc(-1 * var(--a)));
-}
-.orbit-card {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  animation: spin 70s linear infinite reverse;
-}
-@keyframes spin {
-  to {
-    rotate: 360deg;
-  }
-}
-
-/* Skeleton bars in the centre browser */
-.skel {
-  height: 10px;
+  padding-inline: 26px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #ebebe6 0%, #f7f7f4 40%, #ebebe6 80%);
-  background-size: 200% 100%;
-  transform-origin: left center;
-  animation:
-    grow 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both,
-    shimmer 2.2s linear infinite;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 160ms, color 160ms, box-shadow 160ms;
 }
-@keyframes grow {
-  from {
-    transform: scaleX(0);
-  }
+.btn-signal {
+  background: var(--signal);
+  color: var(--white);
 }
-@keyframes shimmer {
-  to {
-    background-position: -200% 0;
-  }
+.btn-signal:hover {
+  background: var(--signal-dark);
 }
-
-/* ── Pulse dot ─────────────────────────────────────────────────────── */
-.pulse-dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--volt);
-  box-shadow: 0 0 0 1px rgba(14, 15, 18, 0.25);
+.btn-ink {
+  background: var(--ink);
+  color: var(--white);
 }
-.pulse-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--volt);
-  animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+.btn-ink:hover {
+  background: var(--signal);
 }
-@keyframes ping {
-  75%,
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
-
-/* ── Marquee ───────────────────────────────────────────────────────── */
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* ── Scroll reveal & stagger ──────────────────────────────────────── */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--d, 0ms);
-}
-.js .reveal.is-in {
-  opacity: 1;
-  transform: none;
-}
-
-.rise {
-  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: var(--d, 0ms);
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-}
-.lift {
-  transition:
-    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 0.35s ease;
-}
-.lift:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 48px -28px rgba(14, 15, 18, 0.35);
-}
-
-/* ── Radar ─────────────────────────────────────────────────────────── */
-.radar-sweep {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, rgba(43, 75, 255, 0.28), rgba(43, 75, 255, 0) 70deg, transparent 360deg);
-  animation: spin 6s linear infinite;
-}
-.radar-ping {
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  border: 1.5px solid var(--blue);
-  animation: radar-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-@keyframes radar-ping {
-  from {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  to {
-    transform: scale(5);
-    opacity: 0;
-  }
-}
-
-/* ── Contact success ───────────────────────────────────────────────── */
-.pop {
-  animation: pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both;
-}
-@keyframes pop {
-  from {
-    opacity: 0;
-    transform: scale(0.92) translateY(8px);
-  }
-}
-
-/* FAQ */
-details > summary {
-  list-style: none;
-  cursor: pointer;
-}
-details > summary::-webkit-details-marker {
-  display: none;
-}
-details[open] .faq-plus {
-  transform: rotate(45deg);
-}
-
-/* Legal pages prose */
-.prose-legal h2 {
-  font-size: 1.5rem;
-  letter-spacing: -0.02em;
-  margin-top: 2.5rem;
-  margin-bottom: 0.75rem;
+.btn-white {
+  background: var(--white);
   color: var(--ink);
 }
-.prose-legal p,
-.prose-legal li {
-  color: var(--graphite);
-  line-height: 1.65;
-  margin-bottom: 0.75rem;
+.btn-white:hover {
+  background: var(--blush);
 }
-.prose-legal ul {
-  list-style: disc;
-  padding-left: 1.25rem;
+.btn-line {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 22%, transparent);
+  color: var(--ink);
+}
+.btn-line:hover {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
 }
 
-/* ── Reduced motion: disable everything ───────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 5px;
+}
+.link:hover {
+  text-decoration-color: var(--signal);
+}
+}
+
+/* ── The one motion moment: the home hero settles in, panel by panel ── */
+@keyframes settle {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+}
+@keyframes show {
+  from { opacity: 0; }
+}
+.build-x {
+  animation: settle 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.build-y {
+  animation: settle 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 140ms both;
+}
+.build-block {
+  animation: settle 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 280ms both;
+}
+.build-content {
+  animation: show 500ms ease-out 420ms both;
+}
+
+/* Contact success state */
+@keyframes pop {
+  from { transform: scale(0.96); opacity: 0; }
+}
+.stamp {
+  animation: pop 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Pricing toggle swap */
+.swap {
+  animation: show 220ms ease-out both;
+}
+
+/* ── Home intro: the page inside a laptop, scroll to zoom in ───────────
+   Driven by CSS vars set from DeviceIntro.tsx: --p (progress 0→1),
+   --e (eased), --tilt, --c (page offset once zoomed), --s0, --ty0.
+   Default (no JS, reduced motion): the device parts are hidden, the hero is flat. */
+.intro-shapes,
+.intro-lead,
+.intro-bezel,
+.intro-base,
+.intro-nav {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro[data-ready] {
+    --p: 0;
+    --e: 0;
+    --tilt: 0;
+    --c: 0px;
+    --s0: 0.6;
+    --ty0: 30svh;
+    position: relative;
   }
+  .intro[data-ready] .intro-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+  }
+  .intro[data-ready] :is(.intro-shapes, .intro-lead, .intro-bezel, .intro-base, .intro-nav) {
+    display: block;
+  }
+
+  /* Intro line above the device, gone in the first third of the zoom */
+  .intro[data-ready] .intro-lead {
+    position: absolute;
+    inset: max(20px, 5svh) 0 auto;
+    opacity: calc(1 - var(--p) * 3.2);
+    translate: 0 calc(var(--p) * -60px);
+  }
+  .intro-cue {
+    position: relative;
+    width: 16px;
+    height: 24px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  .intro-cue::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 5px;
+    width: 4px;
+    height: 6px;
+    margin-left: -2px;
+    border-radius: 999px;
+    background: var(--signal);
+    animation: cue 1.6s ease-in-out infinite;
+  }
+
+  /* The device: full-viewport screen, scaled down at first */
+  .intro[data-ready] .intro-device {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100svh;
+    transform-origin: 50% 0;
+    transform: translateY(calc(var(--ty0) * (1 - var(--e))))
+      scale(calc(var(--s0) + (1 - var(--s0)) * var(--e)));
+    perspective: 2400px;
+    will-change: transform;
+  }
+  .intro[data-ready] .intro-lid {
+    position: relative;
+    height: 100%;
+    transform-origin: 50% 100%;
+    transform: rotateX(calc((1 - var(--tilt)) * 12deg));
+  }
+  .intro-bezel {
+    position: absolute;
+    inset: -18px;
+    border-radius: 40px;
+    background: var(--ink);
+  }
+  .intro[data-ready] .intro-screen {
+    position: relative;
+    height: 100%;
+    overflow: clip;
+    background: var(--paper);
+    border-radius: calc(16px * (1 - var(--e)));
+  }
+  .intro[data-ready] .intro-page {
+    transform: translateY(var(--c));
+  }
+  .intro-base {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    top: calc(100% + 18px);
+    height: 40px;
+    border-radius: 6px 6px 40px 40px;
+    background: var(--rule);
+    opacity: calc(1 - var(--e) * 1.8);
+  }
+  .intro-notch {
+    display: block;
+    width: 15%;
+    height: 12px;
+    margin-inline: auto;
+    border-radius: 0 0 12px 12px;
+    background: color-mix(in srgb, var(--ink) 12%, var(--rule));
+  }
+
+  /* Floating soft shapes, behind the device: drift up with scroll, idle float */
+  .intro-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: calc(1 - var(--e) * 1.5);
+  }
+  .shape {
+    position: absolute;
+    display: block;
+    animation: float 7s ease-in-out infinite;
+  }
+  .shape-a { left: 6%; top: 50%; width: 72px; height: 72px; border-radius: 22px; background: var(--signal); rotate: -8deg; translate: 0 calc(var(--p) * -220px); }
+  .shape-b { right: 6%; top: 24%; width: 150px; height: 58px; border-radius: 999px; background: var(--blush); translate: 0 calc(var(--p) * -140px); animation-delay: -2s; }
+  .shape-c { left: 12%; top: 22%; width: 96px; height: 96px; border-radius: 999px; background: var(--sand); translate: 0 calc(var(--p) * -100px); animation-delay: -4s; }
+  .shape-d { right: 12%; top: 72%; width: 30px; height: 30px; border-radius: 9px; background: var(--ink); rotate: 12deg; translate: 0 calc(var(--p) * -260px); animation-delay: -1s; }
+  .shape-e { left: 3%; top: 80%; width: 48px; height: 48px; border-radius: 14px; background: var(--blush); translate: 0 calc(var(--p) * -180px); animation-delay: -5s; }
+
+  @media (max-width: 639px) {
+    .intro-bezel { inset: -12px; border-radius: 48px; }
+    .intro[data-ready] .intro-screen { border-radius: calc(38px * (1 - var(--e))); }
+    .intro[data-ready] .intro-base { display: none; }
+    .intro[data-ready] .intro-lid { transform: none; }
+    .shape-a { width: 44px; height: 44px; border-radius: 14px; left: 3%; top: 62%; }
+    .shape-b { width: 90px; height: 36px; right: -4%; top: 40%; }
+    .shape-c, .shape-e { display: none; }
+    .shape-d { right: 4%; top: 86%; }
+  }
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+@keyframes cue {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation: none !important;
     transition: none !important;
   }
-  .js .reveal {
-    opacity: 1;
-    transform: none;
-  }
+}
+
+/* ── FAQ ───────────────────────────────────────────────────────────── */
+details > summary {
+  cursor: pointer;
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-sign {
+  transform: rotate(45deg);
+}
+
+/* ── Legal pages ───────────────────────────────────────────────────── */
+.prose-legal h2 {
+  margin-top: 2.5rem;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.prose-legal p,
+.prose-legal li {
+  margin-top: 0.75rem;
+  color: var(--steel);
+  line-height: 1.7;
+}
+.prose-legal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
 }

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+  FDC e-mail layout. Table-based with inline styles so it survives Gmail, Outlook and Apple Mail.
+  Replace {{...}} per e-mail and [DOMAINE] once. Images are loaded from the live site:
+  public/brand/fdc-logo-petit-couleur.png must be deployed first.
+  Figtree is not available in most mail clients: Arial is the intended fallback.
+-->
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>{{objet}}</title>
+</head>
+<body style="margin:0;padding:0;background:#FAF9F7;">
+<!-- Preheader: shown next to the subject in the inbox -->
+<div style="display:none;max-height:0;overflow:hidden;">{{aperçu, 1 phrase}}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#FAF9F7;">
+  <tr>
+    <td align="left" style="padding:32px 16px;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #E7E4DF;border-radius:20px;">
+        <!-- Header: logo on the left -->
+        <tr>
+          <td style="padding:24px 32px 20px 32px;border-bottom:1px solid #E7E4DF;">
+            <a href="https://[DOMAINE]/" style="text-decoration:none;">
+              <img src="https://[DOMAINE]/brand/fdc-logo-petit-couleur.png" width="100" height="30" alt="FDC" style="display:block;border:0;width:100px;height:30px;">
+            </a>
+          </td>
+        </tr>
+        <!-- Title -->
+        <tr>
+          <td style="padding:32px 32px 0 32px;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:30px;line-height:36px;font-weight:650;color:#1D1D1F;letter-spacing:-0.8px;">
+            {{titre court, ex. Votre maquette est prête.}}
+          </td>
+        </tr>
+        <!-- Body -->
+        <tr>
+          <td style="padding:20px 32px 0 32px;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:16px;line-height:25px;color:#1D1D1F;">
+            <p style="margin:0 0 16px 0;">Bonjour {{prénom}},</p>
+            <p style="margin:0 0 16px 0;">{{paragraphe}}</p>
+            <p style="margin:0 0 16px 0;">{{paragraphe}}</p>
+          </td>
+        </tr>
+        <!-- Button: pill, Rouge tomate -->
+        <tr>
+          <td style="padding:8px 32px 32px 32px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td bgcolor="#D2352B" style="background:#D2352B;border-radius:999px;">
+                  <a href="{{lien}}" style="display:inline-block;padding:16px 26px;border-radius:999px;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:16px;font-weight:600;color:#FFFFFF;text-decoration:none;">{{Voir ma maquette}}</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <!-- Signature -->
+        <tr>
+          <td style="padding:20px 32px 28px 32px;border-top:1px solid #E7E4DF;font-family:Figtree,Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#5F5E5B;">
+            <strong style="color:#1D1D1F;">Filip [NOM]</strong><br>
+            FDC, studio web à Wavre<br>
+            [TÉLÉPHONE] · <a href="https://[DOMAINE]/" style="color:#1D1D1F;">[DOMAINE]</a>
+          </td>
+        </tr>
+      </table>
+      <!-- Legal line -->
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin:0 auto;">
+        <tr>
+          <td style="padding:16px 2px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#5F5E5B;">
+            FDC · [ADRESSE], [CODE POSTAL] Wavre · TVA [BE0XXX.XXX.XXX]<br>
+            {{Pour les e-mails de prospection uniquement : Répondez « stop » pour ne plus recevoir de message.}}
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité",
-  description: "Comment FDC Webdesign traite les données envoyées via le formulaire de contact : finalité, sous-traitant, durée de conservation et vos droits (RGPD).",
+  description: "Comment FDC traite les données envoyées via le formulaire de contact : finalité, sous-traitant, durée de conservation et vos droits (RGPD).",
   alternates: { canonical: "/confidentialite/" },
 };
 
@@ -13,7 +13,7 @@ export default function Confidentialite() {
     <LegalPage title="Politique de confidentialité">
       <h2>Responsable du traitement</h2>
       <p>
-        FDC Webdesign, [adresse], {site.locality}, Belgique, {site.vat}. Contact : {site.email}.
+        FDC, [adresse], {site.locality}, Belgique, {site.vat}. Contact : {site.email}.
       </p>
       <h2>Données collectées</h2>
       <p>
@@ -27,7 +27,7 @@ export default function Confidentialite() {
       </p>
       <h2>Sous-traitant</h2>
       <p>
-        Les messages du formulaire transitent par Web3Forms, qui les transmet par e-mail à FDC Webdesign. [À préciser : localisation des
+        Les messages du formulaire transitent par Web3Forms, qui les transmet par e-mail à FDC. [À préciser : localisation des
         données et garanties de transfert.]
       </p>
       <h2>Durée de conservation</h2>

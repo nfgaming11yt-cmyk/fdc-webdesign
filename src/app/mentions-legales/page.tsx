@@ -4,7 +4,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Mentions légales",
-  description: "Mentions légales du site FDC Webdesign : éditeur, contact, numéro de TVA et hébergeur.",
+  description: "Mentions légales du site FDC : éditeur, contact, numéro de TVA et hébergeur.",
   alternates: { canonical: "/mentions-legales/" },
 };
 
@@ -13,7 +13,7 @@ export default function MentionsLegales() {
     <LegalPage title="Mentions légales">
       <h2>Éditeur du site</h2>
       <p>
-        FDC Webdesign, [forme juridique / nom de l’exploitant]
+        FDC, [forme juridique / nom de l’exploitant]
         <br />
         [Adresse complète], {site.locality}, Belgique
         <br />
@@ -27,7 +27,7 @@ export default function MentionsLegales() {
       </p>
       <h2>Propriété intellectuelle</h2>
       <p>
-        Les textes, visuels et le code de ce site sont la propriété de FDC Webdesign, sauf mention contraire. Les projets présentés dans la
+        Les textes, visuels et le code de ce site sont la propriété de FDC, sauf mention contraire. Les projets présentés dans la
         page Réalisations sont des démonstrations : les entreprises citées sont fictives.
       </p>
       <h2>Responsabilité</h2>
