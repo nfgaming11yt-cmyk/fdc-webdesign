@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<!--
+  Maquette FDC pour Nulle Part Ailleurs (Grand-Rue 9, Louvain-la-Neuve).
+  À montrer au restaurateur, NE PAS publier : les textes, prix et photos viennent de
+  resto-npa.com (relevés le 18 décembre 2026) et appartiennent au restaurant.
+  Photos chargées depuis leur site. Les [crochets] sont à confirmer avec eux.
+-->
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nulle Part Ailleurs · Restaurant marocain et français à Louvain-la-Neuve</title>
+<meta name="description" content="Couscous, tajines et menus de saison, Grand-Rue 9 à Louvain-la-Neuve. Ouvert 7 jours sur 7, midi et soir. Réservez en ligne ou au 010 45 13 27.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bordeaux: #6b1d2a;
+    --bordeaux-dark: #4e141e;
+    --safran: #c9772f;
+    --creme: #f7f0e5;
+    --sable: #ede2d1;
+    --encre: #2a1d1b;
+    --gris: #6a5d58;
+    --blanc: #fffdf9;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--creme); color: var(--encre); font: 17px/1.6 Inter, system-ui, sans-serif; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .serif { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 16px; border: 0; cursor: pointer; }
+  .btn-main { background: var(--bordeaux); color: #fff; }
+  .btn-main:hover { background: var(--bordeaux-dark); }
+  .btn-soft { background: var(--blanc); color: var(--encre); box-shadow: inset 0 0 0 1.5px rgba(42,29,27,.18); }
+  :focus-visible { outline: 2px solid var(--safran); outline-offset: 3px; }
+
+  .demo { background: var(--encre); color: #e9dfd2; font-size: 13px; text-align: center; padding: 8px 16px; }
+
+  header { position: sticky; top: 0; z-index: 10; background: rgba(247,240,229,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--sable); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+  .brand { text-decoration: none; line-height: 1.05; }
+  .brand b { display: block; font-family: Fraunces, Georgia, serif; font-size: 24px; color: var(--bordeaux); }
+  .brand span { font-size: 12px; color: var(--gris); letter-spacing: .02em; }
+  nav ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  nav a { display: block; padding: 10px 14px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 15px; }
+  nav a:hover { background: var(--sable); }
+  .bar .btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
+
+  .hero { position: relative; color: #fff; }
+  .hero img { width: 100%; height: min(78vh, 680px); object-fit: cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: rgba(30,12,14,.48); }
+  .hero .wrap { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 56px; }
+  .hero h1 { font-size: clamp(38px, 6vw, 76px); line-height: 1.02; margin: 0; max-width: 15ch; }
+  .hero p { font-size: 19px; max-width: 46ch; margin: 18px 0 28px; color: #f3e9dc; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .today { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; font-size: 15px; color: #f3e9dc; }
+  .today i { width: 9px; height: 9px; border-radius: 50%; background: #7fc48a; }
+
+  section { padding: 88px 0 0; }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 40px; margin-bottom: 36px; }
+  .head h2 { font-size: clamp(32px, 4vw, 50px); line-height: 1.05; margin: 0; max-width: 18ch; }
+  .head p { margin: 0; max-width: 40ch; color: var(--gris); }
+
+  .menus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .menu { background: var(--blanc); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; box-shadow: inset 0 0 0 1px var(--sable); }
+  .menu.feat { background: var(--bordeaux); color: #fff; box-shadow: none; }
+  .menu .tag { align-self: flex-start; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--sable); color: var(--encre); }
+  .menu.feat .tag { background: var(--safran); color: #fff; }
+  .menu h3 { font-size: 28px; margin: 18px 0 2px; }
+  .price { font-family: Fraunces, Georgia, serif; font-size: 44px; font-weight: 600; line-height: 1; margin: 14px 0 4px; }
+  .price small { font-family: Inter, sans-serif; font-size: 15px; font-weight: 500; opacity: .75; }
+  .menu .sub { font-size: 15px; opacity: .78; margin: 0 0 18px; }
+  .menu ul { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid rgba(42,29,27,.1); font-size: 15px; }
+  .menu.feat ul { border-color: rgba(255,255,255,.2); }
+  .menu li { padding: 6px 0; }
+  .menu li em { display: block; font-style: normal; font-size: 12px; text-transform: none; opacity: .6; margin-top: 8px; }
+
+  .carte { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .col { background: var(--blanc); border-radius: 22px; padding: 30px; box-shadow: inset 0 0 0 1px var(--sable); }
+  .col h3 { font-size: 26px; margin: 0 0 12px; color: var(--bordeaux); }
+  .dish { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 14px 0; border-top: 1px solid var(--sable); }
+  .dish:first-of-type { border-top: 0; }
+  .dish b { font-weight: 600; }
+  .dish span { color: var(--gris); font-size: 15px; grid-column: 1; }
+  .dish strong { grid-column: 2; grid-row: 1; font-variant-numeric: tabular-nums; }
+  .more { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .more a { font-size: 14px; padding: 8px 14px; border-radius: 999px; background: var(--sable); text-decoration: none; }
+
+  .gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 240px 240px; gap: 12px; }
+  .gallery figure { margin: 0; border-radius: 18px; overflow: hidden; background: var(--sable); }
+  .gallery figure:first-child { grid-row: span 2; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; }
+  .slot { display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; color: var(--gris); font-size: 14px; border: 2px dashed #d8c8b3; background: transparent !important; }
+
+  .book { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .form { background: var(--bordeaux); color: #fff; border-radius: 26px; padding: 34px; }
+  .form h2 { font-size: clamp(30px, 3.4vw, 44px); margin: 0 0 8px; line-height: 1.05; }
+  .form p { margin: 0 0 22px; color: #f1dfe2; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .fields .wide { grid-column: span 3; }
+  .fields .half { grid-column: span 3; }
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  input, select { width: 100%; min-height: 48px; border-radius: 14px; border: 0; padding: 0 14px; font: 16px Inter, sans-serif; color: var(--encre); background: var(--blanc); }
+  .form .btn { margin-top: 18px; width: 100%; background: var(--safran); color: #fff; }
+  .note { font-size: 13px; color: #f1dfe2; margin-top: 12px !important; }
+  .info { background: var(--blanc); border-radius: 26px; padding: 34px; box-shadow: inset 0 0 0 1px var(--sable); }
+  .info dl { margin: 0; display: grid; gap: 18px; }
+  .info dt { font-size: 13px; font-weight: 600; color: var(--gris); }
+  .info dd { margin: 2px 0 0; }
+  .hours { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .hours td { padding: 3px 0; }
+  .hours td:last-child { text-align: right; }
+  .map { margin-top: 20px; height: 150px; border-radius: 16px; }
+
+  footer { margin-top: 88px; background: var(--encre); color: #d9cdbf; font-size: 14px; padding: 36px 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 30px; }
+
+  .callbar { display: none; }
+
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .menus, .carte, .book { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 160px 160px; }
+    .gallery figure:first-child { grid-column: span 2; grid-row: auto; }
+    section { padding-top: 64px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 18px; }
+    .bar .btn { display: none; }
+    .hero img { height: 78vh; }
+    .hero .wrap { padding-bottom: 36px; }
+    .fields { grid-template-columns: 1fr 1fr; }
+    .fields .wide, .fields .half { grid-column: span 2; }
+    .callbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: sticky; bottom: 0; z-index: 10; padding: 10px 12px; background: rgba(247,240,229,.96); border-top: 1px solid var(--sable); }
+    .callbar .btn { min-height: 48px; }
+    footer { margin-top: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo">Maquette proposée par FDC, studio web à Wavre · non publiée · contenus repris de resto-npa.com le 18 décembre 2026</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><b>Nulle Part Ailleurs</b><span>Restaurant · Louvain-la-Neuve</span></a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#menus">Menus</a></li>
+        <li><a href="#carte">La carte</a></li>
+        <li><a href="#salle">La salle</a></li>
+        <li><a href="#infos">Infos</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-main" href="#reserver">Réserver une table</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <img src="https://www.resto-npa.com/img/gd_IMG_8537.JPEG" alt="La salle du restaurant Nulle Part Ailleurs, table ronde sous une lanterne">
+    <div class="wrap">
+      <h1 class="serif">Le Maroc et la France, à la même table.</h1>
+      <p>Couscous, tajines et menus de saison, au cœur de Louvain-la-Neuve. Ouvert 7 jours sur 7, midi et soir.</p>
+      <div class="ctas">
+        <a class="btn btn-main" href="#reserver">Réserver une table</a>
+        <a class="btn btn-soft" href="tel:+3210451327">Appeler le 010 45 13 27</a>
+      </div>
+      <span class="today"><i></i> Aujourd’hui : 12h – 14h30 et [18h ou 18h30] – 22h30</span>
+    </div>
+  </div>
+
+  <section id="menus">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="serif">Cette semaine à Nulle Part Ailleurs.</h2>
+        <p>Le lunch et le menu du marché changent au fil des saisons.</p>
+      </div>
+      <div class="menus">
+        <article class="menu feat">
+          <span class="tag">Du 14 au 19 décembre</span>
+          <h3 class="serif">Lunch</h3>
+          <p class="price">21&nbsp;€ <small>entrée + plat + café ou thé</small></p>
+          <p class="sub">Tous les midis, sauf dimanches et jours fériés. Plat seul : 15&nbsp;€.</p>
+          <ul>
+            <li>Brick de magret de canard fumé, chiffonnade de chicons</li>
+            <li>Pavé de bœuf irlandais, sauce bordelaise, frites</li>
+            <li>Duo de la mer, risotto au chou-fleur, curry Madras</li>
+          </ul>
+        </article>
+        <article class="menu">
+          <span class="tag">Du 18 au 31 décembre</span>
+          <h3 class="serif">Menu du marché</h3>
+          <p class="price">45&nbsp;€ <small>entrée + plat + dessert</small></p>
+          <p class="sub">Suggestion hors menu : pavé de biche, sauce grand veneur (30&nbsp;€).</p>
+          <ul>
+            <li>Croustillant de scampis, pointes d’asperges</li>
+            <li>Pavé de saumon rôti, sauce béarnaise</li>
+            <li>Mi-cuit au chocolat noir, glace vanille</li>
+          </ul>
+        </article>
+        <article class="menu">
+          <span class="tag">Toute l’année</span>
+          <h3 class="serif">Menu d’ailleurs</h3>
+          <p class="price">40&nbsp;€ <small>entrée + plat + dessert</small></p>
+          <p class="sub">Le voyage complet, du pastilla aux pâtisseries.</p>
+          <ul>
+            <li>Pastilla de poulet aux amandes et à la cannelle</li>
+            <li>Couscous ou tajine, viande au choix</li>
+            <li>Duo de pâtisseries orientales, nougat glacé</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="carte">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="serif">Nos plats d’ailleurs.</h2>
+        <p>Une sélection de la carte. Plats à emporter disponibles.</p>
+      </div>
+      <div class="carte">
+        <div class="col">
+          <h3 class="serif">Couscous</h3>
+          <div class="dish"><b>Couscous végétarien</b><strong>15,00&nbsp;€</strong><span>Légumes parfumés à la coriandre et au persil plat</span></div>
+          <div class="dish"><b>Couscous au choix</b><strong>24,00&nbsp;€</strong><span>Merguez, brochettes d’agneau, pilons de poulet, kefta ou scampis</span></div>
+          <div class="dish"><b>Couscous royal</b><strong>27,00&nbsp;€</strong><span>Agneau, merguez, kefta et poulet</span></div>
+          <div class="dish"><b>Couscous jarret d’agneau</b><strong>27,00&nbsp;€</strong><span>Raisins, oignons, pois chiches, cannelle</span></div>
+        </div>
+        <div class="col">
+          <h3 class="serif">Tajines</h3>
+          <div class="dish"><b>Tajine de poulet</b><strong>19,00&nbsp;€</strong><span>Olives, citrons confits, pommes grenailles</span></div>
+          <div class="dish"><b>Tajine kefta</b><strong>20,00&nbsp;€</strong><span>Raisins secs, paprika doux, coriandre</span></div>
+          <div class="dish"><b>Tajine de poissons et scampis</b><strong>25,00&nbsp;€</strong><span>Façon « charmoula »</span></div>
+          <div class="dish"><b>Tajine d’agneau</b><strong>27,00&nbsp;€</strong><span>Pruneaux, abricots confits, fruits secs</span></div>
+        </div>
+      </div>
+      <div class="more" aria-label="Toute la carte">
+        <a href="#carte">Entrées</a><a href="#carte">Viandes</a><a href="#carte">Poissons</a><a href="#carte">Salades</a><a href="#carte">Enfants</a><a href="#carte">Desserts</a><a href="#carte">À emporter</a><a href="#carte">Boissons</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="salle">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="serif">Une salle chaleureuse, au cœur de la Grand-Rue.</h2>
+        <p>Pour un lunch rapide, un dîner à deux ou une grande tablée.</p>
+      </div>
+      <div class="gallery">
+        <figure><img src="https://www.resto-npa.com/img/gd_IMG_8517.JPEG" alt="Vue d’ensemble de la salle" loading="lazy"></figure>
+        <figure><img src="https://www.resto-npa.com/img/gd_IMG_8526.JPEG" alt="Le bar" loading="lazy"></figure>
+        <figure class="slot">[Photo : un couscous royal, vu de dessus]</figure>
+        <figure class="slot">[Photo : un tajine à la sortie de cuisine]</figure>
+        <figure><img src="https://www.resto-npa.com/img/gd_IMG_8530.JPEG" alt="Table pour deux" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="reserver">
+    <div class="wrap book">
+      <form class="form" onsubmit="return false" aria-label="Réserver une table (démonstration)">
+        <h2 class="serif">Réserver une table.</h2>
+        <p>Choisissez votre moment et envoyez votre demande.</p>
+        <div class="fields">
+          <div><label for="d">Date</label><input id="d" type="date"></div>
+          <div><label for="h">Heure</label><select id="h"><option>12:00</option><option>12:30</option><option>13:00</option><option>19:00</option><option>19:30</option><option>20:00</option></select></div>
+          <div><label for="p">Personnes</label><select id="p"><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+          <div class="wide"><label for="n">Nom</label><input id="n" autocomplete="name"></div>
+          <div class="half"><label for="t">Téléphone</label><input id="t" type="tel" autocomplete="tel"></div>
+        </div>
+        <button class="btn" type="button">Envoyer la demande</button>
+        <p class="note">Une grande tablée ou une fête ? Appelez-nous au 010&nbsp;45&nbsp;13&nbsp;27.</p>
+      </form>
+
+      <div class="info" id="infos">
+        <dl>
+          <div><dt>Adresse</dt><dd>Grand-Rue 9, 1348 Louvain-la-Neuve<br><a href="#infos">Itinéraire →</a></dd></div>
+          <div><dt>Téléphone</dt><dd><a href="tel:+3210451327">010 45 13 27</a></dd></div>
+          <div><dt>E-mail</dt><dd>info@resto-npa.com</dd></div>
+          <div>
+            <dt>Horaires, 7 jours sur 7</dt>
+            <dd>
+              <table class="hours">
+                <tr><td>Midi</td><td>12h00 – 14h30</td></tr>
+                <tr><td>Soir, du dimanche au jeudi</td><td>[18h00 ou 18h30] – 22h30</td></tr>
+                <tr><td>Soir, vendredi et samedi</td><td>[18h00 ou 18h30] – 23h00</td></tr>
+              </table>
+            </dd>
+          </div>
+          <div><dt>Paiement</dt><dd>Visa, Mastercard, American Express</dd></div>
+        </dl>
+        <div class="map slot">[Carte Google Maps de la Grand-Rue]</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Nulle Part Ailleurs · SAIDHOLI SRL · TVA BE 0864.462.020</span>
+    <span>Site réalisé par FDC, studio web à Wavre</span>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-soft" href="tel:+3210451327">Appeler</a>
+  <a class="btn btn-main" href="#reserver">Réserver</a>
+</div>
+
+</body>
+</html>
