@@ -118,7 +118,7 @@ Comme convenu, voici le devis pour le site de {{entreprise}} (en pièce jointe).
 
 En résumé :
 - Formule {{Essentiel / Pro / Premium}} : {{prix}} €/mois
-- Création : {{590 €, une seule fois, sans engagement / 0 € avec la formule sans apport, engagement 12 mois}}
+- Création : {{270 €, une seule fois, sans engagement (Essentiel) / offerte, engagement 12 mois (Pro, Premium)}}
 - Mise en ligne : 14 jours après validation de la maquette
 
 Le devis est valable 30 jours. Pour l’accepter, il suffit de me le renvoyer signé avec la mention « Bon pour accord », ou de répondre « J’accepte le devis {{numéro_devis}} » à cet e-mail.

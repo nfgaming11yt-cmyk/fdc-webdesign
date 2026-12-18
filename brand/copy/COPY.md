@@ -139,6 +139,6 @@ HTML version: `brand/emails/signature.html`.
 |---|---|
 | Champ obligatoire vide | Indiquez votre [nom]. |
 | E-mail invalide | Cette adresse e-mail n’est pas complète. Exemple : nom@entreprise.be |
-| Formule non disponible | Non disponible sans apport |
+| Formule non disponible | Non inclus dans cette formule |
 | Page introuvable (404) | Cette page n’existe pas (ou plus). Retour à l’accueil · Demander ma maquette |
 | Bandeau places de lancement | `[3]` places de lancement, sans engagement. |
