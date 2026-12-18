@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<!--
+  FDC — Modèle de devis (A4).
+  Utilisation : dupliquer ce fichier, remplacer les {{champs}} du client et les [champs] FDC,
+  ouvrir dans Chrome, Imprimer > Enregistrer au format PDF (A4, marges : aucune, graphiques d’arrière-plan : activé).
+  Ou : node brand/_src/export.mjs, qui produit devis-modele.pdf.
+  Mentions belges à garder : identité et n° d’entreprise des deux parties, date, validité,
+  description, prix HTVA, taux et montant de TVA, total TVAC.
+  Si FDC est sous le régime de la franchise TVA (petite entreprise) : supprimer les lignes TVA et
+  garder la mention « Régime particulier de franchise des petites entreprises » (voir plus bas).
+  À faire valider par le comptable de Filip.
+-->
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<title>Devis {{numéro}} — FDC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --ink:#0A0A0A; --paper:#F4F4F2; --signal:#C1121C; --steel:#5A5A58; --rule:#D6D6D2; }
+  * { box-sizing: border-box; }
+  html { background: #888; }
+  body { margin: 0; font-family: Archivo, Arial, Helvetica, sans-serif; color: var(--ink); font-size: 9pt; line-height: 1.4; font-variant-numeric: tabular-nums; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; margin: 10mm auto; background: #fff; padding: 11mm 15mm 9mm; position: relative; display: flex; flex-direction: column; }
+  @media print { html { background: none; } .page { margin: 0; } }
+  /* 12-column grid, like the logo and the website */
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 4mm; }
+  .bar { position: absolute; top: 0; left: 15mm; height: 6mm; background: var(--signal); width: calc((210mm - 30mm) * 10 / 12); } /* the symbol's header bar: 10/12 */
+  .head { margin-top: 2mm; align-items: end; }
+  .logo { grid-column: 1 / span 4; }
+  .logo img { height: 9mm; display: block; }
+  .doc-title { grid-column: 7 / span 6; font-stretch: 125%; font-weight: 800; font-size: 30pt; line-height: .9; letter-spacing: -0.03em; text-align: left; }
+  .meta { margin-top: 4mm; border-top: 2px solid var(--ink); padding-top: 3mm; }
+  .meta div { grid-column: span 3; }
+  .label { color: var(--steel); font-size: 8pt; font-weight: 600; }
+  .parties { margin-top: 4mm; }
+  .party { grid-column: span 6; border-top: 2px solid var(--ink); padding-top: 3mm; }
+  .party p { margin: 1mm 0 0; }
+  .party strong { font-stretch: 112%; font-size: 11pt; }
+  .object { margin-top: 4mm; border-top: 2px solid var(--ink); padding-top: 3mm; }
+  .object p { margin: 1mm 0 0; font-stretch: 112%; font-weight: 700; font-size: 12pt; }
+  h2 { font-stretch: 112%; font-weight: 700; font-size: 11pt; margin: 4mm 0 0; display: flex; align-items: baseline; gap: 3mm; }
+  h2 .tag { background: var(--ink); color: #fff; font-size: 7.5pt; font-weight: 600; padding: .6mm 1.6mm; font-stretch: 100%; }
+  table { width: 100%; border-collapse: collapse; margin-top: 2mm; }
+  th { text-align: left; font-size: 8pt; font-weight: 600; color: var(--steel); padding: 1.2mm 0; border-bottom: 2px solid var(--ink); }
+  td { padding: 1.5mm 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  td.desc small { display: block; color: var(--steel); font-size: 8.5pt; margin-top: .6mm; }
+  .num { text-align: right; white-space: nowrap; padding-left: 4mm; }
+  .totals { margin-top: 2mm; }
+  .totals table { margin: 0; }
+  .totals td { border: 0; padding: 1mm 0; }
+  .totals tr.grand td { border-top: 2px solid var(--ink); padding-top: 1.5mm; font-weight: 800; font-stretch: 112%; font-size: 11pt; }
+  .tot { grid-column: span 6; }
+  .tot h3 { margin: 0 0 1mm; font-size: 8pt; color: var(--steel); font-weight: 600; }
+  .terms { margin-top: 4mm; border-top: 2px solid var(--ink); padding-top: 3mm; }
+  .terms > div { grid-column: span 6; }
+  .terms ul { margin: 1mm 0 0; padding-left: 4mm; list-style: square; }
+  .terms li { margin-top: .3mm; }
+  .sign { margin-top: 4mm; }
+  .sign-box { grid-column: 7 / span 6; border: 2px solid var(--ink); padding: 3mm; height: 20mm; display: flex; flex-direction: column; }
+  .sign-box strong { font-stretch: 112%; font-size: 11pt; }
+  .sign-left { grid-column: 1 / span 6; align-self: end; color: var(--steel); font-size: 8.5pt; }
+  .franchise { color: var(--steel); font-size: 8pt; margin: 1.5mm 0 0; }
+  footer { margin-top: auto; padding-top: 2mm; border-top: 2px solid var(--ink); font-size: 7.5pt; color: var(--steel); display: flex; justify-content: space-between; gap: 6mm; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar" aria-hidden="true"></div>
+
+  <div class="grid head">
+    <div class="logo"><img src="../logos/fdc-logo-petit-couleur.svg" alt="FDC"></div>
+    <div class="doc-title">Devis</div>
+  </div>
+
+  <div class="grid meta">
+    <div><div class="label">Numéro</div>{{FDC-2027-001}}</div>
+    <div><div class="label">Date</div>{{18 janvier 2027}}</div>
+    <div><div class="label">Valable jusqu’au</div>{{17 février 2027}} (30 jours)</div>
+    <div><div class="label">Votre contact</div>Filip [NOM]</div>
+  </div>
+
+  <div class="grid parties">
+    <div class="party">
+      <div class="label">De</div>
+      <p><strong>FDC</strong>, studio web à Wavre</p>
+      <p>[Nom de l’exploitant / forme juridique]<br>[ADRESSE], [CODE POSTAL] Wavre, Belgique<br>
+      N° d’entreprise / TVA : [BE0XXX.XXX.XXX]<br>[EMAIL] · [TÉLÉPHONE]</p>
+    </div>
+    <div class="party">
+      <div class="label">Pour</div>
+      <p><strong>{{Entreprise du client}}</strong></p>
+      <p>À l’attention de {{prénom nom}}<br>{{Adresse}}, {{code postal}} {{commune}}<br>
+      N° d’entreprise / TVA : {{BE0…}}<br>{{e-mail}}</p>
+    </div>
+  </div>
+
+  <div class="object">
+    <div class="label">Objet</div>
+    <p>Création, hébergement et maintenance du site web de {{Entreprise du client}}</p>
+  </div>
+
+  <h2>Création <span class="tag">une seule fois</span></h2>
+  <table>
+    <thead><tr><th>Description</th><th class="num">Qté</th><th class="num">Prix unitaire HTVA</th><th class="num">Total HTVA</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="desc">Création du site web
+          <small>Sur la base de la maquette validée : jusqu’à {{10}} pages, design, intégration des textes et photos fournis, formulaire de contact, version mobile, mise en ligne.</small></td>
+        <td class="num">1</td><td class="num">[790],00 €</td><td class="num">[790],00 €</td>
+      </tr>
+      <tr>
+        <td class="desc">{{Option, ex. rédaction des textes}}
+          <small>{{Détail de l’option, ou supprimer la ligne}}</small></td>
+        <td class="num">{{1}}</td><td class="num">{{0,00 €}}</td><td class="num">{{0,00 €}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Abonnement <span class="tag">chaque mois</span></h2>
+  <table>
+    <thead><tr><th>Description</th><th class="num">Durée</th><th class="num">Prix mensuel HTVA</th><th class="num">Total HTVA / mois</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="desc">Formule {{Pro}}
+          <small>Hébergement et certificat SSL, nom de domaine .be, mises à jour de sécurité, référencement local, formulaire de demande de devis, {{3}} modifications par mois.</small></td>
+        <td class="num">min. [À préciser] mois</td><td class="num">[99],00 €</td><td class="num">[99],00 €</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid totals">
+    <div class="tot">
+      <h3>Création</h3>
+      <table>
+        <tr><td>Total HTVA</td><td class="num">[790],00 €</td></tr>
+        <tr><td>TVA 21 %</td><td class="num">[165,90] €</td></tr>
+        <tr class="grand"><td>Total TVAC</td><td class="num">[955,90] €</td></tr>
+      </table>
+    </div>
+    <div class="tot">
+      <h3>Abonnement, par mois</h3>
+      <table>
+        <tr><td>Total HTVA</td><td class="num">[99],00 €</td></tr>
+        <tr><td>TVA 21 %</td><td class="num">[20,79] €</td></tr>
+        <tr class="grand"><td>Total TVAC</td><td class="num">[119,79] €</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="franchise">Si applicable, remplacer les lignes TVA par : « Petite entreprise soumise au régime de la franchise de taxe. TVA non applicable. »</p>
+
+  <div class="grid terms">
+    <div>
+      <div class="label">Paiement</div>
+      <ul>
+        <li>Création : [À préciser : acompte de … % à la signature, solde à la mise en ligne].</li>
+        <li>Abonnement : facturé mensuellement, payable à [15] jours.</li>
+        <li>IBAN [BE.. .... .... ....] · BIC [….]</li>
+      </ul>
+    </div>
+    <div>
+      <div class="label">Conditions</div>
+      <ul>
+        <li>Mise en ligne 14 jours après validation de la maquette et réception des textes et photos.</li>
+        <li>Durée minimale et résiliation : [À préciser].</li>
+        <li>Propriété du site et du nom de domaine : [À préciser].</li>
+        <li>Conditions générales : [DOMAINE]/conditions/, acceptées par la signature du présent devis.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid sign">
+    <div class="sign-left">Pour accepter : renvoyez ce devis daté et signé, précédé de la mention manuscrite « Bon pour accord », ou répondez « J’accepte le devis {{FDC-2027-001}} » à l’e-mail d’envoi.</div>
+    <div class="sign-box">
+      <strong>Bon pour accord</strong>
+      <span class="label" style="margin-top:2mm">Nom, date et signature du client</span>
+    </div>
+  </div>
+
+  <footer>
+    <span>FDC, studio web à Wavre · [BE0XXX.XXX.XXX] · [IBAN]</span>
+    <span>[EMAIL] · [TÉLÉPHONE] · [DOMAINE]</span>
+  </footer>
+</div>
+</body>
+</html>

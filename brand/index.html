@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charte de marque FDC</title>
+<meta name="claude:search" content="Charte de marque d’un studio web : les trois versions du logo, ses déclinaisons de couleurs, la construction du symbole sur une grille de 12, la palette rouge, noir et blanc, la typographie Archivo et la mise en page en grille suisse. Une planche d’identité visuelle, ou brand guidelines, sur une seule page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F4F2,#0A0A0A);--ink:light-dark(#0A0A0A,#F4F4F2);--sub:light-dark(#5A5A58,#BDBDB8);--card:light-dark(#FFFFFF,#161616);--red:#C1121C;--black:#0A0A0A;--paper:#F4F4F2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.display{font-stretch:125%;font-weight:800;letter-spacing:-.03em;line-height:.96;margin:0}
+.title{font-stretch:112%;font-weight:700;letter-spacing:-.015em;line-height:1.1;margin:0}
+.sub{color:var(--sub)}
+.scroll{display:flex;gap:20px;overflow-x:auto;padding:12px 0;font-weight:600;font-size:15px;border-bottom:2px solid var(--ink)}
+.scroll a{flex:none;text-decoration:none}.scroll a:hover{color:var(--red)}
+@media(min-width:900px){.scroll{position:sticky;top:0;background:var(--bg);z-index:2}}
+html{scroll-padding-top:64px}
+section{padding:72px 0 0}
+section>.wrap::before{content:"";display:block;border-top:2px solid var(--ink)}
+section>.wrap>h2{padding-top:16px;font-size:clamp(32px,4.4vw,52px);max-width:20ch}
+.intro{max-width:60ch;margin:12px 0 0}
+/* hero: the symbol at page scale */
+.hero{padding-top:20px}
+.bar{grid-column:1/-1;background:var(--red);color:#fff;padding:80px 24px 24px}
+.bar h1{font-size:clamp(46px,8vw,116px)}
+.col{grid-column:span 12;background:var(--black);color:#fff;padding:24px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.blk{grid-column:span 12;background:var(--red);color:#fff;padding:24px;align-self:start}
+.txt{grid-column:span 12;align-self:start}
+@media(min-width:760px){.bar{grid-column:1/span 10}.col{grid-column:span 3;min-height:340px}.blk{grid-column:span 4}.txt{grid-column:span 5}}
+.col p,.blk p,.txt p{margin:0}
+.col .sub{color:#BDBDB8}
+/* logos */
+.versions{margin-top:32px}
+.ver{grid-column:span 12;background:var(--paper);border:2px solid var(--black);padding:28px;display:flex;flex-direction:column;gap:24px;color:var(--black)}
+.ver .art{flex:1;display:flex;align-items:center;min-height:150px}
+.ver h3{font-size:22px}
+.ver p{margin:4px 0 0;color:#5A5A58;font-size:15px}
+@media(min-width:760px){.ver{grid-column:span 4}}
+.ways{margin-top:16px}
+.way{grid-column:span 6;padding:28px 24px;display:flex;flex-direction:column;gap:18px}
+.way span{font-size:14px;font-weight:600}
+@media(min-width:760px){.way{grid-column:span 3}}
+/* construction */
+.build{margin-top:32px;align-items:start}
+.build figure{grid-column:span 12;margin:0;background:var(--card);border:2px solid var(--ink);padding:20px}
+.build svg{width:100%;height:auto;display:block}
+.build ol{grid-column:span 12;margin:0;padding-left:1.4em}
+.build li{margin:0 0 12px}
+@media(min-width:900px){.build figure{grid-column:span 6}.build ol{grid-column:8/span 5}}
+/* colours */
+.swatches{margin-top:32px}
+.sw{grid-column:span 6;border:2px solid var(--ink);display:flex;flex-direction:column}
+.sw .chip{height:120px}
+.sw .info{padding:12px 14px;font-size:14px;background:var(--card)}
+.sw .info strong{display:block;font-size:16px}
+@media(min-width:760px){.sw{grid-column:span 3}.sw.big .chip{height:200px}}
+.ratio{display:flex;height:36px;margin-top:16px;border:2px solid var(--ink)}
+.ratio div{display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:600}
+/* type */
+.spec{margin-top:32px;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:20px 0;border-bottom:1px solid light-dark(#D6D6D2,#333)}
+@media(min-width:760px){.row{grid-template-columns:220px minmax(0,1fr)}}
+.row .meta{font-size:14px}
+/* rules */
+.rules{margin-top:32px}
+.rule{grid-column:span 12;border-top:2px solid var(--ink);padding-top:14px}
+.rule h3{font-size:20px}
+.rule p{margin:6px 0 0}
+@media(min-width:760px){.rule{grid-column:span 6}}
+@media(min-width:1000px){.rule{grid-column:span 4}}
+table{width:100%;border-collapse:collapse;margin-top:24px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid light-dark(#D6D6D2,#333);vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-size:14px;color:var(--sub)}
+td:first-child{font-weight:600}
+.no{color:var(--sub);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+footer{margin-top:96px;background:var(--black);color:#fff;padding:48px 0 64px}
+footer .grid{align-items:end}
+footer .l{grid-column:span 12}footer .r{grid-column:span 12;color:#BDBDB8;font-size:15px}
+@media(min-width:760px){footer .l{grid-column:span 5}footer .r{grid-column:7/span 6}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:400;color:var(--sub)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<div class="wrap hero">
+  <div class="grid">
+    <div class="bar"><h1 class="display">Des sites web carrés.</h1></div>
+    <div class="col">
+      <p class="title" style="font-size:22px">Charte de marque FDC</p>
+      <p class="sub" style="font-size:15px">Version 1, décembre 2026<br>Studio web à Wavre</p>
+    </div>
+    <div class="blk">
+      <p class="title" style="font-size:26px">Le symbole est une page web. Il se lit F.</p>
+      <p style="margin-top:10px;font-size:15px">Une barre, une colonne, un bloc : la mise en page de ce haut de page.</p>
+    </div>
+    <div class="txt">
+      <p>En belge, <em>c’est carré</em> veut dire : fait proprement, à l’heure, sans surprise. C’est toute la promesse faite à un couvreur, un comptable ou une dentiste qui ne veut pas penser à son site. L’identité prend le mot au pied de la lettre : un carré, une grille de 12, du rouge signal, du noir, du blanc.</p>
+    </div>
+  </div>
+</div>
+
+<nav class="wrap" aria-label="Sections"><div class="scroll">
+  <a href="#logos">Logos</a><a href="#construction">Construction</a><a href="#couleurs">Couleurs</a><a href="#typo">Typographie</a><a href="#grille">Grille</a><a href="#ton">Ton</a><a href="#fichiers">Fichiers</a>
+</div></nav>
+
+<section id="logos"><div class="wrap">
+  <h2 class="display">Trois logos, un seul carré.</h2>
+  <p class="intro sub">Dans les deux versions avec texte, le carré rouge <strong>est</strong> le F : on écrit le symbole puis « DC ». Jamais « FDC » à côté du symbole.</p>
+  <div class="grid versions">
+    <div class="ver"><div class="art"><img src="logos/fdc-symbole-couleur.svg" alt="Symbole FDC" style="height:120px"></div><div><h3 class="title">Symbole</h3><p>Favicon, avatar, tampon, tout format carré ou de moins de 80 px de large. Minimum 16 px.</p></div></div>
+    <div class="ver"><div class="art"><img src="logos/fdc-logo-petit-couleur.svg" alt="Logo petit FDC" style="height:64px"></div><div><h3 class="title">Logo petit</h3><p>Navigation du site, signature e-mail, en-tête de devis, annonces. Minimum 20 px de haut.</p></div></div>
+    <div class="ver"><div class="art"><img src="logos/fdc-logo-grand-couleur.svg" alt="Logo grand FDC, studio web à Wavre" style="height:120px"></div><div><h3 class="title">Logo grand</h3><p>Pied de page, couvertures, enseigne, véhicule, carte de visite. Minimum 140 px de large.</p></div></div>
+  </div>
+  <div class="grid ways" id="ways"></div>
+</div></section>
+
+<section id="construction"><div class="wrap">
+  <h2 class="display">Dessiné sur la grille du site.</h2>
+  <div class="grid build">
+    <figure><svg id="gridsvg" viewBox="0 0 120 120" role="img" aria-label="Le symbole sur sa grille de 12 par 12 unités"></svg></figure>
+    <ol>
+      <li><strong>Un carré de 12 × 12 unités</strong>, les mêmes 12 colonnes que le site web.</li>
+      <li><strong>Marges de 2 unités</strong>, gouttières de 1 unité.</li>
+      <li><strong>Une barre</strong> de 8 × 2 (l’en-tête), <strong>une colonne</strong> de 2 × 5, <strong>un bloc</strong> de 3 × 2 : la page d’accueil type, qui se lit F.</li>
+      <li>C’est aussi le <strong>parcours en F</strong> de l’œil sur une page web : en travers en haut, encore en travers, puis vers le bas à gauche.</li>
+      <li><strong>Zone de protection</strong> : 2 unités tout autour, soit 1/6 de la hauteur du symbole.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="couleurs"><div class="wrap">
+  <h2 class="display">Les couleurs des chantiers.</h2>
+  <p class="intro sub">Nommées d’après les références RAL que nos clients artisans utilisent déjà. Le rouge est un signal : un seul bloc ou un seul bouton rouge par écran.</p>
+  <div class="grid swatches" id="swatches"></div>
+  <div class="ratio" aria-label="Proportions : 60 % blanc signal, 30 % noir, 10 % rouge">
+    <div style="flex:60;background:#F4F4F2;color:#0A0A0A">Blanc signal 60 %</div>
+    <div style="flex:30;background:#0A0A0A;color:#fff">Noir 30 %</div>
+    <div style="flex:10;background:#C1121C;color:#fff">10 %</div>
+  </div>
+</div></section>
+
+<section id="typo"><div class="wrap">
+  <h2 class="display">Une famille, deux largeurs.</h2>
+  <p class="intro sub">Archivo (Google Fonts, licence libre). Étendue et extra-grasse pour les titres, normale pour la lecture. Casse de phrase partout, chiffres tabulaires.</p>
+  <div class="spec">
+    <div class="row"><div class="meta sub">Display<br>Étendue 125 %, 800, −3 %</div><div class="display" style="font-size:clamp(44px,7vw,96px)">Un prix par mois.</div></div>
+    <div class="row"><div class="meta sub">Titre<br>112 %, 700, −1,5 %</div><div class="title" style="font-size:32px">Votre maquette, gratuite, en 72 h.</div></div>
+    <div class="row"><div class="meta sub">Texte<br>100 %, 400, 17–19 px, interlignage 1,55</div><div style="max-width:60ch">Un site rapide, clair et entretenu pour votre entreprise. Création, hébergement et modifications sont compris dans un abonnement mensuel. Vous voyez votre maquette avant de payer quoi que ce soit.</div></div>
+    <div class="row"><div class="meta sub">Chiffres<br>Display, tabulaires</div><div class="display" style="font-size:clamp(56px,8vw,112px)">14 j  0 €  1</div></div>
+  </div>
+</div></section>
+
+<section id="grille"><div class="wrap">
+  <h2 class="display">Grille suisse, coins carrés.</h2>
+  <div class="grid rules" id="rules"></div>
+</div></section>
+
+<section id="ton"><div class="wrap">
+  <h2 class="display">On parle comme un bon devis.</h2>
+  <p class="intro sub">Précis, poli, court. Vouvoiement toujours. Sur le site, le studio parle (« on ») ; dans les e-mails et les devis, Filip signe (« je »).</p>
+  <table class="stack">
+    <thead><tr><th>On écrit</th><th>On n’écrit pas</th><th>Pourquoi</th></tr></thead>
+    <tbody id="voice"></tbody>
+  </table>
+</div></section>
+
+<section id="fichiers"><div class="wrap">
+  <h2 class="display">Où trouver quoi.</h2>
+  <table class="stack">
+    <thead><tr><th>Dossier</th><th>Contenu</th></tr></thead>
+    <tbody id="files"></tbody>
+  </table>
+</div></section>
+
+<footer><div class="wrap grid">
+  <div class="l"><img src="logos/fdc-logo-grand-negatif.svg" alt="FDC, studio web à Wavre" style="height:110px"></div>
+  <div class="r">Règles complètes : brand/BRAND.md. Pas de faux témoignages, pas de chiffres inventés, aucune mention d’IA. Les valeurs entre crochets restent à compléter par Filip.</div>
+</div></footer>
+
+<script>
+{
+  const ways = [
+    ["couleur", "#F4F4F2", "#0A0A0A", "Couleur, sur clair"],
+    ["negatif", "#0A0A0A", "#F4F4F2", "Négatif, sur noir"],
+    ["noir", "#FFFFFF", "#0A0A0A", "Noir, sans couleur"],
+    ["blanc", "#C1121C", "#FFFFFF", "Blanc, sur rouge"],
+  ];
+  document.getElementById("ways").innerHTML = ways.map(([k, bg, fg, label]) =>
+    `<div class="way" style="background:${bg};color:${fg};border:2px solid #0A0A0A">
+       <img src="logos/fdc-logo-petit-${k}.svg" alt="" style="height:40px;width:auto">
+       <span>${label}</span></div>`).join("");
+
+  const sw = [
+    ["Rouge signal", "RAL 3020", "#C1121C", "Symbole, boutons, un bloc par écran", true],
+    ["Noir", "RAL 9005", "#0A0A0A", "Texte, sections sombres, filets", true],
+    ["Blanc signal", "RAL 9016", "#F4F4F2", "Fond de page", true],
+    ["Blanc", "", "#FFFFFF", "Cartes, champs, tableaux", true],
+    ["Rouge foncé", "", "#9A0E16", "Survol et clic uniquement"],
+    ["Acier", "", "#5A5A58", "Texte secondaire sur clair, 6,4:1"],
+    ["Trait", "≈ RAL 7035", "#D6D6D2", "Filets fins dans les tableaux"],
+    ["Texte sur noir", "", "#BDBDB8", "Texte secondaire sur noir"],
+  ];
+  document.getElementById("swatches").innerHTML = sw.map(([n, ral, hex, use, big]) =>
+    `<div class="sw${big ? " big" : ""}"><div class="chip" style="background:${hex}"></div>
+       <div class="info"><strong>${n}</strong>${hex}${ral ? " · " + ral : ""}<br><span class="sub">${use}</span></div></div>`).join("");
+
+  const rules = [
+    ["12 colonnes", "Gouttière 20 px, largeur max. 1360 px, marges 32 px (20 px sur mobile)."],
+    ["Aligné à gauche", "Drapeau à droite. Pas de blocs de texte centrés."],
+    ["Coins carrés", "Boutons, cartes, champs, images, badges : rayon 0, toujours."],
+    ["Filets de 2 px", "Un filet noir au-dessus de chaque titre de section. Filets fins seulement dans les tableaux."],
+    ["Numéroter le vrai", "Des numéros seulement pour une vraie suite : les 4 étapes, J+0 / J+3 / J+17."],
+    ["Un seul mouvement", "Le haut de la page d’accueil se construit comme le symbole. Le reste ne bouge pas."],
+  ];
+  document.getElementById("rules").innerHTML = rules.map(([t, p]) =>
+    `<div class="rule"><h3 class="title">${t}</h3><p class="sub">${p}</p></div>`).join("");
+
+  const voice = [
+    ["Demander ma maquette", "Cliquez ici, En savoir plus", "Le bouton dit ce qui se passe, et le même partout."],
+    ["Votre site est en ligne en 14 jours.", "Boostez votre présence digitale !", "Un fait daté plutôt qu’un adjectif."],
+    ["être trouvé sur Google", "SEO, écosystème digital", "Les mots du client, pas les nôtres."],
+    ["Recommandé", "Le plus choisi", "Aucun client encore : on ne prétend pas le contraire."],
+    ["[59] € HTVA par mois", "Seulement [59] €*", "Prix complet, HTVA écrit, pas d’astérisque."],
+  ];
+  document.getElementById("voice").innerHTML = voice.map(([y, n, w]) =>
+    `<tr><td>${y}</td><td class="no">${n}</td><td class="sub">${w}</td></tr>`).join("");
+
+  const files = [
+    ["logos/", "Logos SVG : 3 versions × 4 déclinaisons ; png/ pour e-mail, annonces, réseaux"],
+    ["BRAND.md", "Plateforme, règles du logo, couleurs, typo, grille, ton, règles d’honnêteté"],
+    ["copy/COPY.md", "Signature, textes de présentation, textes du site, fiche Google, profils sociaux"],
+    ["sea/", "Plan Google Ads, annonces et mots-clés à importer (Google Ads Editor)"],
+    ["emails/", "Modèles d’e-mails (prospection, maquette, devis, projet, facturation) et mise en page HTML"],
+    ["devis/", "Modèle de devis A4, HTML et PDF"],
+  ];
+  document.getElementById("files").innerHTML = files.map(([d, c]) => `<tr><td>${d}</td><td>${c}</td></tr>`).join("");
+
+  // Construction drawing: 12 x 12 grid, symbol, highlighted margins
+  const u = 10, svg = document.getElementById("gridsvg"), ns = "http://www.w3.org/2000/svg";
+  let out = `<rect width="120" height="120" fill="#C1121C"/>`;
+  const shapes = [[2, 2, 8, 2], [2, 5, 2, 5], [5, 5, 3, 2]];
+  out += shapes.map(([x, y, w, h]) => `<rect x="${x * u}" y="${y * u}" width="${w * u}" height="${h * u}" fill="#fff"/>`).join("");
+  for (let i = 1; i < 12; i++) {
+    out += `<line x1="${i * u}" y1="0" x2="${i * u}" y2="120" stroke="#0A0A0A" stroke-opacity=".35" stroke-width=".3"/>`;
+    out += `<line x1="0" y1="${i * u}" x2="120" y2="${i * u}" stroke="#0A0A0A" stroke-opacity=".35" stroke-width=".3"/>`;
+  }
+  out += `<rect x="20" y="20" width="80" height="80" fill="none" stroke="#0A0A0A" stroke-width=".6" stroke-dasharray="2 1.5"/>`;
+  svg.innerHTML = out;
+}
+</script>
+</body>
+</html>
