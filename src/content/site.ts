@@ -8,14 +8,19 @@ export const site = {
   name: "FDC",
   descriptor: "Studio web à Wavre",
   tagline: "Des sites web carrés.",
-  // Placeholder until the .be domain is chosen and bought; override with NEXT_PUBLIC_SITE_URL.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://fdc-webdesign.pages.dev",
+  // Override with NEXT_PUBLIC_SITE_URL (e.g. for a preview deployment).
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://fdc-webdesign.be",
+  domain: "fdc-webdesign.be",
   locality: "Wavre",
   region: "Brabant wallon",
   areaServed: ["Brabant wallon", "Bruxelles"],
-  email: "[EMAIL]",
-  phone: "[TÉLÉPHONE]",
-  vat: "[BE0XXX.XXX.XXX]",
+  email: "dudafilip@icloud.com",
+  phone: "0488 82 58 06",
+  phoneHref: "tel:+32488825806",
+  postcode: "1300",
+  // Enterprise (BCE) / TVA number: not attributed yet. null hides it in the footer and
+  // shows "en cours d’attribution" on the legal pages.
+  vat: null as string | null,
   launchSpots: 3,
 } as const;
 

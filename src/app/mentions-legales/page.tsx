@@ -15,9 +15,9 @@ export default function MentionsLegales() {
       <p>
         FDC, [forme juridique / nom de l’exploitant]
         <br />
-        [Adresse complète], {site.locality}, Belgique
+        {site.postcode} {site.locality}, Belgique
         <br />
-        Numéro d’entreprise / TVA : {site.vat}
+        Numéro d’entreprise / TVA : {site.vat ?? "en cours d’attribution"}
         <br />
         E-mail : {site.email} · Téléphone : {site.phone}
       </p>

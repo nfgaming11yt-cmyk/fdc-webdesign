@@ -142,8 +142,11 @@ Shared components: `Nav` (logo petit, pill links Réalisations · Offres · À p
 | Premium | 119 €/mois | 149 €/mois |
 Fair-pricing rules shown on the site: domain registered in the client's name; on leaving, the client gets their content and a full copy of the site; no price change in the first 12 months, then one month's written notice; the first-year total is shown next to the sans-apport price. Premium includes 5 modifications/month (not unlimited).
 
+### Contact details (in `src/content/site.ts`)
+Domain fdc-webdesign.be, e-mail dudafilip@icloud.com, GSM 0488 82 58 06, IBAN only in the brand kit (devis, payment e-mails), never in `src/` (site.ts ends up in client JS).
+
 ### Placeholders — never invent these, keep them visibly bracketed until Filip provides them
-`[EMAIL]`, `[TÉLÉPHONE]`, `[BE0XXX.XXX.XXX]` (TVA), `[DOMAINE]`, `[ADRESSE]`, `[IBAN]`, Filip's bio paragraph, portrait photo, FAQ answers marked `[À préciser …]`, legal page contents. Keep all prices and contact details in **one** file (`src/content/site.ts`) so they change in one place.
+`[BE0XXX.XXX.XXX]` (enterprise/TVA number: not attributed yet, `site.vat` is `null`; street address not public yet, only "1300 Wavre"), Filip's bio paragraph, portrait photo, FAQ answers marked `[À préciser …]`, legal page contents. Keep all prices and contact details in **one** file (`src/content/site.ts`) so they change in one place.
 
 ---
 

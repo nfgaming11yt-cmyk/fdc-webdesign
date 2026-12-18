@@ -14,7 +14,7 @@ Copy follows `brand/BRAND.md` §9–10: only the promises we can keep, no superl
 
 ## 2. Before launching (blocking)
 
-1. **Domain bought** and the site live on it (Final URLs in the CSVs are `https://[DOMAINE]/…`: set `DOMAIN` in `brand/_src/build_sea.py` and rebuild).
+1. **Site live on fdc-webdesign.be** (the Final URLs in the CSVs point there).
 2. **Prices filled in** (`PRICE_FROM` in the script adds the "Sans apport, dès … €/mois" headline).
 3. **Conversion tracking without breaking the "no cookie banner" rule.** The standard Google Ads tag (gtag) sets cookies, which in Belgium needs prior consent and therefore a cookie banner, which the site deliberately does not have. Two options, Filip decides:
    - **A. Offline conversions (recommended, cookie-free).** Add a hidden `gclid` field to the contact form, filled from the `?gclid=` URL parameter (no cookie stored). The click ID arrives with the request in the e-mail. Once a month, upload the requests (gclid + date) in Google Ads → Goals → Conversions → Uploads. Mention it in the privacy policy ("identifiant de clic publicitaire"). Small code change in `ContactForm.tsx`, not done yet.
@@ -80,7 +80,7 @@ Each ad group adds two headlines of its own (e.g. *Site web pour électriciens*,
 
 **Structured snippet** — header *Services*: Sites vitrines, Refonte de site, Hébergement, Maintenance, Référencement local
 
-**Call asset:** `[TÉLÉPHONE]`, only during the hours Filip actually picks up.
+**Call asset:** `0488 82 58 06`, only during the hours Filip actually picks up.
 
 **Image assets:** `brand/logos/png/fdc-symbole-couleur-1200.png` (square logo) and `fdc-logo-petit-couleur-1200.png` (landscape logo).
 

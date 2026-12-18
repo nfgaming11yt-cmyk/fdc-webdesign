@@ -8,7 +8,7 @@ import csv
 import os
 import sys
 
-DOMAIN = "https://[DOMAINE]"     # e.g. https://fdc.be once bought
+DOMAIN = "https://fdc-webdesign.be"
 PRICE_FROM = "59"                # Essentiel sans apport, €/mois, final (0 € de création)
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sea")

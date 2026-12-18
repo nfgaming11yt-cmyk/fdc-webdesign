@@ -13,7 +13,7 @@ export default function Confidentialite() {
     <LegalPage title="Politique de confidentialité">
       <h2>Responsable du traitement</h2>
       <p>
-        FDC, [adresse], {site.locality}, Belgique, {site.vat}. Contact : {site.email}.
+        FDC, {site.postcode} {site.locality}, Belgique{site.vat ? `, ${site.vat}` : ""}. Contact : {site.email}.
       </p>
       <h2>Données collectées</h2>
       <p>

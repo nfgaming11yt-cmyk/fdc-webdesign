@@ -30,8 +30,8 @@ export default function Footer() {
             ))}
           </FooterCol>
           <FooterCol title="Contact">
-            <li>{site.email}</li>
-            <li>{site.phone}</li>
+            <li><a href={`mailto:${site.email}`} className="hover:text-white">{site.email}</a></li>
+            <li><a href={site.phoneHref} className="hover:text-white">{site.phone}</a></li>
             <li>{site.locality}, {site.region}</li>
           </FooterCol>
           <FooterCol title="Légal">
@@ -45,7 +45,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col gap-1 text-[14px] text-on-ink sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} FDC, studio web</p>
-          <p>TVA {site.vat}</p>
+          {site.vat && <p>TVA {site.vat}</p>}
         </div>
       </div>
     </footer>
