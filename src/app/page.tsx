@@ -109,7 +109,7 @@ export default function Home() {
           title="Un prix par mois. Tout est compris."
           intro={
             <>
-              Hébergement, sécurité et modifications : pas de facture surprise. Prix HTVA.{" "}
+              Hébergement, sécurité et modifications : pas de facture surprise. TVA non applicable.{" "}
               <Link href="/offres/" className="link font-semibold text-ink">Comparer les formules</Link>
             </>
           }
@@ -121,7 +121,7 @@ export default function Home() {
           <div>
             <p className="title text-[20px]">Formule sans apport</p>
             <p className="mt-1 text-steel">
-              0&nbsp;€ de création, dès {eur(plans[0].price.nosetup)}/mois HTVA, engagement {minimumMonths} mois.
+              0&nbsp;€ de création, dès {eur(plans[0].price.nosetup)}/mois, engagement {minimumMonths} mois.
             </p>
           </div>
           <Link href="/offres/" className="btn btn-line w-fit">

@@ -1,7 +1,8 @@
 // Single source of truth for prices, contact details and navigation.
 // Bracketed values are placeholders: Filip must provide them. Never guess.
-// Prices (validated by Filip, December 2026) are HTVA. Check TVA status (franchise regime)
-// with the accountant: if exempt, the "HTVA" mentions must change site-wide.
+// Prices validated by Filip, December 2026. FDC is under the Belgian small-business VAT
+// franchise (no TVA charged): prices are final. If turnover passes the threshold, TVA must
+// be added and every "TVA non applicable" mention changed.
 
 export const site = {
   name: "FDC",
@@ -40,7 +41,7 @@ export const minimumMonths = 12;
 export type Plan = {
   id: "essentiel" | "pro" | "premium";
   name: string;
-  price: { setup: number; nosetup: number }; // €/mois HTVA
+  price: { setup: number; nosetup: number }; // €/mois, final (TVA non applicable)
   pitch: string;
   features: string[];
   featured?: boolean;
@@ -81,7 +82,7 @@ export const plans: Plan[] = [
       "Tout le plan Pro",
       "Pages locales par commune",
       "Rapport mensuel de visites",
-      "Modifications illimitées",
+      "5 modifications par mois",
     ],
   },
 ];
@@ -91,7 +92,7 @@ export const comparison: { label: string; values: [string, string, string] }[] =
   { label: "Hébergement & SSL", values: ["✓", "✓", "✓"] },
   { label: "Nom de domaine .be", values: ["✓", "✓", "✓"] },
   { label: "Mises à jour de sécurité", values: ["✓", "✓", "✓"] },
-  { label: "Modifications / mois", values: ["1", "3", "Illimité"] },
+  { label: "Modifications / mois", values: ["1", "3", "5"] },
   { label: "Référencement local", values: ["—", "✓", "✓"] },
   { label: "Formulaire de devis", values: ["—", "✓", "✓"] },
   { label: "Pages par commune", values: ["—", "—", "✓"] },
@@ -103,7 +104,7 @@ export const faq: { q: string; a: string }[] = [
   { q: "La maquette est-elle vraiment gratuite ?", a: "Oui. Vous recevez une maquette de votre page d’accueil en 72 h, sans engagement. Si elle ne vous plaît pas, vous ne payez rien." },
   {
     q: "Quelle formule choisir : avec création ou sans apport ?",
-    a: `Sans apport, vous ne payez rien au départ, mais l’abonnement est plus élevé et vous vous engagez ${minimumMonths} mois. Avec création, vous payez ${eur(setupFee)} HTVA une fois, puis un abonnement plus bas, sans engagement. Au-delà d’environ deux ans, la formule avec création revient moins cher.`,
+    a: `Sans apport, vous ne payez rien au départ, mais l’abonnement est plus élevé et vous vous engagez ${minimumMonths} mois. Avec création, vous payez ${eur(setupFee)} une fois, puis un abonnement plus bas, sans engagement. Au-delà d’environ deux ans, la formule avec création revient moins cher.`,
   },
   {
     q: "Y a-t-il une durée minimale d’engagement ?",
@@ -121,7 +122,10 @@ export const faq: { q: string; a: string }[] = [
     q: "Les prix peuvent-ils augmenter ?",
     a: "Pas pendant les 12 premiers mois. Ensuite, tout changement de prix vous est annoncé par écrit au moins un mois à l’avance, et vous restez libre d’arrêter.",
   },
-  { q: "Les prix sont-ils HTVA ?", a: "Oui, tous les prix affichés sont hors TVA." },
+  {
+    q: "Faut-il ajouter la TVA ?",
+    a: "Non. FDC relève du régime de la franchise des petites entreprises : la TVA n’est pas applicable. Le prix affiché est le prix que vous payez.",
+  },
 ];
 
 export const sectors = [

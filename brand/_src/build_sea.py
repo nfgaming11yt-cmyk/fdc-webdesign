@@ -9,7 +9,7 @@ import os
 import sys
 
 DOMAIN = "https://[DOMAINE]"     # e.g. https://fdc.be once bought
-PRICE_FROM = "59"                # Essentiel sans apport, €/mois HTVA (0 € de création)
+PRICE_FROM = "59"                # Essentiel sans apport, €/mois, final (0 € de création)
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sea")
 H_MAX, D_MAX, PATH_MAX = 30, 90, 15
@@ -34,7 +34,7 @@ HEADLINES = [
     "Hébergement et mises à jour",
     "Vous voyez avant de payer",
     "Rapide sur mobile",
-    "Prix affichés HTVA",
+    "Prix finaux, sans TVA",
     "Des sites web carrés",
     "Créé et entretenu pour vous",
 ]
@@ -63,7 +63,7 @@ AD_GROUPS = [
       "création site internet louvain-la-neuve", "création site web waterloo"]),
     (GENERIC, "Site web abonnement", "/offres/", "abonnement", "prix",
      ["Site web sur abonnement", "Site web à prix mensuel fixe"],
-     "Un prix par mois affiché HTVA. Avec ou sans frais de création, au choix.",
+     "Un prix par mois, final, TVA non applicable. Avec ou sans frais de création.",
      ["site web abonnement", "site internet abonnement mensuel", "site internet par mois",
       "site web sans frais de création", "location site internet", "site web mensualité"]),
     (GENERIC, "Refonte site web", "/", "refonte", "",
@@ -88,7 +88,7 @@ TRADES = {"electricien", "couvreur", "plombier", "renovation"}
 for name, slug, plural, kws in SECTOR_DEFS:
     trade = slug in TRADES
     AD_GROUPS.append((
-        SECTORS, name, "/realisations/", "site-web", slug,
+        SECTORS, name, "/", "site-web", slug,
         [f"Site web pour {plural}", "Demande de devis en ligne" if trade else "Vos services, clairement"],
         f"Un site pour {plural} : vos services, votre zone et "
         + ("la demande de devis en ligne." if trade else "un formulaire de contact."),

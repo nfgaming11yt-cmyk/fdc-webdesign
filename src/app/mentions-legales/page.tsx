@@ -27,8 +27,8 @@ export default function MentionsLegales() {
       </p>
       <h2>Propriété intellectuelle</h2>
       <p>
-        Les textes, visuels et le code de ce site sont la propriété de FDC, sauf mention contraire. Les projets présentés dans la
-        page Réalisations sont des démonstrations : les entreprises citées sont fictives.
+        Les textes, visuels et le code de ce site sont la propriété de FDC, sauf mention contraire. Les sites présentés dans la
+        page Réalisations appartiennent à leurs propriétaires respectifs et sont montrés avec leur accord.
       </p>
       <h2>Responsabilité</h2>
       <p>[À préciser : clause de limitation de responsabilité quant au contenu du site et aux liens externes.]</p>

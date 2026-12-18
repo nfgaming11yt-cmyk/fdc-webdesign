@@ -45,7 +45,7 @@ What *carré* means in practice (use these as a checklist for every piece we pub
 **Proof we can show today** (and only these, see §10):
 - Maquette gratuite en 72 h, sans engagement.
 - En ligne 14 jours après validation de la maquette.
-- Un prix mensuel affiché, HTVA.
+- Un prix mensuel affiché, final (TVA non applicable, régime de la franchise).
 - Un seul interlocuteur.
 - Basé à Wavre.
 
@@ -184,14 +184,14 @@ One orchestrated moment only, on the home page: the site is first shown inside a
 | modification | ticket, requête |
 | Demander ma maquette (CTA, identical everywhere) | Cliquez ici, En savoir plus, Découvrir |
 
-**Mechanics.** Typographic apostrophe (’), non-breaking space before `€ ? ! :` and `%`, "HTVA" after every price, dates as "18 décembre 2026", times as "14 h".
+**Mechanics.** Typographic apostrophe (’), non-breaking space before `€ ? ! :` and `%`, "TVA non applicable" stated once near prices (franchise regime: prices are final), dates as "18 décembre 2026", times as "14 h".
 
 ---
 
 ## 10. Honesty rules (non-negotiable)
 
 - **No mention of AI** anywhere: site, ads, e-mails, devis.
-- **No fake proof**: no testimonials, ratings, client logos, "X clients satisfaits", "le plus choisi", "n°1", "meilleur". Demo projects are labelled *démo* and the businesses are called fictional.
+- **No fake proof**: no testimonials, ratings, client logos, "X clients satisfaits", "le plus choisi", "n°1", "meilleur". Réalisations shows real, live projects only (no demos, no invented businesses), shown with the client’s agreement.
 - **Only the promises in §3.** A new promise (e.g. "réponse en 24 h") needs Filip’s decision first, because it becomes a commitment everywhere at once.
 - **Placeholders stay bracketed** until Filip provides the real value: `[EMAIL]`, `[TÉLÉPHONE]`, `[BE0XXX.XXX.XXX]`, `[IBAN]`, `[ADRESSE]`, `[À préciser …]`.
 

@@ -23,10 +23,10 @@ export default function Conditions() {
       </p>
       <h2>3. Formules et prix</h2>
       <ul>
-        <li>Création + abonnement : frais de création uniques de {eur(setupFee)} HTVA, puis abonnement mensuel selon la formule choisie, sans durée minimale.</li>
+        <li>Création + abonnement : frais de création uniques de {eur(setupFee)}, puis abonnement mensuel selon la formule choisie, sans durée minimale.</li>
         <li>Sans apport : pas de frais de création, abonnement mensuel avec une durée minimale d’engagement de {minimumMonths} mois, puis de mois en mois.</li>
         <li>Les prix ne sont pas modifiés pendant les 12 premiers mois. Ensuite, toute modification est annoncée par écrit au moins un mois à l’avance ; le client peut alors résilier sans frais.</li>
-        <li>Tous les prix sont exprimés hors TVA. [À préciser : modalités et échéances de paiement.]</li>
+        <li>FDC relève du régime de la franchise des petites entreprises : TVA non applicable. Les prix indiqués sont des prix finaux. [À préciser : modalités et échéances de paiement.]</li>
       </ul>
       <h2>4. Délais</h2>
       <p>

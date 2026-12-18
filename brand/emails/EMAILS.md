@@ -117,8 +117,8 @@ Bonjour {{prénom}},
 Comme convenu, voici le devis pour le site de {{entreprise}} (en pièce jointe).
 
 En résumé :
-- Formule {{Essentiel / Pro / Premium}} : {{prix}} €/mois HTVA
-- Création : {{590 € HTVA, une seule fois, sans engagement / 0 € avec la formule sans apport, engagement 12 mois}}
+- Formule {{Essentiel / Pro / Premium}} : {{prix}} €/mois
+- Création : {{590 €, une seule fois, sans engagement / 0 € avec la formule sans apport, engagement 12 mois}}
 - Mise en ligne : 14 jours après validation de la maquette
 
 Le devis est valable 30 jours. Pour l’accepter, il suffit de me le renvoyer signé avec la mention « Bon pour accord », ou de répondre « J’accepte le devis {{numéro_devis}} » à cet e-mail.
@@ -177,7 +177,7 @@ Ce qui est en place :
 - {{fiche Google Business Profile reliée / référencement local}} ;
 - formulaire de contact : les demandes arrivent sur {{e-mail client}}.
 
-Pour toute modification, écrivez-moi simplement à [EMAIL] en décrivant ce que vous voulez changer. Votre formule comprend {{1 / 3 / un nombre illimité de}} modification(s) par mois.
+Pour toute modification, écrivez-moi simplement à [EMAIL] en décrivant ce que vous voulez changer. Votre formule comprend {{1 / 3 / 5}} modification(s) par mois.
 
 Bonne continuation,
 Filip
@@ -227,7 +227,7 @@ Filip
 
 Bonjour {{prénom}},
 
-Sauf erreur de ma part, la facture {{numéro}} de {{montant}} € TVAC, échue le {{date}}, n’est pas encore réglée. Si le paiement est parti entre-temps, ignorez ce message.
+Sauf erreur de ma part, la facture {{numéro}} de {{montant}} €, échue le {{date}}, n’est pas encore réglée. Si le paiement est parti entre-temps, ignorez ce message.
 
 IBAN : [IBAN] — communication : {{communication structurée}}
 
@@ -239,7 +239,7 @@ Filip
 
 Bonjour {{prénom}},
 
-La facture {{numéro}} ({{montant}} € TVAC, échue le {{date}}) reste impayée. Pouvez-vous me dire quand le paiement est prévu ? Si quelque chose pose problème, appelez-moi : on trouve une solution.
+La facture {{numéro}} ({{montant}} €, échue le {{date}}) reste impayée. Pouvez-vous me dire quand le paiement est prévu ? Si quelque chose pose problème, appelez-moi : on trouve une solution.
 
 Conformément aux conditions générales, [À préciser : intérêts / indemnité forfaitaire / suspension du service].
 

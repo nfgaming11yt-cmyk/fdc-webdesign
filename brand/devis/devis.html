@@ -5,9 +5,9 @@
   ouvrir dans Chrome, Imprimer > Enregistrer au format PDF (A4, marges : aucune, graphiques d’arrière-plan : activé).
   Ou : node brand/_src/export.mjs, qui produit devis-modele.pdf.
   Mentions belges à garder : identité et n° d’entreprise des deux parties, date, validité,
-  description, prix HTVA, taux et montant de TVA, total TVAC.
-  Si FDC est sous le régime de la franchise TVA (petite entreprise) : supprimer les lignes TVA et
-  garder la mention « Régime particulier de franchise des petites entreprises » (voir plus bas).
+  description, prix, et (FDC étant sous le régime de la franchise des petites entreprises)
+  la mention « Petite entreprise soumise au régime de la franchise de taxe. TVA non applicable. »
+  Si le seuil de la franchise est dépassé : remettre HTVA, TVA 21 % et total TVAC.
   À faire valider par le comptable de Filip.
 -->
 <html lang="fr-BE">
@@ -101,7 +101,7 @@
 
   <h2>Création <span class="tag">une seule fois</span></h2>
   <table>
-    <thead><tr><th>Description</th><th class="num">Qté</th><th class="num">Prix unitaire HTVA</th><th class="num">Total HTVA</th></tr></thead>
+    <thead><tr><th>Description</th><th class="num">Qté</th><th class="num">Prix unitaire</th><th class="num">Total</th></tr></thead>
     <tbody>
       <tr>
         <td class="desc">Création du site web
@@ -118,7 +118,7 @@
 
   <h2>Abonnement <span class="tag">chaque mois</span></h2>
   <table>
-    <thead><tr><th>Description</th><th class="num">Durée</th><th class="num">Prix mensuel HTVA</th><th class="num">Total HTVA / mois</th></tr></thead>
+    <thead><tr><th>Description</th><th class="num">Durée</th><th class="num">Prix mensuel</th><th class="num">Total / mois</th></tr></thead>
     <tbody>
       <tr>
         <td class="desc">Formule {{Pro}}
@@ -132,21 +132,17 @@
     <div class="tot">
       <h3>Création</h3>
       <table>
-        <tr><td>Total HTVA</td><td class="num">590,00 €</td></tr>
-        <tr><td>TVA 21 %</td><td class="num">123,90 €</td></tr>
-        <tr class="grand"><td>Total TVAC</td><td class="num">713,90 €</td></tr>
+        <tr class="grand"><td>Total à payer</td><td class="num">590,00 €</td></tr>
       </table>
     </div>
     <div class="tot">
       <h3>Abonnement, par mois</h3>
       <table>
-        <tr><td>Total HTVA</td><td class="num">{{69,00 €}}</td></tr>
-        <tr><td>TVA 21 %</td><td class="num">{{14,49 €}}</td></tr>
-        <tr class="grand"><td>Total TVAC</td><td class="num">{{83,49 €}}</td></tr>
+        <tr class="grand"><td>Total à payer</td><td class="num">{{69,00 €}}</td></tr>
       </table>
     </div>
   </div>
-  <p class="franchise">Si applicable, remplacer les lignes TVA par : « Petite entreprise soumise au régime de la franchise de taxe. TVA non applicable. »</p>
+  <p class="franchise">Petite entreprise soumise au régime de la franchise de taxe. TVA non applicable.</p>
 
   <div class="grid terms">
     <div>

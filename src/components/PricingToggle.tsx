@@ -29,7 +29,7 @@ export default function PricingToggle() {
         </div>
         <p key={mode} className="swap max-w-[52ch] text-steel" aria-live="polite">
           {mode === "setup"
-            ? `Vous payez la création une fois (${eur(setupFee)} HTVA), puis un abonnement mensuel tout compris, sans engagement.`
+            ? `Vous payez la création une fois (${eur(setupFee)}), puis un abonnement mensuel tout compris, sans engagement.`
             : `Rien à payer au départ : seulement l’abonnement mensuel, avec un engagement de ${minimumMonths} mois. Ensuite, vous arrêtez quand vous voulez.`}
         </p>
       </div>

@@ -12,7 +12,7 @@ export default function PlanCards({ mode = "setup", compact = false }: { mode?: 
         const setupLine =
           mode === "setup"
             ? `+ ${eur(setupFee)} de création, une seule fois. Sans engagement.`
-            : `0\u00a0€ de création. Engagement ${minimumMonths} mois, soit ${eur(price * minimumMonths)} HTVA la première année.`;
+            : `0\u00a0€ de création. Engagement ${minimumMonths} mois, soit ${eur(price * minimumMonths)} la première année.`;
         return (
           <article
             key={p.id}
@@ -26,7 +26,7 @@ export default function PlanCards({ mode = "setup", compact = false }: { mode?: 
             <p className={`mt-2 min-h-[3.1em] ${dark ? "text-on-ink" : "text-steel"}`}>{p.pitch}</p>
             <p className="mt-10 flex items-baseline gap-2">
               <span key={mode} className="swap display text-[60px]">{price}</span>
-              <span className={dark ? "text-on-ink" : "text-steel"}>€/mois HTVA</span>
+              <span className={dark ? "text-on-ink" : "text-steel"}>€/mois</span>
             </p>
             <p key={mode} className={`swap mt-2 text-[15px] font-semibold ${dark ? "text-white" : "text-signal-dark"}`}>
               {setupLine}
