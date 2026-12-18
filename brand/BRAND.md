@@ -12,24 +12,24 @@ Visual reference: open `brand/index.html` in a browser (logos, colours, type, gr
 | **Brand name** | **FDC** (always capitals, never "Fdc", never "F.D.C.") |
 | **Descriptor** | *Studio web à Wavre* (used under the large logo, in titles and in the legal line) |
 | **Legal / first mention** | "FDC, studio web à Wavre" |
-| **Tagline** | *Des sites web carrés.* |
+| **Tagline** | *Votre site, notre affaire.* (replaced *Des sites web carrés.* in December 2026: the pun needed decoding and spoke about us, not the client) |
 | Retired | "FDC Webdesign", "fdc/webdesign", "agence" (we are one person: "studio" is honest, "agence" oversells) |
 
 **Domain.** `fdc-webdesign.be` is dropped. Candidates, in order of preference: `fdc.be`, `fdcstudio.be`, `studiofdc.be`, `fdc-studio.be`, `fdcweb.be`. **Availability has not been checked**: look them up on dns.be (or at the registrar) before buying. Short beats descriptive; avoid hyphens if a hyphen-free option is free. Once bought, set `NEXT_PUBLIC_SITE_URL` and the e-mail address in `src/content/site.ts`.
 
 ---
 
-## 2. The idea: *carré*
+## 2. The idea: *notre affaire*
 
-In Belgian French, *c’est carré* means: done properly, on time, no loose ends. That is the whole promise to a roofer, an accountant or a dentist who does not want to think about their website.
+*C’est notre affaire* means: we handle it, it is our job. The site, the hosting, the changes: the client does not have to think about it. That is the whole promise to a roofer, an accountant or a dentist who does not want to think about their website.
 
-The identity takes the word literally:
+The identity is built on a soft square:
 
 - **The symbol is a square with soft corners**: rigorous on the inside, friendly on the outside (*carré, sans la raideur*). Inside it, three white shapes: a full-width bar, a column and a block. It is the wireframe of a web page, and together the shapes read as an **F**. It is also a nod to the *F-pattern*, the way people actually scan a web page: across the top, across again, then down the left.
 - **The symbol is drawn on a 12-unit grid**, the same 12 columns as the website. Margins are 2 units, gutters 1 unit. Corners: 3 units on the square, 1 unit on the inner shapes (so the bar and column end in round caps).
 - **The website's home hero is the symbol at page scale**, in rounded panels: a pale-pink bar with the headline, an ink column, a red block with the offer, and open space for the explanation.
 
-What *carré* means in practice (use these as a checklist for every piece we publish):
+What *notre affaire* means in practice (use these as a checklist for every piece we publish):
 
 1. **Clair** — one price per month, what is included written out, no jargon.
 2. **Tenu** — dates are commitments: maquette in 72 h, online in 14 days.

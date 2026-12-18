@@ -9,8 +9,8 @@ Brackets `[…]` = to be filled by Filip. Never publish a bracket.
 
 | Use | Copy |
 |---|---|
-| **Tagline** (logo, ads, social) | Des sites web carrés. |
-| Promesse courte | Un site carré. Un prix par mois. Un seul interlocuteur. |
+| **Tagline** (logo, ads, social) | Votre site, notre affaire. |
+| Promesse courte | Votre site, notre affaire. Un prix par mois. Un seul interlocuteur. |
 | Offre d’entrée | Votre maquette, gratuite, en 72 h. |
 | Sous-titre site | Studio web à Wavre. Brabant wallon et Bruxelles. |
 | Appel à l’action (partout, identique) | **Demander ma maquette** |
@@ -20,7 +20,7 @@ Brackets `[…]` = to be filled by Filip. Never publish a bracket.
 ## 2. Boilerplate
 
 **10 mots**
-> FDC, studio web à Wavre : des sites carrés, sur abonnement.
+> FDC, studio web à Wavre : votre site, notre affaire, sur abonnement.
 
 **25 mots**
 > FDC crée, héberge et entretient les sites web des indépendants et PME du Brabant wallon et de Bruxelles, pour un prix mensuel fixe.
@@ -40,7 +40,7 @@ Brackets `[…]` = to be filled by Filip. Never publish a bracket.
 The site already uses this copy (`src/app/**`). Keep the two in sync: edit here first, then in the code.
 
 ### Accueil
-- **H1** : Des sites web carrés.
+- **H1** : Votre site, notre affaire.
 - **Colonne noire** : Pour les métiers qui n’ont pas le temps de s’en occuper. *(liste des secteurs)*
 - **Bloc rouge** : Votre maquette, gratuite, en 72 h. — `[3]` places de lancement, sans engagement. — [Demander ma maquette]
 - **Texte** : Un site rapide, clair et entretenu pour votre entreprise. Création, hébergement et modifications sont compris dans un abonnement mensuel. Vous voyez votre maquette avant de payer quoi que ce soit.
@@ -100,13 +100,13 @@ The site already uses this copy (`src/app/**`). Keep the two in sync: edit here 
 ## 6. Profils sociaux
 
 **LinkedIn (entreprise), slogan** (≤ 120 car.)
-> Des sites web carrés pour les indépendants et PME du Brabant wallon et de Bruxelles. Studio web à Wavre.
+> Votre site, notre affaire. Sites web sur abonnement pour les indépendants et PME du Brabant wallon et de Bruxelles.
 
 **LinkedIn (Filip), titre**
 > Je crée et j’entretiens les sites web des indépendants du Brabant wallon · FDC, studio web à Wavre
 
 **Facebook / Instagram, bio** (≤ 150 car.)
-> Studio web à Wavre. Des sites carrés, sur abonnement. Votre maquette gratuite en 72 h ↓
+> Studio web à Wavre. Votre site, notre affaire. Maquette gratuite en 72 h ↓
 
 **Lien en bio** : `fdc-webdesign.be/contact/`
 
@@ -122,7 +122,7 @@ Fondateur
 dudafilip@icloud.com
 fdc-webdesign.be
 
-Des sites web carrés.
+Votre site, notre affaire.
 ```
 
 ## 8. Signature e-mail (texte)

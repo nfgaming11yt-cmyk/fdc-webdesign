@@ -35,7 +35,7 @@ HEADLINES = [
     "Vous voyez avant de payer",
     "Rapide sur mobile",
     "Prix finaux, sans TVA",
-    "Des sites web carrés",
+    "Votre site, notre affaire",
     "Créé et entretenu pour vous",
 ]
 PRICE_HEADLINE = f"Sans apport, dès {PRICE_FROM} €/mois"
@@ -67,7 +67,7 @@ AD_GROUPS = [
      ["site web abonnement", "site internet abonnement mensuel", "site internet par mois",
       "site web sans frais de création", "location site internet", "site web mensualité"]),
     (GENERIC, "Refonte site web", "/", "refonte", "",
-     ["Refonte de votre site web", "Votre site, remis au carré"],
+     ["Refonte de votre site web", "Votre site, remis à neuf"],
      "Votre site est lent ou daté ? Recevez une maquette de la nouvelle version en 72 h.",
      ["refonte site web", "refonte site internet", "refaire son site internet",
       "moderniser site web", "nouveau site internet entreprise"]),

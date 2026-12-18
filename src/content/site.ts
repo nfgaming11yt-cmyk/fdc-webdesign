@@ -7,7 +7,7 @@
 export const site = {
   name: "FDC",
   descriptor: "Studio web à Wavre",
-  tagline: "Des sites web carrés.",
+  tagline: "Votre site, notre affaire.",
   // Override with NEXT_PUBLIC_SITE_URL (e.g. for a preview deployment).
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://fdc-webdesign.be",
   domain: "fdc-webdesign.be",

@@ -46,7 +46,7 @@ export default function Home() {
         <div className="grid grid-cols-12 gap-3 sm:gap-4">
           <div className="panel build-x col-span-12 bg-blush px-6 pb-8 pt-20 sm:px-10 sm:pt-32 lg:col-span-10">
             <h1 id="hero-title" className="display build-content text-[clamp(50px,8.4vw,124px)]">
-              Des sites web carrés.
+              Votre site, notre{"\u00a0"}affaire.
             </h1>
           </div>
 

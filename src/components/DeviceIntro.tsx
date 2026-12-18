@@ -99,7 +99,7 @@ export default function DeviceIntro({ children }: { children: React.ReactNode })
         </div>
 
         <div className="intro-lead container-x">
-          <p className="display text-[clamp(34px,5vw,72px)]">Entrez dans un site carré.</p>
+          <p className="display text-[clamp(34px,5vw,72px)]">Entrez. On s’occupe du reste.</p>
           <p className="mt-3 inline-flex items-center gap-2 text-[15px] text-steel" aria-hidden="true">
             <span className="intro-cue" />
             Faites défiler

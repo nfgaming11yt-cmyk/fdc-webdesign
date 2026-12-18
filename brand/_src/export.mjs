@@ -44,7 +44,7 @@ body{margin:0;width:1200px;height:630px;background:#FAF9F7;font-family:F;display
 .txt{grid-column:8/span 5;align-self:end;font-size:24px;color:#1D1D1F;padding-left:12px}
 .txt svg{display:block;margin-bottom:14px}
 </style></head><body>
-<div class="bar">Des sites web carrés.</div>
+<div class="bar">Votre site, notre&nbsp;affaire.</div>
 <div class="col"></div><div class="blk">Votre maquette, gratuite, en 72 h.</div>
 <div class="txt">${logo}Studio web à Wavre</div>
 </body></html>`);
