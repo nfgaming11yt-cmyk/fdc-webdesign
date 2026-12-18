@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { setupFee } from "@/content/site";
+import { eur, minimumMonths, setupFee } from "@/content/site";
 import PlanCards, { type PricingMode } from "./PlanCards";
 
 const options: { id: PricingMode; label: string }[] = [
@@ -29,8 +29,8 @@ export default function PricingToggle() {
         </div>
         <p key={mode} className="swap max-w-[52ch] text-steel" aria-live="polite">
           {mode === "setup"
-            ? `Vous payez la création une fois (${setupFee} € HTVA), puis un abonnement mensuel tout compris.`
-            : "Aucun frais de création : seulement l’abonnement mensuel, avec une durée minimale d’engagement [À préciser]."}
+            ? `Vous payez la création une fois (${eur(setupFee)}), puis un abonnement mensuel tout compris, sans engagement.`
+            : `Rien à payer au départ : seulement l’abonnement mensuel, avec un engagement de ${minimumMonths} mois. Ensuite, vous arrêtez quand vous voulez.`}
         </p>
       </div>
       <div className="mt-10">

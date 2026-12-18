@@ -27,7 +27,7 @@ Je vous propose de vous envoyer, gratuitement, une maquette de ce que pourrait �
 
 Filip
 FDC, studio web à Wavre
-[TÉLÉPHONE]
+0488 82 58 06
 
 *Vous ne souhaitez plus recevoir de message de ma part ? Répondez « stop », je ne vous recontacterai pas.*
 
@@ -38,7 +38,7 @@ Bonjour,
 
 Je me permets une seule relance : la maquette gratuite de votre page d’accueil tient toujours. 72 h après votre « oui », vous l’avez dans votre boîte mail.
 
-Pour vous faire une idée de ce que je construis : [DOMAINE]/realisations/
+Pour vous faire une idée de ce que je construis : fdc-webdesign.be/realisations/
 
 Bonne journée,
 Filip
@@ -103,7 +103,7 @@ Bonjour {{prénom}},
 Avez-vous eu le temps de regarder la maquette ? Si c’est plus simple, je peux vous la présenter en 15 minutes par téléphone ou passer vous voir à {{commune}}.
 
 Filip
-[TÉLÉPHONE]
+0488 82 58 06
 
 ---
 
@@ -117,8 +117,8 @@ Bonjour {{prénom}},
 Comme convenu, voici le devis pour le site de {{entreprise}} (en pièce jointe).
 
 En résumé :
-- Formule {{Essentiel / Pro / Premium}} : {{prix}} €/mois HTVA
-- Création : {{[790] € HTVA, une seule fois / 0 € avec la formule sans apport}}
+- Formule {{Essentiel / Pro / Premium}} : {{prix}} €/mois
+- Création : {{590 €, une seule fois, sans engagement / 0 € avec la formule sans apport, engagement 12 mois}}
 - Mise en ligne : 14 jours après validation de la maquette
 
 Le devis est valable 30 jours. Pour l’accepter, il suffit de me le renvoyer signé avec la mention « Bon pour accord », ou de répondre « J’accepte le devis {{numéro_devis}} » à cet e-mail.
@@ -126,7 +126,7 @@ Le devis est valable 30 jours. Pour l’accepter, il suffit de me le renvoyer si
 Une question sur une ligne ? Appelez-moi, c’est plus rapide.
 
 Filip
-[TÉLÉPHONE]
+0488 82 58 06
 
 ### C2. Relance devis (J+7)
 **Objet :** Re: Devis {{numéro_devis}}
@@ -177,7 +177,7 @@ Ce qui est en place :
 - {{fiche Google Business Profile reliée / référencement local}} ;
 - formulaire de contact : les demandes arrivent sur {{e-mail client}}.
 
-Pour toute modification, écrivez-moi simplement à [EMAIL] en décrivant ce que vous voulez changer. Votre formule comprend {{1 / 3 / un nombre illimité de}} modification(s) par mois.
+Pour toute modification, écrivez-moi simplement à dudafilip@icloud.com en décrivant ce que vous voulez changer. Votre formule comprend {{1 / 3 / 5}} modification(s) par mois.
 
 Bonne continuation,
 Filip
@@ -227,9 +227,9 @@ Filip
 
 Bonjour {{prénom}},
 
-Sauf erreur de ma part, la facture {{numéro}} de {{montant}} € TVAC, échue le {{date}}, n’est pas encore réglée. Si le paiement est parti entre-temps, ignorez ce message.
+Sauf erreur de ma part, la facture {{numéro}} de {{montant}} €, échue le {{date}}, n’est pas encore réglée. Si le paiement est parti entre-temps, ignorez ce message.
 
-IBAN : [IBAN] — communication : {{communication structurée}}
+IBAN : BE29 3632 1677 8064 — communication : {{communication structurée}}
 
 Merci,
 Filip
@@ -239,12 +239,12 @@ Filip
 
 Bonjour {{prénom}},
 
-La facture {{numéro}} ({{montant}} € TVAC, échue le {{date}}) reste impayée. Pouvez-vous me dire quand le paiement est prévu ? Si quelque chose pose problème, appelez-moi : on trouve une solution.
+La facture {{numéro}} ({{montant}} €, échue le {{date}}) reste impayée. Pouvez-vous me dire quand le paiement est prévu ? Si quelque chose pose problème, appelez-moi : on trouve une solution.
 
 Conformément aux conditions générales, [À préciser : intérêts / indemnité forfaitaire / suspension du service].
 
 Filip
-[TÉLÉPHONE]
+0488 82 58 06
 
 ---
 
@@ -257,7 +257,7 @@ Bonjour {{prénom}},
 
 Je confirme la résiliation de votre abonnement {{formule}}, effective le {{date}}, conformément aux conditions générales.
 
-Ce qui se passe ensuite : [À préciser selon les CG : transfert du nom de domaine, export du site, date d’arrêt de l’hébergement].
+Ce qui se passe ensuite : votre nom de domaine reste à votre nom, et je vous envoie d’ici le {{date}} vos contenus et une copie complète de votre site. L’hébergement s’arrête le {{date_fin}} ; si vous voulez le transférer chez un autre prestataire, je m’en occupe avec lui.
 
 Merci pour ces {{n}} mois. Si vous avez un retour à me faire, même critique, il m’aidera.
 

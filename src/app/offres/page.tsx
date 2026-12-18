@@ -5,7 +5,7 @@ import { comparison, faq, plans } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Offres et tarifs — sites web sur abonnement",
-  description: "Trois formules mensuelles tout compris : hébergement, sécurité et modifications. Avec ou sans frais de création. Prix HTVA.",
+  description: "Trois formules mensuelles tout compris : hébergement, sécurité et modifications. Avec ou sans frais de création. TVA non applicable.",
   alternates: { canonical: "/offres/" },
 };
 
@@ -16,7 +16,7 @@ export default function Offres() {
         <SectionHead
           as="h1"
           title="Un prix par mois. Tout est compris."
-          intro="Hébergement, nom de domaine, sécurité et modifications : pas de facture surprise. Tous les prix sont HTVA."
+          intro="Hébergement, nom de domaine, sécurité et modifications : pas de facture surprise. Prix finaux, TVA non applicable."
         />
       </section>
 

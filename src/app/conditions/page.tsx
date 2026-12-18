@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
-import { setupFee } from "@/content/site";
+import { eur, minimumMonths, setupFee } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Conditions générales",
@@ -23,9 +23,10 @@ export default function Conditions() {
       </p>
       <h2>3. Formules et prix</h2>
       <ul>
-        <li>Création + abonnement : frais de création uniques de {setupFee}&nbsp;€ HTVA, puis abonnement mensuel selon la formule choisie.</li>
-        <li>Sans apport : pas de frais de création, abonnement mensuel avec une durée minimale d’engagement de [À préciser] mois.</li>
-        <li>Tous les prix sont exprimés hors TVA. [À préciser : modalités et échéances de paiement.]</li>
+        <li>Création + abonnement : frais de création uniques de {eur(setupFee)}, puis abonnement mensuel selon la formule choisie, sans durée minimale.</li>
+        <li>Sans apport : pas de frais de création, abonnement mensuel avec une durée minimale d’engagement de {minimumMonths} mois, puis de mois en mois.</li>
+        <li>Les prix ne sont pas modifiés pendant les 12 premiers mois. Ensuite, toute modification est annoncée par écrit au moins un mois à l’avance ; le client peut alors résilier sans frais.</li>
+        <li>FDC relève du régime de la franchise des petites entreprises : TVA non applicable. Les prix indiqués sont des prix finaux. [À préciser : modalités et échéances de paiement.]</li>
       </ul>
       <h2>4. Délais</h2>
       <p>
@@ -33,9 +34,17 @@ export default function Conditions() {
         photos, logo) fournis par le client.
       </p>
       <h2>5. Résiliation</h2>
-      <p>[À préciser : préavis, résiliation pendant la durée minimale (formule sans apport), sort du site et du nom de domaine.]</p>
+      <p>
+        Le client peut résilier à tout moment, par écrit (e-mail compris). L’abonnement prend fin à la fin du mois en cours. En formule
+        sans apport, une résiliation avant la fin des {minimumMonths} premiers mois reste possible, mais les mensualités restantes
+        jusqu’au terme de cette durée sont dues. [À préciser : préavis éventuel.]
+      </p>
       <h2>6. Propriété du site</h2>
-      <p>[À préciser : propriété du design, du code et des contenus selon la formule, conditions de transfert.]</p>
+      <p>
+        Le nom de domaine est enregistré au nom du client. Les textes, photos et logos fournis par le client restent sa propriété. À la
+        fin de l’abonnement, FDC remet au client ses contenus et une copie complète du site, qu’il peut faire héberger ailleurs.
+        [À préciser : droits sur le design et le code, conditions de transfert.]
+      </p>
       <h2>7. Droit applicable</h2>
       <p>Droit belge. [À préciser : tribunaux compétents.]</p>
     </LegalPage>

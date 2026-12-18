@@ -10,12 +10,12 @@ Copy follows `brand/BRAND.md` §9–10: only the promises we can keep, no superl
 
 - **Goal:** maquette requests (the contact form) from businesses in Brabant wallon and Brussels.
 - **Conversion:** one submitted contact form. Secondary (observation only): clicks on the phone number.
-- **Target cost per request:** `[À décider]`. Rule of thumb for a decision: one Pro client at `[99]` €/month over 24 months is worth `[2 376]` € HTVA plus setup; even at a 1-in-5 request-to-client rate, a request is worth paying a real amount for. Revisit after the first 20 requests.
+- **Target cost per request:** `[À décider]`. Rule of thumb for a decision: one Pro client sans apport at 99 €/month over 24 months is worth 2 376 €; even at a 1-in-5 request-to-client rate, a request is worth paying a real amount for. Revisit after the first 20 requests.
 
 ## 2. Before launching (blocking)
 
-1. **Domain bought** and the site live on it (Final URLs in the CSVs are `https://[DOMAINE]/…`: set `DOMAIN` in `brand/_src/build_sea.py` and rebuild).
-2. **Prices filled in** (`PRICE_FROM` in the script adds the "Dès … €/mois HTVA" headline).
+1. **Site live on fdc-webdesign.be** (the Final URLs in the CSVs point there).
+2. **Prices filled in** (`PRICE_FROM` in the script adds the "Sans apport, dès … €/mois" headline).
 3. **Conversion tracking without breaking the "no cookie banner" rule.** The standard Google Ads tag (gtag) sets cookies, which in Belgium needs prior consent and therefore a cookie banner, which the site deliberately does not have. Two options, Filip decides:
    - **A. Offline conversions (recommended, cookie-free).** Add a hidden `gclid` field to the contact form, filled from the `?gclid=` URL parameter (no cookie stored). The click ID arrives with the request in the e-mail. Once a month, upload the requests (gclid + date) in Google Ads → Goals → Conversions → Uploads. Mention it in the privacy policy ("identifiant de clic publicitaire"). Small code change in `ContactForm.tsx`, not done yet.
    - **B. Google tag + consent banner + Consent Mode v2.** More automatic, but adds a banner and a third-party script, and costs Lighthouse points.
@@ -55,7 +55,7 @@ Every week for the first month: Search terms report → add irrelevant queries a
 ## 6. Ad copy (shared core)
 
 Headlines (≤ 30):
-Studio web à Wavre · Maquette gratuite en 72 h · En ligne en 14 jours · Un prix par mois, tout compris · Un seul interlocuteur · Sans engagement · Brabant wallon et Bruxelles · Hébergement et mises à jour · Vous voyez avant de payer · Rapide sur mobile · Prix affichés HTVA · Des sites web carrés · Créé et entretenu pour vous · *(once filled)* Dès `[59]` €/mois HTVA
+Studio web à Wavre · Maquette gratuite en 72 h · En ligne en 14 jours · Un prix par mois, tout compris · Un seul interlocuteur · Sans engagement · Brabant wallon et Bruxelles · Hébergement et mises à jour · Vous voyez avant de payer · Rapide sur mobile · Prix finaux, sans TVA · Des sites web carrés · Créé et entretenu pour vous · *(once filled)* Dès `[59]` €/mois HTVA
 
 Descriptions (≤ 90):
 1. Recevez la maquette de votre page d’accueil en 72 h. Gratuite et sans engagement.
@@ -71,16 +71,16 @@ Each ad group adds two headlines of its own (e.g. *Site web pour électriciens*,
 
 | Text | Line 1 | Line 2 | URL |
 |---|---|---|---|
-| Voir les prix | Trois formules mensuelles | Prix affichés HTVA | `/offres/` |
+| Voir les prix | Trois formules mensuelles | TVA non applicable | `/offres/` |
 | Maquette gratuite | Reçue en 72 h | Sans engagement | `/contact/` |
-| Projets de démonstration | Pour des métiers comme le vôtre | Couvreur, comptable, dentiste… | `/realisations/` |
+| Nos réalisations | Des sites en ligne | Voyez le travail en vrai | `/realisations/` |
 | Qui est derrière FDC | Filip, basé à Wavre | Un seul interlocuteur | `/a-propos/` |
 
-**Callouts** (≤ 25): Maquette en 72 h · Sans engagement · Basé à Wavre · Prix affichés HTVA · Hébergement compris · Un seul interlocuteur
+**Callouts** (≤ 25): Maquette en 72 h · Sans engagement · Basé à Wavre · Prix finaux, sans TVA · Hébergement compris · Un seul interlocuteur
 
 **Structured snippet** — header *Services*: Sites vitrines, Refonte de site, Hébergement, Maintenance, Référencement local
 
-**Call asset:** `[TÉLÉPHONE]`, only during the hours Filip actually picks up.
+**Call asset:** `0488 82 58 06`, only during the hours Filip actually picks up.
 
 **Image assets:** `brand/logos/png/fdc-symbole-couleur-1200.png` (square logo) and `fdc-logo-petit-couleur-1200.png` (landscape logo).
 

@@ -129,20 +129,31 @@ Shared components: `Nav` (logo petit, pill links Réalisations · Offres · À p
 
 ### Page content (copy source: `brand/copy/COPY.md`)
 - **Accueil:** laptop intro (`DeviceIntro`, see Motion) wrapping the hero, laid out like the symbol in rounded panels: blush bar with H1 "Des sites web carrés." → ink column (who it is for + sectors) → red block "Votre maquette, gratuite, en 72 h." + CTA + launch spots → plain text (subline, "Voir les prix", "Voir les réalisations") → Méthode (4 numbered sand cards) → Offres teaser (3 plans + sand "Formule sans apport" banner) → Engagements (14 j / 0 € / 1) → footer.
-- **Réalisations:** H1 "Ce qu’on construit pour des métiers comme le vôtre." + honest note that the businesses are fictional → 5 demo cards in rounded browser frames, labelled `démo` → blush "Votre entreprise pourrait être ici." card.
+- **Réalisations:** H1 "Ce qu’on a construit, en ligne et entretenu." + honest intro → real, live projects only (from `src/content/projects.ts`: screenshot in a rounded browser frame, name, sector, town, summary, tags, "Voir le site") → blush "Votre entreprise pourrait être ici." card. Currently one project: le-maca.be.
 - **Offres:** H1 "Un prix par mois. Tout est compris." → toggle **Création + abonnement** / **Sans apport** (`aria-pressed`) → 3 plan cards (Pro is ink with a red pill "Recommandé" badge; never "Le plus choisi": there are no clients yet) → comparison table (scrolls on mobile) → FAQ (`<details>`).
 - **À propos:** H1 "Un studio. Un seul interlocuteur." + Filip's first-person bio + photo slot → values Local / Clair / Suivi → zone d’intervention as town pills, Wavre in red.
 - **Contact:** H1 "Votre maquette, gratuite, en 72 h." + J+0 / J+3 / J+17 + contact details → ink form panel (sector buttons with `aria-pressed`, nom, entreprise, e-mail, site actuel) → success "Demande envoyée. On s’y met."
 
+### Pricing (validated by Filip, December 2026, in `src/content/site.ts`; FDC is under the TVA franchise regime, so prices are final and pages say "TVA non applicable", never "HTVA")
+| Plan | Création + abonnement (590 € once, no minimum term) | Sans apport (0 € upfront, 12-month minimum, then monthly) |
+|---|---|---|
+| Essentiel | 35 €/mois | 59 €/mois |
+| Pro | 69 €/mois | 99 €/mois |
+| Premium | 119 €/mois | 149 €/mois |
+Fair-pricing rules shown on the site: domain registered in the client's name; on leaving, the client gets their content and a full copy of the site; no price change in the first 12 months, then one month's written notice; the first-year total is shown next to the sans-apport price. Premium includes 5 modifications/month (not unlimited).
+
+### Contact details (in `src/content/site.ts`)
+Domain fdc-webdesign.be, e-mail dudafilip@icloud.com, GSM 0488 82 58 06, IBAN only in the brand kit (devis, payment e-mails), never in `src/` (site.ts ends up in client JS).
+
 ### Placeholders — never invent these, keep them visibly bracketed until Filip provides them
-`[59]` `[99]` `[149]` €/mois, `[790]` € création, `[EMAIL]`, `[TÉLÉPHONE]`, `[BE0XXX.XXX.XXX]` (TVA), `[DOMAINE]`, `[ADRESSE]`, `[IBAN]`, Filip's bio paragraph, portrait photo, FAQ answers marked `[À préciser …]`, legal page contents. Keep all prices and contact details in **one** file (`src/content/site.ts`) so they change in one place.
+`[BE0XXX.XXX.XXX]` (enterprise/TVA number: not attributed yet, `site.vat` is `null`; street address not public yet, only "1300 Wavre"), Filip's bio paragraph, portrait photo, FAQ answers marked `[À préciser …]`, legal page contents. Keep all prices and contact details in **one** file (`src/content/site.ts`) so they change in one place.
 
 ---
 
 ## Content & honesty rules (important)
 
 - **Do not mention AI anywhere on the site** (no "conçu avec l'IA", no AI badges, no AI FAQ). Filip asked for this explicitly.
-- FDC has no clients yet. **No fake testimonials, ratings, client logos, "X clients satisfaits" counters or invented stats.** Demo projects are always labelled `démo` and the Réalisations page says the businesses are fictional.
+- **No fake testimonials, ratings, client logos, "X clients satisfaits" counters or invented stats.** **No demo or invented projects**: Réalisations lists real sites only, shown with the client’s agreement.
 - Promises shown on the site (14 jours, maquette en 72 h, 0 € maquette) are commitments — don't add new ones without asking.
 - French copy: Belgian conventions (TVA, HTVA, "GSM" acceptable), proper typographic apostrophes (’) and non-breaking spaces before `€`, `?`, `!`, `:` where natural.
 
@@ -185,7 +196,7 @@ src/
     PricingToggle.tsx (client)  ContactForm.tsx (client)
   content/
     site.ts               prices, contact details, nav links
-    projects.ts           demo projects (name, sector, colors, headline, CTA, tags)
+    projects.ts           real projects (name, domain, sector, town, summary, tags, screenshot)
 public/
   _headers  og.png  favicon.svg  brand/ (logo SVGs + e-mail PNG)
 brand/                    brand kit: BRAND.md, index.html, logos, copy, sea, emails, devis, _src scripts

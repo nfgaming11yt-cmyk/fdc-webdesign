@@ -49,7 +49,7 @@ The site already uses this copy (`src/app/**`). Keep the two in sync: edit here 
   2. Vos retours — On ajuste ensemble textes, couleurs et photos jusqu’à ce que ce soit vraiment vous.
   3. En ligne en 14 jours — Votre site est publié, rapide sur mobile et prêt à être trouvé sur Google.
   4. On s’en occupe — Hébergement, sécurité, modifications : un abonnement, un seul interlocuteur.
-- **Offres — Un prix par mois. Tout est compris.** Hébergement, sécurité et modifications : pas de facture surprise. Prix HTVA.
+- **Offres — Un prix par mois. Tout est compris.** Hébergement, sécurité et modifications : pas de facture surprise. TVA non applicable.
 - **Engagements — Ce qu’on vous promet, noir sur blanc.** 14 j · 0 € · 1
 - **Pied de page** : Parlons de votre site.
 
@@ -60,8 +60,9 @@ The site already uses this copy (`src/app/**`). Keep the two in sync: edit here 
 - FAQ : Les questions qu’on nous pose. *(réponses `[À préciser]` : résiliation, durée minimale, propriété du domaine)*
 
 ### Réalisations
-- **H1** : Ce qu’on construit pour des métiers comme le vôtre.
-- Intro : FDC démarre. Plutôt que d’inventer des clients, on vous montre des projets de démonstration : les entreprises ci-dessous sont fictives, mais chaque site est conçu comme on le ferait pour vous.
+- **H1** : Ce qu’on a construit, en ligne et entretenu.
+- Intro : FDC démarre : voici les sites réalisés jusqu’ici, tous visibles en ligne. Pas de projets inventés, pas de faux clients.
+- Carte projet : capture, nom, secteur et commune, une phrase, fonctionnalités, bouton « Voir le site ».
 - Carte vide : Votre entreprise pourrait être ici.
 
 ### À propos
@@ -73,7 +74,7 @@ The site already uses this copy (`src/app/**`). Keep the two in sync: edit here 
 - **H1** : Votre maquette, gratuite, en 72 h.
 - J+0 Vous remplissez le formulaire. Deux minutes, pas plus. / J+3 Vous recevez la maquette de votre page d’accueil. / J+17 Votre site est en ligne, 14 jours après validation.
 - Bouton : Demander ma maquette → état envoi : « Envoi en cours… » → succès : **Demande envoyée. On s’y met.** Vous recevez votre maquette par e-mail dans les 72 h.
-- Erreur : La demande n’est pas partie. Vérifiez votre connexion et réessayez, ou écrivez directement à `[EMAIL]`.
+- Erreur : La demande n’est pas partie. Vérifiez votre connexion et réessayez, ou écrivez directement à `dudafilip@icloud.com`.
 
 ### Pages par métier (à venir, modèle)
 `/site-web-[metier]-[commune]/`
@@ -92,7 +93,7 @@ The site already uses this copy (`src/app/**`). Keep the two in sync: edit here 
 >
 > Comment ça marche : vous recevez une maquette de votre page d’accueil en 72 h, gratuitement et sans engagement. Si elle vous convient, votre site est en ligne 14 jours après validation. Ensuite, un abonnement mensuel couvre l’hébergement, la sécurité et les modifications.
 >
-> Un prix par mois, affiché HTVA. Un seul interlocuteur, du premier appel au suivi.
+> Un prix par mois, final. Un seul interlocuteur, du premier appel au suivi.
 - **Bouton** : Demander un devis → `/contact/`
 - **Premier post** : Je lance FDC à Wavre et je réserve `[3]` places de lancement aux indépendants du Brabant wallon. Votre maquette, gratuite, en 72 h. → Demander ma maquette
 
@@ -107,7 +108,7 @@ The site already uses this copy (`src/app/**`). Keep the two in sync: edit here 
 **Facebook / Instagram, bio** (≤ 150 car.)
 > Studio web à Wavre. Des sites carrés, sur abonnement. Votre maquette gratuite en 72 h ↓
 
-**Lien en bio** : `[DOMAINE]/contact/`
+**Lien en bio** : `fdc-webdesign.be/contact/`
 
 ## 7. Carte de visite
 
@@ -117,9 +118,9 @@ Verso (fond Lait) :
 Filip [NOM]
 Fondateur
 
-[TÉLÉPHONE]
-[EMAIL]
-[DOMAINE]
+0488 82 58 06
+dudafilip@icloud.com
+fdc-webdesign.be
 
 Des sites web carrés.
 ```
@@ -128,7 +129,7 @@ Des sites web carrés.
 ```
 Filip [NOM]
 FDC, studio web à Wavre
-[TÉLÉPHONE] · [DOMAINE]
+0488 82 58 06 · fdc-webdesign.be
 ```
 HTML version: `brand/emails/signature.html`.
 

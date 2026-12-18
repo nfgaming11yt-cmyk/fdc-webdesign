@@ -32,11 +32,11 @@ export default function Contact() {
           <dl className="mt-10 grid gap-5 sm:grid-cols-2">
             <div>
               <dt className="text-[14px] font-semibold text-steel">E-mail</dt>
-              <dd className="mt-1">{site.email}</dd>
+              <dd className="mt-1"><a href={`mailto:${site.email}`} className="link">{site.email}</a></dd>
             </div>
             <div>
               <dt className="text-[14px] font-semibold text-steel">Téléphone</dt>
-              <dd className="mt-1">{site.phone}</dd>
+              <dd className="mt-1"><a href={site.phoneHref} className="link">{site.phone}</a></dd>
             </div>
             <div>
               <dt className="text-[14px] font-semibold text-steel">Basé à</dt>
