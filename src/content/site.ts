@@ -2,8 +2,10 @@
 // Bracketed values are placeholders: Filip must provide them. Never guess.
 
 export const site = {
-  name: "FDC Webdesign",
-  // Placeholder until the .be domain is bought; override with NEXT_PUBLIC_SITE_URL.
+  name: "FDC",
+  descriptor: "Studio web à Wavre",
+  tagline: "Des sites web carrés.",
+  // Placeholder until the .be domain is chosen and bought; override with NEXT_PUBLIC_SITE_URL.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://fdc-webdesign.pages.dev",
   locality: "Wavre",
   region: "Brabant wallon",

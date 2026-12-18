@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { sectors } from "@/content/site";
+import { sectors, site } from "@/content/site";
 
 type Status = "idle" | "sending" | "done" | "error";
 
@@ -23,8 +23,8 @@ export default function ContactForm() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: accessKey,
-          subject: `Demande de maquette — ${data.entreprise || data.nom}`,
-          from_name: "Site FDC Webdesign",
+          subject: `Demande de maquette : ${data.entreprise || data.nom}`,
+          from_name: "Site FDC",
           secteur: sector ?? "Non précisé",
           ...data,
         }),
@@ -41,25 +41,22 @@ export default function ContactForm() {
 
   if (status === "done") {
     return (
-      <div className="pop flex min-h-[520px] flex-col items-start justify-center" role="status">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-volt text-[24px] text-ink" aria-hidden="true">✓</span>
-        <p className="display mt-8 text-[clamp(40px,5vw,64px)]">
-          <span className="block text-white">Merci !</span>
-          <span className="block text-on-ink-dim">On s’y met.</span>
-        </p>
-        <p className="mt-5 max-w-sm text-[16px] text-on-ink">Vous recevez votre maquette par e-mail dans les 72 h.</p>
+      <div className="stamp flex min-h-[480px] flex-col items-start justify-center" role="status">
+        <span className="h-12 w-12 bg-signal" aria-hidden="true" />
+        <p className="display mt-8 text-[clamp(40px,5vw,72px)]">Demande envoyée. On s’y met.</p>
+        <p className="mt-5 max-w-sm text-on-ink">Vous recevez votre maquette par e-mail dans les 72 h.</p>
       </div>
     );
   }
 
   const input =
-    "mt-2 block w-full min-h-[52px] rounded-[14px] border border-white/12 bg-white/[0.04] px-4 text-[16px] text-white placeholder:text-on-ink-dim focus:border-volt focus:outline-none";
+    "mt-2 block w-full min-h-[52px] border-0 border-b-2 border-white/60 bg-white/[0.06] px-4 text-[16px] text-white placeholder:text-on-ink focus:border-white focus:bg-white/[0.12]";
 
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <fieldset>
-        <legend className="label text-on-ink">Votre secteur</legend>
+        <legend className="text-[15px] font-semibold">Votre secteur</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {[...sectors, "Autre"].map((s) => (
             <button
@@ -67,8 +64,8 @@ export default function ContactForm() {
               type="button"
               aria-pressed={sector === s}
               onClick={() => setSector(sector === s ? null : s)}
-              className={`min-h-11 rounded-full border px-4 text-[14px] transition-colors ${
-                sector === s ? "border-volt bg-volt text-ink" : "border-white/15 text-on-ink hover:border-white/40 hover:text-white"
+              className={`min-h-11 border-2 px-4 text-[15px] font-medium ${
+                sector === s ? "border-signal bg-signal text-white" : "border-white/40 text-on-ink hover:border-white hover:text-white"
               }`}
             >
               {s}
@@ -77,36 +74,36 @@ export default function ContactForm() {
         </div>
       </fieldset>
       <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block text-[14px] text-on-ink">
+        <label className="block text-[15px] font-semibold">
           Nom
           <input name="nom" required autoComplete="name" className={input} />
         </label>
-        <label className="block text-[14px] text-on-ink">
+        <label className="block text-[15px] font-semibold">
           Entreprise
           <input name="entreprise" required autoComplete="organization" className={input} />
         </label>
       </div>
-      <label className="block text-[14px] text-on-ink">
+      <label className="block text-[15px] font-semibold">
         E-mail
         <input name="email" type="email" required autoComplete="email" className={input} />
       </label>
-      <label className="block text-[14px] text-on-ink">
-        Site actuel <span className="text-on-ink-dim">(facultatif)</span>
+      <label className="block text-[15px] font-semibold">
+        Site actuel <span className="font-normal text-on-ink">(facultatif)</span>
         <input name="site_actuel" type="url" inputMode="url" placeholder="https://" autoComplete="url" className={input} />
       </label>
       <button
         type="submit"
         disabled={status === "sending"}
-        className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-volt px-7 text-[16px] font-medium text-ink transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+        className="btn btn-signal w-full disabled:opacity-60"
       >
-        {status === "sending" ? "Envoi…" : "Recevoir ma maquette gratuite →"}
+        {status === "sending" ? "Envoi en cours…" : "Demander ma maquette"}
       </button>
       {status === "error" && (
-        <p role="alert" className="text-[14px] text-volt">
-          L’envoi a échoué. Réessayez ou écrivez-nous directement.
+        <p role="alert" className="border-l-4 border-signal bg-white/[0.06] p-3 text-[15px] text-white">
+          La demande n’est pas partie. Vérifiez votre connexion et réessayez, ou écrivez directement à {site.email}.
         </p>
       )}
-      <p className="text-[13px] leading-relaxed text-on-ink-dim">
+      <p className="text-[14px] leading-relaxed text-on-ink">
         Vos données servent uniquement à répondre à votre demande. Voir la{" "}
         <a href="/confidentialite/" className="underline underline-offset-2 hover:text-white">politique de confidentialité</a>.
       </p>

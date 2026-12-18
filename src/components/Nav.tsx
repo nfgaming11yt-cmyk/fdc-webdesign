@@ -8,13 +8,13 @@ import Logo from "./Logo";
 export default function Nav() {
   const pathname = usePathname();
   return (
-    <header className="relative z-20">
-      <div className="container-x flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-5">
-        <Link href="/" className="inline-flex min-h-11 items-center" aria-label="FDC Webdesign, accueil">
-          <Logo />
+    <header className="border-b-2 border-ink">
+      <div className="container-x flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3 sm:gap-x-8">
+        <Link href="/" className="inline-flex min-h-11 items-center" aria-label="FDC, accueil">
+          <Logo height={30} />
         </Link>
-        <nav aria-label="Navigation principale" className="order-3 w-full sm:order-none sm:w-auto">
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-1 text-[15px] text-graphite">
+        <nav aria-label="Navigation principale" className="order-3 w-full sm:order-none sm:w-auto sm:flex-1">
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-0 text-[16px] font-medium">
             {nav.map((item) => {
               const active = pathname === item.href || pathname === item.href.slice(0, -1);
               return (
@@ -22,8 +22,8 @@ export default function Nav() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`inline-flex min-h-11 items-center underline-offset-[6px] decoration-1 hover:text-ink ${
-                      active ? "text-ink underline" : ""
+                    className={`inline-flex min-h-11 items-center decoration-[3px] underline-offset-[8px] hover:text-signal ${
+                      active ? "text-signal underline" : ""
                     }`}
                   >
                     {item.label}
@@ -33,11 +33,8 @@ export default function Nav() {
             })}
           </ul>
         </nav>
-        <Link
-          href="/contact/"
-          className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-white transition-colors hover:bg-blue"
-        >
-          Maquette gratuite →
+        <Link href="/contact/" className="btn btn-signal min-h-11 px-4 text-[14px] sm:px-5 sm:text-[15px]">
+          Demander ma maquette
         </Link>
       </div>
     </header>

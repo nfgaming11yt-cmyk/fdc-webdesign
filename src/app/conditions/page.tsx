@@ -4,7 +4,7 @@ import { setupFee } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Conditions générales",
-  description: "Conditions générales de FDC Webdesign : abonnement mensuel, formule sans apport, durée minimale, résiliation et propriété du site.",
+  description: "Conditions générales de FDC : abonnement mensuel, formule sans apport, durée minimale, résiliation et propriété du site.",
   alternates: { canonical: "/conditions/" },
 };
 
@@ -13,12 +13,12 @@ export default function Conditions() {
     <LegalPage title="Conditions générales">
       <h2>1. Objet</h2>
       <p>
-        Les présentes conditions encadrent la création, l’hébergement et la maintenance de sites web par FDC Webdesign sous forme d’abonnement
+        Les présentes conditions encadrent la création, l’hébergement et la maintenance de sites web par FDC sous forme d’abonnement
         mensuel.
       </p>
       <h2>2. Maquette gratuite</h2>
       <p>
-        La maquette de page d’accueil est offerte et n’engage le client à rien. Elle reste la propriété de FDC Webdesign tant qu’aucun contrat
+        La maquette de page d’accueil est offerte et n’engage le client à rien. Elle reste la propriété de FDC tant qu’aucun contrat
         n’est signé.
       </p>
       <h2>3. Formules et prix</h2>
