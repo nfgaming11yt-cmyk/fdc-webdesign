@@ -10,19 +10,20 @@ export type Project = {
   town: string;
   summary: string;
   tags: string[];
-  /** Screenshot in public/realisations/, 1600×1000. Optional until taken. */
+  /** Screenshot in public/realisations/, 1440×900 (16:10). Optional until taken. */
   image?: string;
 };
 
 export const projects: Project[] = [
   {
     slug: "le-maca",
-    name: "[NOM]",
+    name: "Le Maca",
     domain: "le-maca.be",
-    url: "https://le-maca.be",
-    sector: "[SECTEUR]",
-    town: "[COMMUNE]",
-    summary: "[À préciser : une phrase sur le projet]",
-    tags: ["[À préciser]"],
+    url: "https://www.le-maca.be/",
+    sector: "Bar d’événements et d’activités",
+    town: "Wavre",
+    summary: "Le site d’un bar de la rue piétonne de Wavre : le programme des soirées, la carte et ses pekets, la privatisation et les horaires, avec un bouton pour réserver.",
+    tags: ["Programme des événements", "Carte & pekets", "Privatisation", "Horaires & accès"],
+    image: "/realisations/le-maca.jpg",
   },
 ];
