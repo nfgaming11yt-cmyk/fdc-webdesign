@@ -173,11 +173,6 @@ body {
   animation: pop 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-/* Pricing toggle swap */
-.swap {
-  animation: show 220ms ease-out both;
-}
-
 /* ── Home intro: the page inside a laptop, scroll to zoom in ───────────
    Driven by CSS vars set from DeviceIntro.tsx: --p (progress 0→1),
    --e (eased), --tilt, --c (page offset once zoomed), --s0, --ty0.

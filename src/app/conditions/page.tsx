@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
-import { eur, minimumMonths, setupFee } from "@/content/site";
+import { eur, minimumMonths, plans } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Conditions générales",
-  description: "Conditions générales de FDC : abonnement mensuel, formule sans apport, durée minimale, résiliation et propriété du site.",
+  description: "Conditions générales de FDC : abonnement mensuel, frais de création, durée minimale, résiliation et propriété du site.",
   alternates: { canonical: "/conditions/" },
 };
 
@@ -23,8 +23,14 @@ export default function Conditions() {
       </p>
       <h2>3. Formules et prix</h2>
       <ul>
-        <li>Création + abonnement : frais de création uniques de {eur(setupFee)}, puis abonnement mensuel selon la formule choisie, sans durée minimale.</li>
-        <li>Sans apport : pas de frais de création, abonnement mensuel avec une durée minimale d’engagement de {minimumMonths} mois, puis de mois en mois.</li>
+        {plans.map((p) => (
+          <li key={p.id}>
+            {p.name} : {eur(p.price)} par mois,{" "}
+            {p.setupFee > 0
+              ? `plus des frais de création uniques de ${eur(p.setupFee)}, sans durée minimale.`
+              : `sans frais de création, avec une durée minimale d’engagement de ${minimumMonths} mois, puis de mois en mois.`}
+          </li>
+        ))}
         <li>Les prix ne sont pas modifiés pendant les 12 premiers mois. Ensuite, toute modification est annoncée par écrit au moins un mois à l’avance ; le client peut alors résilier sans frais.</li>
         <li>FDC relève du régime de la franchise des petites entreprises : TVA non applicable. Les prix indiqués sont des prix finaux. [À préciser : modalités et échéances de paiement.]</li>
       </ul>
@@ -35,8 +41,8 @@ export default function Conditions() {
       </p>
       <h2>5. Résiliation</h2>
       <p>
-        Le client peut résilier à tout moment, par écrit (e-mail compris). L’abonnement prend fin à la fin du mois en cours. En formule
-        sans apport, une résiliation avant la fin des {minimumMonths} premiers mois reste possible, mais les mensualités restantes
+        Le client peut résilier à tout moment, par écrit (e-mail compris). L’abonnement prend fin à la fin du mois en cours. Pour les
+        formules sans frais de création (Pro et Premium), une résiliation avant la fin des {minimumMonths} premiers mois reste possible, mais les mensualités restantes
         jusqu’au terme de cette durée sont dues. [À préciser : préavis éventuel.]
       </p>
       <h2>6. Propriété du site</h2>

@@ -9,7 +9,7 @@ import os
 import sys
 
 DOMAIN = "https://fdc-webdesign.be"
-PRICE_FROM = "59"                # Essentiel sans apport, €/mois, final (0 € de création)
+PRICE_FROM = "89"                # Pro, €/mois, final: lowest plan with 0 € de création
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sea")
 H_MAX, D_MAX, PATH_MAX = 30, 90, 15
@@ -29,7 +29,7 @@ HEADLINES = [
     "En ligne en 14 jours",
     "Un prix par mois, tout compris",
     "Un seul interlocuteur",
-    "Sans engagement",
+    "Maquette sans engagement",
     "Brabant wallon et Bruxelles",
     "Hébergement et mises à jour",
     "Vous voyez avant de payer",
@@ -38,7 +38,7 @@ HEADLINES = [
     "Votre site, notre affaire",
     "Créé et entretenu pour vous",
 ]
-PRICE_HEADLINE = f"Sans apport, dès {PRICE_FROM} €/mois"
+PRICE_HEADLINE = f"0 € de création, dès {PRICE_FROM} €/mois"
 
 DESCRIPTIONS = [
     "Recevez la maquette de votre page d’accueil en 72 h. Gratuite et sans engagement.",

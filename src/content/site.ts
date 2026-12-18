@@ -37,16 +37,16 @@ export const legalLinks = [
   { href: "/conditions/", label: "Conditions générales" },
 ] as const;
 
-// Two ways to pay, same plans:
-// - "setup": one-off creation fee, then a lower monthly price, no minimum term.
-// - "nosetup" (sans apport): no creation fee, higher monthly price, 12-month minimum, then month to month.
-export const setupFee = 590;
+// One price grid (validated by Filip, 18 December 2026):
+// - Essentiel: one-off creation fee, then monthly, no minimum term.
+// - Pro and Premium: no creation fee, monthly, 12-month minimum, then month to month.
 export const minimumMonths = 12;
 
 export type Plan = {
   id: "essentiel" | "pro" | "premium";
   name: string;
-  price: { setup: number; nosetup: number }; // €/mois, final (TVA non applicable)
+  price: number; // €/mois, final (TVA non applicable)
+  setupFee: number; // € once; 0 means no creation fee and a minimumMonths commitment
   pitch: string;
   features: string[];
   featured?: boolean;
@@ -59,14 +59,16 @@ export const plans: Plan[] = [
   {
     id: "essentiel",
     name: "Essentiel",
-    price: { setup: 35, nosetup: 59 },
+    price: 35,
+    setupFee: 270,
     pitch: "Une présence propre et rapide pour être trouvé.",
     features: ["Site vitrine jusqu’à 5 pages", "Hébergement & SSL inclus", "Mises à jour de sécurité", "1 modification par mois"],
   },
   {
     id: "pro",
     name: "Pro",
-    price: { setup: 69, nosetup: 99 },
+    price: 89,
+    setupFee: 0,
     pitch: "Le site qui fait sonner le téléphone.",
     features: [
       "Site jusqu’à 10 pages",
@@ -80,7 +82,8 @@ export const plans: Plan[] = [
   {
     id: "premium",
     name: "Premium",
-    price: { setup: 119, nosetup: 149 },
+    price: 139,
+    setupFee: 0,
     pitch: "Pour aller chercher plus de clients, chaque mois.",
     features: [
       "Pages illimitées",
@@ -92,7 +95,15 @@ export const plans: Plan[] = [
   },
 ];
 
+/** Minimum term in months: none when a creation fee is paid. */
+export const planMinimum = (p: Plan) => (p.setupFee > 0 ? 0 : minimumMonths);
+
+const byPlan = (f: (p: Plan) => string) => plans.map(f) as [string, string, string];
+
 export const comparison: { label: string; values: [string, string, string] }[] = [
+  { label: "Prix mensuel", values: byPlan((p) => `${eur(p.price)}/mois`) },
+  { label: "Frais de création", values: byPlan((p) => eur(p.setupFee)) },
+  { label: "Engagement minimum", values: byPlan((p) => (planMinimum(p) ? `${planMinimum(p)} mois` : "Aucun")) },
   { label: "Nombre de pages", values: ["5", "10", "Illimité"] },
   { label: "Hébergement & SSL", values: ["✓", "✓", "✓"] },
   { label: "Nom de domaine .be", values: ["✓", "✓", "✓"] },
@@ -108,16 +119,16 @@ export const faq: { q: string; a: string }[] = [
   { q: "Combien de temps faut-il pour mettre mon site en ligne ?", a: "14 jours après validation de la maquette, à condition d’avoir reçu vos textes et photos." },
   { q: "La maquette est-elle vraiment gratuite ?", a: "Oui. Vous recevez une maquette de votre page d’accueil en 72 h, sans engagement. Si elle ne vous plaît pas, vous ne payez rien." },
   {
-    q: "Quelle formule choisir : avec création ou sans apport ?",
-    a: `Sans apport, vous ne payez rien au départ, mais l’abonnement est plus élevé et vous vous engagez ${minimumMonths} mois. Avec création, vous payez ${eur(setupFee)} une fois, puis un abonnement plus bas, sans engagement. Au-delà d’environ deux ans, la formule avec création revient moins cher.`,
+    q: "Y a-t-il des frais de création ?",
+    a: `Pour Essentiel : ${eur(plans[0].setupFee)} une seule fois, puis l’abonnement mensuel, sans engagement. Pour Pro et Premium : aucuns frais de création, seulement l’abonnement mensuel, avec un engagement de ${minimumMonths} mois.`,
   },
   {
     q: "Y a-t-il une durée minimale d’engagement ?",
-    a: `Pour la formule sans apport : ${minimumMonths} mois, puis l’abonnement continue de mois en mois. Pour la formule avec création : aucune, vous arrêtez quand vous voulez.`,
+    a: `Pour Essentiel : aucune, vous arrêtez quand vous voulez. Pour Pro et Premium : ${minimumMonths} mois, puis l’abonnement continue de mois en mois.`,
   },
   {
     q: "Que se passe-t-il si j’arrête l’abonnement ?",
-    a: "L’abonnement s’arrête à la fin du mois en cours (après la durée minimale, en formule sans apport). Vous récupérez vos textes, vos photos et une copie complète de votre site, que vous pouvez faire héberger ailleurs.",
+    a: "L’abonnement s’arrête à la fin du mois en cours (après la durée minimale, pour Pro et Premium). Vous récupérez vos textes, vos photos et une copie complète de votre site, que vous pouvez faire héberger ailleurs.",
   },
   {
     q: "Le nom de domaine m’appartient-il ?",
