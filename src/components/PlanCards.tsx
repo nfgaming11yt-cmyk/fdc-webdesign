@@ -1,18 +1,17 @@
 import Link from "next/link";
-import { eur, minimumMonths, plans, setupFee } from "@/content/site";
+import { eur, planMinimum, plans } from "@/content/site";
 
-export type PricingMode = "setup" | "nosetup";
-
-export default function PlanCards({ mode = "setup", compact = false }: { mode?: PricingMode; compact?: boolean }) {
+export default function PlanCards({ compact = false }: { compact?: boolean }) {
   return (
     <div className="grid gap-5 md:grid-cols-3">
       {plans.map((p) => {
         const dark = !!p.featured;
-        const price = p.price[mode];
+        const months = planMinimum(p);
+        // Fair-pricing rule: with a minimum term, show the first-year total next to the price.
         const setupLine =
-          mode === "setup"
-            ? `+ ${eur(setupFee)} de création, une seule fois. Sans engagement.`
-            : `0\u00a0€ de création. Engagement ${minimumMonths} mois, soit ${eur(price * minimumMonths)} la première année.`;
+          months === 0
+            ? `+ ${eur(p.setupFee)} de création, une seule fois. Sans engagement.`
+            : `0\u00a0€ de création. Engagement ${months} mois, soit ${eur(p.price * months)} la première année.`;
         return (
           <article
             key={p.id}
@@ -25,10 +24,10 @@ export default function PlanCards({ mode = "setup", compact = false }: { mode?: 
             </div>
             <p className={`mt-2 min-h-[3.1em] ${dark ? "text-on-ink" : "text-steel"}`}>{p.pitch}</p>
             <p className="mt-10 flex items-baseline gap-2">
-              <span key={mode} className="swap display text-[60px]">{price}</span>
+              <span className="display text-[60px]">{p.price}</span>
               <span className={dark ? "text-on-ink" : "text-steel"}>€/mois</span>
             </p>
-            <p key={mode} className={`swap mt-2 text-[15px] font-semibold ${dark ? "text-white" : "text-signal-dark"}`}>
+            <p className={`mt-2 text-[15px] font-semibold ${dark ? "text-white" : "text-signal-dark"}`}>
               {setupLine}
             </p>
             {!compact && (

@@ -107,7 +107,7 @@ Never red text on ink, never red text on blush. No gradients.
 
 ### Motion (all disabled under `prefers-reduced-motion: reduce`)
 - **One** orchestrated moment, on the home page only (`DeviceIntro`): the real home hero is shown inside a laptop (a phone below 640px) with a few floating soft brand shapes and the line "Entrez. On s’occupe du reste."; scrolling zooms into the screen until it becomes the page (sticky stage, CSS vars set from one rAF scroll handler, no library). Inside the screen, the three hero panels settle in on load. Without JS or under reduced motion the device is hidden and the hero is shown flat.
-- Feedback only otherwise: pricing toggle swap, contact success pop. No scroll reveals, no marquee, no hover lifts.
+- Feedback only otherwise: contact success pop. No scroll reveals, no marquee, no hover lifts.
 
 ---
 
@@ -128,19 +128,20 @@ Later (SEO growth): sector × town landing pages, e.g. `/site-web-electricien-wa
 Shared components: `Nav` (logo petit, pill links Réalisations · Offres · À propos · Contact, red CTA "Demander ma maquette", active link on a sand pill + `aria-current="page"`), `Footer` (rounded ink panel, "Parlons de votre site." + red CTA, logo grand négatif, columns Pages / Contact / Légal, © + TVA line), `SectionHead`, `Logo`.
 
 ### Page content (copy source: `brand/copy/COPY.md`)
-- **Accueil:** laptop intro (`DeviceIntro`, see Motion) wrapping the hero, laid out like the symbol in rounded panels: blush bar with H1 "Votre site, notre affaire." → ink column (who it is for + sectors) → red block "Votre maquette, gratuite, en 72 h." + CTA + launch spots → plain text (subline, "Voir les prix", "Voir les réalisations") → Méthode (4 numbered sand cards) → Offres teaser (3 plans + sand "Formule sans apport" banner) → Engagements (14 j / 0 € / 1) → footer.
+- **Accueil:** laptop intro (`DeviceIntro`, see Motion) wrapping the hero, laid out like the symbol in rounded panels: blush bar with H1 "Votre site, notre affaire." → ink column (who it is for + sectors) → red block "Votre maquette, gratuite, en 72 h." + CTA + launch spots → plain text (subline, "Voir les prix", "Voir les réalisations") → Méthode (4 numbered sand cards) → Offres teaser (3 compact plan cards) → Engagements (14 j / 0 € / 1) → footer.
 - **Réalisations:** H1 "Ce qu’on a construit, en ligne et entretenu." + honest intro → real, live projects only (from `src/content/projects.ts`: screenshot in a rounded browser frame, name, sector, town, summary, tags, "Voir le site") → blush "Votre entreprise pourrait être ici." card. Currently one project: le-maca.be.
-- **Offres:** H1 "Un prix par mois. Tout est compris." → toggle **Création + abonnement** / **Sans apport** (`aria-pressed`) → 3 plan cards (Pro is ink with a red pill "Recommandé" badge; never "Le plus choisi": there are no clients yet) → comparison table (scrolls on mobile) → FAQ (`<details>`).
+- **Offres:** H1 "Un prix par mois. Tout est compris." → 3 plan cards (Pro is ink with a red pill "Recommandé" badge; never "Le plus choisi": there are no clients yet) → comparison table (scrolls on mobile) → FAQ (`<details>`).
 - **À propos:** H1 "Un studio. Un seul interlocuteur." + Filip's first-person bio + photo slot → values Local / Clair / Suivi → zone d’intervention as town pills, Wavre in red.
 - **Contact:** H1 "Votre maquette, gratuite, en 72 h." + J+0 / J+3 / J+17 + contact details → ink form panel (sector buttons with `aria-pressed`, nom, entreprise, e-mail, site actuel) → success "Demande envoyée. On s’y met."
 
-### Pricing (validated by Filip, December 2026, in `src/content/site.ts`; FDC is under the TVA franchise regime, so prices are final and pages say "TVA non applicable", never "HTVA")
-| Plan | Création + abonnement (590 € once, no minimum term) | Sans apport (0 € upfront, 12-month minimum, then monthly) |
-|---|---|---|
-| Essentiel | 35 €/mois | 59 €/mois |
-| Pro | 69 €/mois | 99 €/mois |
-| Premium | 119 €/mois | 149 €/mois |
-Fair-pricing rules shown on the site: domain registered in the client's name; on leaving, the client gets their content and a full copy of the site; no price change in the first 12 months, then one month's written notice; the first-year total is shown next to the sans-apport price. Premium includes 5 modifications/month (not unlimited).
+### Pricing (validated by Filip, 18 December 2026, in `src/content/site.ts`; FDC is under the TVA franchise regime, so prices are final and pages say "TVA non applicable", never "HTVA")
+One grid, no toggle (the former "Création + abonnement / Sans apport" choice was removed):
+| Plan | Monthly | Creation fee | Minimum term |
+|---|---|---|---|
+| Essentiel | 35 €/mois | 270 € once | none |
+| Pro | 89 €/mois | 0 € | 12 months, then monthly |
+| Premium | 139 €/mois | 0 € | 12 months, then monthly |
+Fair-pricing rules shown on the site: domain registered in the client's name; on leaving, the client gets their content and a full copy of the site; no price change in the first 12 months, then one month's written notice; the first-year total is shown next to the price of plans with a minimum term. Premium includes 5 modifications/month (not unlimited).
 
 ### Contact details (in `src/content/site.ts`)
 Domain fdc-webdesign.be, e-mail dudafilip@icloud.com, GSM 0488 82 58 06, IBAN only in the brand kit (devis, payment e-mails), never in `src/` (site.ts ends up in client JS).
@@ -165,12 +166,12 @@ Domain fdc-webdesign.be, e-mail dudafilip@icloud.com, GSM 0488 82 58 06, IBAN on
 - `app/sitemap.ts` and `app/robots.ts` (both work with static export).
 - JSON-LD `ProfessionalService`/`LocalBusiness` on the home page (name, area served: Brabant wallon & Bruxelles, Wavre address only if Filip confirms it). No `aggregateRating`.
 - `<html lang="fr-BE">`.
-- Accessibility: real `<a>`/`<button>`, labelled inputs, visible focus styles, keyboard-usable toggle and sector pills (`aria-pressed`).
+- Accessibility: real `<a>`/`<button>`, labelled inputs, visible focus styles, keyboard-usable sector pills (`aria-pressed`).
 - Lighthouse targets on mobile: Performance ≥ 95, Accessibility 100, Best Practices 100, SEO 100. Check after every significant change.
 - Mobile first: everything must work at 375px (nav wraps, orbit scales, table scrolls).
 
 ## Legal (Belgium / GDPR)
-Mentions légales (company name, address, e-mail, TVA, hosting provider: Cloudflare, Inc.), politique de confidentialité (contact form data: purpose = reply to the request, processor = Web3Forms, retention, rights, contact), conditions générales (subscription terms, minimum duration for "sans apport", cancellation, site ownership). Draft them as clearly marked templates for Filip to validate; don't present them as legal advice.
+Mentions légales (company name, address, e-mail, TVA, hosting provider: Cloudflare, Inc.), politique de confidentialité (contact form data: purpose = reply to the request, processor = Web3Forms, retention, rights, contact), conditions générales (subscription terms, minimum duration for Pro and Premium, cancellation, site ownership). Draft them as clearly marked templates for Filip to validate; don't present them as legal advice.
 
 ---
 
@@ -193,7 +194,7 @@ src/
     globals.css           tokens as CSS vars, keyframes, reduced-motion rules
   components/
     Nav.tsx (client)  Footer.tsx  Logo.tsx  SectionHead.tsx  PlanCards.tsx  LegalPage.tsx
-    PricingToggle.tsx (client)  ContactForm.tsx (client)
+    ContactForm.tsx (client)
   content/
     site.ts               prices, contact details, nav links
     projects.ts           real projects (name, domain, sector, town, summary, tags, screenshot)
@@ -202,7 +203,7 @@ public/
 brand/                    brand kit: BRAND.md, index.html, logos, copy, sea, emails, devis, _src scripts
 ```
 
-Keep client components to the minimum (nav active state, toggle, form). Everything else is a server component rendered at build time.
+Keep client components to the minimum (nav active state, form). Everything else is a server component rendered at build time.
 
 ## Workflow for Claude Code
 - Work in small commits on a branch; don't push to `main` (that deploys) unless Filip says so.

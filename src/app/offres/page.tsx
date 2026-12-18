@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import PricingToggle from "@/components/PricingToggle";
+import PlanCards from "@/components/PlanCards";
 import SectionHead from "@/components/SectionHead";
 import { comparison, faq, plans } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Offres et tarifs — sites web sur abonnement",
-  description: "Trois formules mensuelles tout compris : hébergement, sécurité et modifications. Avec ou sans frais de création. TVA non applicable.",
+  description: "Trois formules mensuelles tout compris : hébergement, sécurité et modifications. Dès 35 €/mois. TVA non applicable.",
   alternates: { canonical: "/offres/" },
 };
 
@@ -21,7 +21,7 @@ export default function Offres() {
       </section>
 
       <section className="container-x pt-12 sm:pt-16" aria-label="Formules">
-        <PricingToggle />
+        <PlanCards />
       </section>
 
       <section className="container-x pt-24 sm:pt-32" aria-labelledby="comparatif">
