@@ -178,6 +178,156 @@ body {
   animation: show 220ms ease-out both;
 }
 
+/* ── Home intro: the page inside a laptop, scroll to zoom in ───────────
+   Driven by CSS vars set from DeviceIntro.tsx: --p (progress 0→1),
+   --e (eased), --tilt, --c (page offset once zoomed), --s0, --ty0.
+   Default (no JS, reduced motion): the device parts are hidden, the hero is flat. */
+.intro-shapes,
+.intro-lead,
+.intro-bezel,
+.intro-base,
+.intro-nav {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro[data-ready] {
+    --p: 0;
+    --e: 0;
+    --tilt: 0;
+    --c: 0px;
+    --s0: 0.6;
+    --ty0: 30svh;
+    position: relative;
+  }
+  .intro[data-ready] .intro-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+  }
+  .intro[data-ready] :is(.intro-shapes, .intro-lead, .intro-bezel, .intro-base, .intro-nav) {
+    display: block;
+  }
+
+  /* Intro line above the device, gone in the first third of the zoom */
+  .intro[data-ready] .intro-lead {
+    position: absolute;
+    inset: max(20px, 5svh) 0 auto;
+    opacity: calc(1 - var(--p) * 3.2);
+    translate: 0 calc(var(--p) * -60px);
+  }
+  .intro-cue {
+    position: relative;
+    width: 16px;
+    height: 24px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  .intro-cue::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 5px;
+    width: 4px;
+    height: 6px;
+    margin-left: -2px;
+    border-radius: 999px;
+    background: var(--signal);
+    animation: cue 1.6s ease-in-out infinite;
+  }
+
+  /* The device: full-viewport screen, scaled down at first */
+  .intro[data-ready] .intro-device {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100svh;
+    transform-origin: 50% 0;
+    transform: translateY(calc(var(--ty0) * (1 - var(--e))))
+      scale(calc(var(--s0) + (1 - var(--s0)) * var(--e)));
+    perspective: 2400px;
+    will-change: transform;
+  }
+  .intro[data-ready] .intro-lid {
+    position: relative;
+    height: 100%;
+    transform-origin: 50% 100%;
+    transform: rotateX(calc((1 - var(--tilt)) * 12deg));
+  }
+  .intro-bezel {
+    position: absolute;
+    inset: -18px;
+    border-radius: 40px;
+    background: var(--ink);
+  }
+  .intro[data-ready] .intro-screen {
+    position: relative;
+    height: 100%;
+    overflow: clip;
+    background: var(--paper);
+    border-radius: calc(16px * (1 - var(--e)));
+  }
+  .intro[data-ready] .intro-page {
+    transform: translateY(var(--c));
+  }
+  .intro-base {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    top: calc(100% + 18px);
+    height: 40px;
+    border-radius: 6px 6px 40px 40px;
+    background: var(--rule);
+    opacity: calc(1 - var(--e) * 1.8);
+  }
+  .intro-notch {
+    display: block;
+    width: 15%;
+    height: 12px;
+    margin-inline: auto;
+    border-radius: 0 0 12px 12px;
+    background: color-mix(in srgb, var(--ink) 12%, var(--rule));
+  }
+
+  /* Floating soft shapes, behind the device: drift up with scroll, idle float */
+  .intro-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: calc(1 - var(--e) * 1.5);
+  }
+  .shape {
+    position: absolute;
+    display: block;
+    animation: float 7s ease-in-out infinite;
+  }
+  .shape-a { left: 6%; top: 50%; width: 72px; height: 72px; border-radius: 22px; background: var(--signal); rotate: -8deg; translate: 0 calc(var(--p) * -220px); }
+  .shape-b { right: 6%; top: 24%; width: 150px; height: 58px; border-radius: 999px; background: var(--blush); translate: 0 calc(var(--p) * -140px); animation-delay: -2s; }
+  .shape-c { left: 12%; top: 22%; width: 96px; height: 96px; border-radius: 999px; background: var(--sand); translate: 0 calc(var(--p) * -100px); animation-delay: -4s; }
+  .shape-d { right: 12%; top: 72%; width: 30px; height: 30px; border-radius: 9px; background: var(--ink); rotate: 12deg; translate: 0 calc(var(--p) * -260px); animation-delay: -1s; }
+  .shape-e { left: 3%; top: 80%; width: 48px; height: 48px; border-radius: 14px; background: var(--blush); translate: 0 calc(var(--p) * -180px); animation-delay: -5s; }
+
+  @media (max-width: 639px) {
+    .intro-bezel { inset: -12px; border-radius: 48px; }
+    .intro[data-ready] .intro-screen { border-radius: calc(38px * (1 - var(--e))); }
+    .intro[data-ready] .intro-base { display: none; }
+    .intro[data-ready] .intro-lid { transform: none; }
+    .shape-a { width: 44px; height: 44px; border-radius: 14px; left: 3%; top: 62%; }
+    .shape-b { width: 90px; height: 36px; right: -4%; top: 40%; }
+    .shape-c, .shape-e { display: none; }
+    .shape-d { right: 4%; top: 86%; }
+  }
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+@keyframes cue {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

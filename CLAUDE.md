@@ -106,7 +106,7 @@ Never red text on ink, never red text on blush. No gradients.
 - No gradient washes, no emoji, no stock photos, no decorative rings.
 
 ### Motion (all disabled under `prefers-reduced-motion: reduce`)
-- **One** orchestrated moment: the three home hero panels settle in one after the other (short rise + fade), then the text fades in.
+- **One** orchestrated moment, on the home page only (`DeviceIntro`): the real home hero is shown inside a laptop (a phone below 640px) with a few floating soft brand shapes and the line "Entrez dans un site carré."; scrolling zooms into the screen until it becomes the page (sticky stage, CSS vars set from one rAF scroll handler, no library). Inside the screen, the three hero panels settle in on load. Without JS or under reduced motion the device is hidden and the hero is shown flat.
 - Feedback only otherwise: pricing toggle swap, contact success pop. No scroll reveals, no marquee, no hover lifts.
 
 ---
@@ -128,7 +128,7 @@ Later (SEO growth): sector × town landing pages, e.g. `/site-web-electricien-wa
 Shared components: `Nav` (logo petit, pill links Réalisations · Offres · À propos · Contact, red CTA "Demander ma maquette", active link on a sand pill + `aria-current="page"`), `Footer` (rounded ink panel, "Parlons de votre site." + red CTA, logo grand négatif, columns Pages / Contact / Légal, © + TVA line), `SectionHead`, `Logo`.
 
 ### Page content (copy source: `brand/copy/COPY.md`)
-- **Accueil:** hero laid out like the symbol in rounded panels: blush bar with H1 "Des sites web carrés." → ink column (who it is for + sectors) → red block "Votre maquette, gratuite, en 72 h." + CTA + launch spots → plain text (subline, "Voir les prix", "Voir les réalisations") → Méthode (4 numbered sand cards) → Offres teaser (3 plans + sand "Formule sans apport" banner) → Engagements (14 j / 0 € / 1) → footer.
+- **Accueil:** laptop intro (`DeviceIntro`, see Motion) wrapping the hero, laid out like the symbol in rounded panels: blush bar with H1 "Des sites web carrés." → ink column (who it is for + sectors) → red block "Votre maquette, gratuite, en 72 h." + CTA + launch spots → plain text (subline, "Voir les prix", "Voir les réalisations") → Méthode (4 numbered sand cards) → Offres teaser (3 plans + sand "Formule sans apport" banner) → Engagements (14 j / 0 € / 1) → footer.
 - **Réalisations:** H1 "Ce qu’on construit pour des métiers comme le vôtre." + honest note that the businesses are fictional → 5 demo cards in rounded browser frames, labelled `démo` → blush "Votre entreprise pourrait être ici." card.
 - **Offres:** H1 "Un prix par mois. Tout est compris." → toggle **Création + abonnement** / **Sans apport** (`aria-pressed`) → 3 plan cards (Pro is ink with a red pill "Recommandé" badge; never "Le plus choisi": there are no clients yet) → comparison table (scrolls on mobile) → FAQ (`<details>`).
 - **À propos:** H1 "Un studio. Un seul interlocuteur." + Filip's first-person bio + photo slot → values Local / Clair / Suivi → zone d’intervention as town pills, Wavre in red.

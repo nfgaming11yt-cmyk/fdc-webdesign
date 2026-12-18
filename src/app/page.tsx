@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DeviceIntro from "@/components/DeviceIntro";
 import PlanCards from "@/components/PlanCards";
 import SectionHead from "@/components/SectionHead";
 import { sectors, site } from "@/content/site";
@@ -38,8 +39,10 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Hero: laid out like the symbol (a bar, a column, a block), in soft rounded panels. */}
-      <section className="container-x pt-2 sm:pt-4" aria-labelledby="hero-title">
+      {/* Hero: laid out like the symbol (a bar, a column, a block), in soft rounded panels.
+          It is shown inside a laptop first; scrolling zooms into it (DeviceIntro). */}
+      <DeviceIntro>
+      <section className="container-x pt-2 pb-8 sm:pt-4" aria-labelledby="hero-title">
         <div className="grid grid-cols-12 gap-3 sm:gap-4">
           <div className="panel build-x col-span-12 bg-blush px-6 pb-8 pt-20 sm:px-10 sm:pt-32 lg:col-span-10">
             <h1 id="hero-title" className="display build-content text-[clamp(50px,8.4vw,124px)]">
@@ -83,6 +86,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </DeviceIntro>
 
       {/* Méthode */}
       <section className="container-x pt-24 sm:pt-32" aria-labelledby="methode">
