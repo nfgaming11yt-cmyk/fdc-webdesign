@@ -118,7 +118,7 @@ Comme convenu, voici le devis pour le site de {{entreprise}} (en pièce jointe).
 
 En résumé :
 - Formule {{Essentiel / Pro / Premium}} : {{prix}} €/mois HTVA
-- Création : {{[790] € HTVA, une seule fois / 0 € avec la formule sans apport}}
+- Création : {{590 € HTVA, une seule fois, sans engagement / 0 € avec la formule sans apport, engagement 12 mois}}
 - Mise en ligne : 14 jours après validation de la maquette
 
 Le devis est valable 30 jours. Pour l’accepter, il suffit de me le renvoyer signé avec la mention « Bon pour accord », ou de répondre « J’accepte le devis {{numéro_devis}} » à cet e-mail.
@@ -257,7 +257,7 @@ Bonjour {{prénom}},
 
 Je confirme la résiliation de votre abonnement {{formule}}, effective le {{date}}, conformément aux conditions générales.
 
-Ce qui se passe ensuite : [À préciser selon les CG : transfert du nom de domaine, export du site, date d’arrêt de l’hébergement].
+Ce qui se passe ensuite : votre nom de domaine reste à votre nom, et je vous envoie d’ici le {{date}} vos contenus et une copie complète de votre site. L’hébergement s’arrête le {{date_fin}} ; si vous voulez le transférer chez un autre prestataire, je m’en occupe avec lui.
 
 Merci pour ces {{n}} mois. Si vous avez un retour à me faire, même critique, il m’aidera.
 

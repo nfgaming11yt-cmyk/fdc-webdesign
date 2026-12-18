@@ -1,5 +1,7 @@
 // Single source of truth for prices, contact details and navigation.
 // Bracketed values are placeholders: Filip must provide them. Never guess.
+// Prices (validated by Filip, December 2026) are HTVA. Check TVA status (franchise regime)
+// with the accountant: if exempt, the "HTVA" mentions must change site-wide.
 
 export const site = {
   name: "FDC",
@@ -29,31 +31,36 @@ export const legalLinks = [
   { href: "/conditions/", label: "Conditions générales" },
 ] as const;
 
-export const setupFee = "[790]";
+// Two ways to pay, same plans:
+// - "setup": one-off creation fee, then a lower monthly price, no minimum term.
+// - "nosetup" (sans apport): no creation fee, higher monthly price, 12-month minimum, then month to month.
+export const setupFee = 590;
+export const minimumMonths = 12;
 
 export type Plan = {
   id: "essentiel" | "pro" | "premium";
   name: string;
-  price: string; // €/mois HTVA
+  price: { setup: number; nosetup: number }; // €/mois HTVA
   pitch: string;
   features: string[];
   featured?: boolean;
-  availableWithoutSetup: boolean;
 };
+
+/** Belgian formatting: 1 234 € with non-breaking spaces. */
+export const eur = (n: number) => `${n.toLocaleString("fr-BE").replace(/\s/g, "\u00a0")}\u00a0€`;
 
 export const plans: Plan[] = [
   {
     id: "essentiel",
     name: "Essentiel",
-    price: "[59]",
+    price: { setup: 35, nosetup: 59 },
     pitch: "Une présence propre et rapide pour être trouvé.",
     features: ["Site vitrine jusqu’à 5 pages", "Hébergement & SSL inclus", "Mises à jour de sécurité", "1 modification par mois"],
-    availableWithoutSetup: false,
   },
   {
     id: "pro",
     name: "Pro",
-    price: "[99]",
+    price: { setup: 69, nosetup: 99 },
     pitch: "Le site qui fait sonner le téléphone.",
     features: [
       "Site jusqu’à 10 pages",
@@ -63,12 +70,11 @@ export const plans: Plan[] = [
       "3 modifications par mois",
     ],
     featured: true,
-    availableWithoutSetup: true,
   },
   {
     id: "premium",
     name: "Premium",
-    price: "[149]",
+    price: { setup: 119, nosetup: 149 },
     pitch: "Pour aller chercher plus de clients, chaque mois.",
     features: [
       "Pages illimitées",
@@ -77,7 +83,6 @@ export const plans: Plan[] = [
       "Rapport mensuel de visites",
       "Modifications illimitées",
     ],
-    availableWithoutSetup: true,
   },
 ];
 
@@ -91,15 +96,31 @@ export const comparison: { label: string; values: [string, string, string] }[] =
   { label: "Formulaire de devis", values: ["—", "✓", "✓"] },
   { label: "Pages par commune", values: ["—", "—", "✓"] },
   { label: "Rapport mensuel", values: ["—", "—", "✓"] },
-  { label: "Formule sans apport", values: ["—", "✓", "✓"] },
 ];
 
 export const faq: { q: string; a: string }[] = [
   { q: "Combien de temps faut-il pour mettre mon site en ligne ?", a: "14 jours après validation de la maquette, à condition d’avoir reçu vos textes et photos." },
   { q: "La maquette est-elle vraiment gratuite ?", a: "Oui. Vous recevez une maquette de votre page d’accueil en 72 h, sans engagement. Si elle ne vous plaît pas, vous ne payez rien." },
-  { q: "Que se passe-t-il si j’arrête l’abonnement ?", a: "[À préciser : conditions de résiliation et de récupération du site]" },
-  { q: "Y a-t-il une durée minimale d’engagement ?", a: "[À préciser : durée minimale, notamment pour la formule sans apport]" },
-  { q: "Le nom de domaine m’appartient-il ?", a: "[À préciser : propriété du nom de domaine et transfert]" },
+  {
+    q: "Quelle formule choisir : avec création ou sans apport ?",
+    a: `Sans apport, vous ne payez rien au départ, mais l’abonnement est plus élevé et vous vous engagez ${minimumMonths} mois. Avec création, vous payez ${eur(setupFee)} HTVA une fois, puis un abonnement plus bas, sans engagement. Au-delà d’environ deux ans, la formule avec création revient moins cher.`,
+  },
+  {
+    q: "Y a-t-il une durée minimale d’engagement ?",
+    a: `Pour la formule sans apport : ${minimumMonths} mois, puis l’abonnement continue de mois en mois. Pour la formule avec création : aucune, vous arrêtez quand vous voulez.`,
+  },
+  {
+    q: "Que se passe-t-il si j’arrête l’abonnement ?",
+    a: "L’abonnement s’arrête à la fin du mois en cours (après la durée minimale, en formule sans apport). Vous récupérez vos textes, vos photos et une copie complète de votre site, que vous pouvez faire héberger ailleurs.",
+  },
+  {
+    q: "Le nom de domaine m’appartient-il ?",
+    a: "Oui. Il est enregistré à votre nom. Si vous partez, il part avec vous.",
+  },
+  {
+    q: "Les prix peuvent-ils augmenter ?",
+    a: "Pas pendant les 12 premiers mois. Ensuite, tout changement de prix vous est annoncé par écrit au moins un mois à l’avance, et vous restez libre d’arrêter.",
+  },
   { q: "Les prix sont-ils HTVA ?", a: "Oui, tous les prix affichés sont hors TVA." },
 ];
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { plans, setupFee } from "@/content/site";
+import { eur, minimumMonths, plans, setupFee } from "@/content/site";
 
 export type PricingMode = "setup" | "nosetup";
 
@@ -8,18 +8,15 @@ export default function PlanCards({ mode = "setup", compact = false }: { mode?: 
     <div className="grid gap-5 md:grid-cols-3">
       {plans.map((p) => {
         const dark = !!p.featured;
-        const unavailable = mode === "nosetup" && !p.availableWithoutSetup;
-        const setupLine = unavailable
-          ? "Non disponible sans apport"
-          : mode === "setup"
-            ? `+ ${setupFee} € de création, une seule fois`
-            : "0 € de création, durée minimale d’engagement";
+        const price = p.price[mode];
+        const setupLine =
+          mode === "setup"
+            ? `+ ${eur(setupFee)} de création, une seule fois. Sans engagement.`
+            : `0\u00a0€ de création. Engagement ${minimumMonths} mois, soit ${eur(price * minimumMonths)} HTVA la première année.`;
         return (
           <article
             key={p.id}
-            className={`panel flex flex-col p-6 sm:p-8 ${dark ? "on-ink bg-ink text-white" : "bg-white ring-1 ring-rule"} ${
-              unavailable ? "opacity-55" : ""
-            }`}
+            className={`panel flex flex-col p-6 sm:p-8 ${dark ? "on-ink bg-ink text-white" : "bg-white ring-1 ring-rule"}`}
           >
             <div className="flex items-start justify-between gap-4">
               <h3 className="title text-[26px]">{p.name}</h3>
@@ -28,10 +25,10 @@ export default function PlanCards({ mode = "setup", compact = false }: { mode?: 
             </div>
             <p className={`mt-2 min-h-[3.1em] ${dark ? "text-on-ink" : "text-steel"}`}>{p.pitch}</p>
             <p className="mt-10 flex items-baseline gap-2">
-              <span className="display text-[60px]">{p.price}</span>
+              <span key={mode} className="swap display text-[60px]">{price}</span>
               <span className={dark ? "text-on-ink" : "text-steel"}>€/mois HTVA</span>
             </p>
-            <p key={mode} className={`swap mt-2 text-[15px] font-semibold ${unavailable ? "" : dark ? "text-white" : "text-signal-dark"}`}>
+            <p key={mode} className={`swap mt-2 text-[15px] font-semibold ${dark ? "text-white" : "text-signal-dark"}`}>
               {setupLine}
             </p>
             {!compact && (

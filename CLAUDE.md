@@ -134,8 +134,16 @@ Shared components: `Nav` (logo petit, pill links Réalisations · Offres · À p
 - **À propos:** H1 "Un studio. Un seul interlocuteur." + Filip's first-person bio + photo slot → values Local / Clair / Suivi → zone d’intervention as town pills, Wavre in red.
 - **Contact:** H1 "Votre maquette, gratuite, en 72 h." + J+0 / J+3 / J+17 + contact details → ink form panel (sector buttons with `aria-pressed`, nom, entreprise, e-mail, site actuel) → success "Demande envoyée. On s’y met."
 
+### Pricing (validated by Filip, December 2026, all HTVA, in `src/content/site.ts`)
+| Plan | Création + abonnement (590 € once, no minimum term) | Sans apport (0 € upfront, 12-month minimum, then monthly) |
+|---|---|---|
+| Essentiel | 35 €/mois | 59 €/mois |
+| Pro | 69 €/mois | 99 €/mois |
+| Premium | 119 €/mois | 149 €/mois |
+Fair-pricing rules shown on the site: domain registered in the client's name; on leaving, the client gets their content and a full copy of the site; no price change in the first 12 months, then one month's written notice; the first-year total is shown next to the sans-apport price. TVA status (franchise regime?) still to be confirmed with the accountant.
+
 ### Placeholders — never invent these, keep them visibly bracketed until Filip provides them
-`[59]` `[99]` `[149]` €/mois, `[790]` € création, `[EMAIL]`, `[TÉLÉPHONE]`, `[BE0XXX.XXX.XXX]` (TVA), `[DOMAINE]`, `[ADRESSE]`, `[IBAN]`, Filip's bio paragraph, portrait photo, FAQ answers marked `[À préciser …]`, legal page contents. Keep all prices and contact details in **one** file (`src/content/site.ts`) so they change in one place.
+`[EMAIL]`, `[TÉLÉPHONE]`, `[BE0XXX.XXX.XXX]` (TVA), `[DOMAINE]`, `[ADRESSE]`, `[IBAN]`, Filip's bio paragraph, portrait photo, FAQ answers marked `[À préciser …]`, legal page contents. Keep all prices and contact details in **one** file (`src/content/site.ts`) so they change in one place.
 
 ---
 

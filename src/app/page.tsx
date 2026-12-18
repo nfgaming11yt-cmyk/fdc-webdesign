@@ -2,7 +2,7 @@ import Link from "next/link";
 import DeviceIntro from "@/components/DeviceIntro";
 import PlanCards from "@/components/PlanCards";
 import SectionHead from "@/components/SectionHead";
-import { sectors, site } from "@/content/site";
+import { eur, minimumMonths, plans, sectors, site } from "@/content/site";
 
 export const metadata = {
   title: { absolute: "FDC — Studio web à Wavre, sites sur abonnement" },
@@ -120,7 +120,9 @@ export default function Home() {
         <div className="panel mt-4 flex flex-col gap-4 bg-sand p-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div>
             <p className="title text-[20px]">Formule sans apport</p>
-            <p className="mt-1 text-steel">Pas de frais de création : uniquement l’abonnement mensuel, avec une durée minimale.</p>
+            <p className="mt-1 text-steel">
+              0&nbsp;€ de création, dès {eur(plans[0].price.nosetup)}/mois HTVA, engagement {minimumMonths} mois.
+            </p>
           </div>
           <Link href="/offres/" className="btn btn-line w-fit">
             Voir la formule

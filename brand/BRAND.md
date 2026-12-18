@@ -193,7 +193,7 @@ One orchestrated moment only, on the home page: the site is first shown inside a
 - **No mention of AI** anywhere: site, ads, e-mails, devis.
 - **No fake proof**: no testimonials, ratings, client logos, "X clients satisfaits", "le plus choisi", "n°1", "meilleur". Demo projects are labelled *démo* and the businesses are called fictional.
 - **Only the promises in §3.** A new promise (e.g. "réponse en 24 h") needs Filip’s decision first, because it becomes a commitment everywhere at once.
-- **Placeholders stay bracketed** until Filip provides the real value: `[59]` `[99]` `[149]` €/mois, `[790]` € création, `[EMAIL]`, `[TÉLÉPHONE]`, `[BE0XXX.XXX.XXX]`, `[IBAN]`, `[ADRESSE]`, `[À préciser …]`.
+- **Placeholders stay bracketed** until Filip provides the real value: `[EMAIL]`, `[TÉLÉPHONE]`, `[BE0XXX.XXX.XXX]`, `[IBAN]`, `[ADRESSE]`, `[À préciser …]`.
 
 ---
 

@@ -10,7 +10,7 @@ Copy follows `brand/BRAND.md` §9–10: only the promises we can keep, no superl
 
 - **Goal:** maquette requests (the contact form) from businesses in Brabant wallon and Brussels.
 - **Conversion:** one submitted contact form. Secondary (observation only): clicks on the phone number.
-- **Target cost per request:** `[À décider]`. Rule of thumb for a decision: one Pro client at `[99]` €/month over 24 months is worth `[2 376]` € HTVA plus setup; even at a 1-in-5 request-to-client rate, a request is worth paying a real amount for. Revisit after the first 20 requests.
+- **Target cost per request:** `[À décider]`. Rule of thumb for a decision: one Pro client sans apport at 99 €/month over 24 months is worth 2 376 € HTVA; even at a 1-in-5 request-to-client rate, a request is worth paying a real amount for. Revisit after the first 20 requests.
 
 ## 2. Before launching (blocking)
 

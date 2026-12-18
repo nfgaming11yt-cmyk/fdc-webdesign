@@ -9,7 +9,7 @@ import os
 import sys
 
 DOMAIN = "https://[DOMAINE]"     # e.g. https://fdc.be once bought
-PRICE_FROM = "[59]"              # Essentiel price, €/mois HTVA
+PRICE_FROM = "59"                # Essentiel sans apport, €/mois HTVA (0 € de création)
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sea")
 H_MAX, D_MAX, PATH_MAX = 30, 90, 15
@@ -38,7 +38,7 @@ HEADLINES = [
     "Des sites web carrés",
     "Créé et entretenu pour vous",
 ]
-PRICE_HEADLINE = f"Dès {PRICE_FROM} €/mois HTVA"
+PRICE_HEADLINE = f"Sans apport, dès {PRICE_FROM} €/mois"
 
 DESCRIPTIONS = [
     "Recevez la maquette de votre page d’accueil en 72 h. Gratuite et sans engagement.",
