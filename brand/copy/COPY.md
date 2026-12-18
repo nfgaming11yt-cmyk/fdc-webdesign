@@ -111,8 +111,8 @@ The site already uses this copy (`src/app/**`). Keep the two in sync: edit here 
 
 ## 7. Carte de visite
 
-Recto : logo grand, négatif sur Noir.
-Verso (fond Blanc signal) :
+Recto : logo grand, négatif sur Encre.
+Verso (fond Lait) :
 ```
 Filip [NOM]
 Fondateur

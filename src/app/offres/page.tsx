@@ -26,13 +26,13 @@ export default function Offres() {
 
       <section className="container-x pt-24 sm:pt-32" aria-labelledby="comparatif">
         <SectionHead id="comparatif" title="Formule par formule, sans petites lignes." />
-        <div className="mt-12 overflow-x-auto border-2 border-ink bg-white" tabIndex={0} role="region" aria-label="Tableau comparatif (défilable)">
+        <div className="panel mt-12 overflow-x-auto bg-white ring-1 ring-rule" tabIndex={0} role="region" aria-label="Tableau comparatif (défilable)">
           <table className="w-full min-w-[640px] text-left">
             <thead>
-              <tr className="border-b-2 border-ink">
+              <tr className="border-b border-rule">
                 <th scope="col" className="p-4 font-semibold text-steel sm:p-5">Inclus</th>
                 {plans.map((p) => (
-                  <th key={p.id} scope="col" className={`title p-4 text-[19px] sm:p-5 ${p.featured ? "bg-ink text-white" : ""}`}>
+                  <th key={p.id} scope="col" className={`title p-4 text-[19px] sm:p-5 ${p.featured ? "bg-blush" : ""}`}>
                     {p.name}
                   </th>
                 ))}
@@ -45,7 +45,7 @@ export default function Offres() {
                   {row.values.map((v, i) => (
                     <td key={i} className={`p-4 sm:p-5 ${v === "—" ? "text-steel" : "font-semibold"}`}>
                       {v === "✓" ? (
-                        <span className="inline-block h-3 w-3 bg-signal" role="img" aria-label="Inclus" />
+                        <span className="inline-block h-3 w-3 rounded-full bg-signal" role="img" aria-label="Inclus" />
                       ) : v === "—" ? (
                         <span aria-label="Non inclus">—</span>
                       ) : (
@@ -64,10 +64,10 @@ export default function Offres() {
         <SectionHead id="faq" title="Les questions qu’on nous pose." />
         <div className="mt-10 lg:ml-[calc(100%/3)]">
           {faq.map((item) => (
-            <details key={item.q} className="border-b-2 border-ink first:border-t-2">
+            <details key={item.q} className="card mb-3 bg-white px-5 ring-1 ring-rule open:bg-white sm:px-6">
               <summary className="flex min-h-16 items-center justify-between gap-6 py-5 text-[19px] font-semibold">
                 {item.q}
-                <span className="faq-sign shrink-0 text-[28px] font-light leading-none text-signal transition-transform" aria-hidden="true">
+                <span className="faq-sign flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sand text-[22px] font-normal leading-none text-ink transition-transform" aria-hidden="true">
                   +
                 </span>
               </summary>

@@ -38,16 +38,16 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Hero: the page is laid out like the symbol, a header bar, a column and a block. */}
-      <section className="container-x pt-5 sm:pt-8" aria-labelledby="hero-title">
-        <div className="grid grid-cols-12 gap-3 sm:gap-5">
-          <div className="on-signal build-x col-span-12 bg-signal px-5 pb-6 pt-16 text-white sm:px-8 sm:pt-28 lg:col-span-10">
-            <h1 id="hero-title" className="display build-content text-[clamp(52px,9.2vw,136px)]">
+      {/* Hero: laid out like the symbol (a bar, a column, a block), in soft rounded panels. */}
+      <section className="container-x pt-2 sm:pt-4" aria-labelledby="hero-title">
+        <div className="grid grid-cols-12 gap-3 sm:gap-4">
+          <div className="panel build-x col-span-12 bg-blush px-6 pb-8 pt-20 sm:px-10 sm:pt-32 lg:col-span-10">
+            <h1 id="hero-title" className="display build-content text-[clamp(50px,8.4vw,124px)]">
               Des sites web carrés.
             </h1>
           </div>
 
-          <div className="on-ink build-y col-span-12 flex flex-col bg-ink p-5 text-white sm:col-span-5 sm:p-8 lg:col-span-3 lg:min-h-[440px]">
+          <div className="on-ink panel build-y col-span-12 flex flex-col bg-ink p-6 text-white sm:col-span-5 sm:p-8 lg:col-span-3 lg:min-h-[440px]">
             <div className="build-content flex h-full flex-col">
               <p className="title text-[22px]">Pour les métiers qui n’ont pas le temps de s’en occuper.</p>
               <ul className="mt-auto columns-2 gap-4 pt-8 text-[15px] text-on-ink lg:columns-1">
@@ -58,17 +58,17 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="on-signal build-block col-span-12 self-start bg-signal p-5 text-white sm:col-span-7 sm:p-8 lg:col-span-4">
+          <div className="on-signal panel build-block col-span-12 self-start bg-signal p-6 text-white sm:col-span-7 sm:p-8 lg:col-span-4">
             <div className="build-content">
               <p className="title text-[clamp(26px,2.6vw,36px)]">Votre maquette, gratuite, en 72 h.</p>
-              <p className="mt-3 text-[15px] text-white/85">{site.launchSpots} places de lancement, sans engagement.</p>
+              <p className="mt-3 text-[15px] text-white/90">{site.launchSpots} places de lancement, sans engagement.</p>
               <Link href="/contact/" className="btn btn-white mt-8">
                 Demander ma maquette
               </Link>
             </div>
           </div>
 
-          <div className="build-content col-span-12 self-start pt-2 lg:col-span-5 lg:pl-4">
+          <div className="build-content col-span-12 self-start pt-2 lg:col-span-5 lg:pl-6 lg:pt-6">
             <p className="max-w-[42ch] text-[19px] leading-[1.55]">
               Un site rapide, clair et entretenu pour votre entreprise. Création, hébergement et modifications sont compris dans un
               abonnement mensuel. Vous voyez votre maquette avant de payer quoi que ce soit.
@@ -87,11 +87,11 @@ export default function Home() {
       {/* Méthode */}
       <section className="container-x pt-24 sm:pt-32" aria-labelledby="methode">
         <SectionHead id="methode" title="De la maquette au suivi, en quatre étapes." />
-        <ol className="mt-12 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
-            <li key={s.title} className="border-t-2 border-ink pt-5">
-              <span className="display text-[56px] text-signal">{i + 1}</span>
-              <h3 className="title mt-6 text-[22px]">{s.title}</h3>
+            <li key={s.title} className="card flex flex-col bg-sand p-6">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[17px] font-semibold text-signal-dark">{i + 1}</span>
+              <h3 className="title mt-10 text-[22px]">{s.title}</h3>
               <p className="mt-2 max-w-[34ch] text-steel">{s.text}</p>
             </li>
           ))}
@@ -113,7 +113,7 @@ export default function Home() {
         <div className="mt-12">
           <PlanCards compact />
         </div>
-        <div className="mt-5 flex flex-col gap-4 border-2 border-dashed border-ink p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="panel mt-4 flex flex-col gap-4 bg-sand p-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div>
             <p className="title text-[20px]">Formule sans apport</p>
             <p className="mt-1 text-steel">Pas de frais de création : uniquement l’abonnement mensuel, avec une durée minimale.</p>
@@ -127,10 +127,10 @@ export default function Home() {
       {/* Engagements */}
       <section className="container-x py-24 sm:py-32" aria-labelledby="engagements">
         <SectionHead id="engagements" title="Ce qu’on vous promet, noir sur blanc." />
-        <ul className="mt-12 grid sm:grid-cols-3">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-3">
           {promises.map((p) => (
-            <li key={p.big} className="border-t-2 border-ink py-6 sm:border-l-2 sm:border-t-0 sm:px-6 sm:first:border-l-0 sm:first:pl-0">
-              <span className="display block text-[clamp(72px,9vw,136px)]">{p.big}</span>
+            <li key={p.big} className="panel bg-white p-6 ring-1 ring-rule sm:p-8">
+              <span className="display block text-[clamp(64px,7.4vw,112px)] text-signal">{p.big}</span>
               <span className="mt-3 block max-w-[26ch] text-[17px] text-steel">{p.text}</span>
             </li>
           ))}

@@ -16,60 +16,57 @@
 <title>Devis {{numéro}} — FDC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 0; }
-  :root { --ink:#0A0A0A; --paper:#F4F4F2; --signal:#C1121C; --steel:#5A5A58; --rule:#D6D6D2; }
+  :root { --ink:#1D1D1F; --sand:#F1EFEA; --blush:#FCE9E6; --signal:#D2352B; --signal-dark:#B02A21; --steel:#5F5E5B; --rule:#E7E4DF; }
   * { box-sizing: border-box; }
   html { background: #888; }
-  body { margin: 0; font-family: Archivo, Arial, Helvetica, sans-serif; color: var(--ink); font-size: 9pt; line-height: 1.4; font-variant-numeric: tabular-nums; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { width: 210mm; height: 297mm; overflow: hidden; margin: 10mm auto; background: #fff; padding: 11mm 15mm 9mm; position: relative; display: flex; flex-direction: column; }
+  body { margin: 0; font-family: Figtree, Arial, Helvetica, sans-serif; color: var(--ink); font-size: 9pt; line-height: 1.4; font-variant-numeric: tabular-nums; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; margin: 10mm auto; background: #fff; padding: 10mm 15mm 8mm; position: relative; display: flex; flex-direction: column; }
   @media print { html { background: none; } .page { margin: 0; } }
   /* 12-column grid, like the logo and the website */
   .grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 4mm; }
-  .bar { position: absolute; top: 0; left: 15mm; height: 6mm; background: var(--signal); width: calc((210mm - 30mm) * 10 / 12); } /* the symbol's header bar: 10/12 */
-  .head { margin-top: 2mm; align-items: end; }
+  .head { align-items: center; }
   .logo { grid-column: 1 / span 4; }
   .logo img { height: 9mm; display: block; }
-  .doc-title { grid-column: 7 / span 6; font-stretch: 125%; font-weight: 800; font-size: 30pt; line-height: .9; letter-spacing: -0.03em; text-align: left; }
-  .meta { margin-top: 4mm; border-top: 2px solid var(--ink); padding-top: 3mm; }
+  .doc-title { grid-column: 7 / span 6; font-weight: 650; font-size: 28pt; line-height: 1; letter-spacing: -0.035em; }
+  .meta { margin-top: 4mm; background: var(--sand); border-radius: 4mm; padding: 3mm 4mm; }
   .meta div { grid-column: span 3; }
   .label { color: var(--steel); font-size: 8pt; font-weight: 600; }
   .parties { margin-top: 4mm; }
-  .party { grid-column: span 6; border-top: 2px solid var(--ink); padding-top: 3mm; }
+  .party { grid-column: span 6; padding: 0 1mm; }
   .party p { margin: 1mm 0 0; }
-  .party strong { font-stretch: 112%; font-size: 11pt; }
-  .object { margin-top: 4mm; border-top: 2px solid var(--ink); padding-top: 3mm; }
-  .object p { margin: 1mm 0 0; font-stretch: 112%; font-weight: 700; font-size: 12pt; }
-  h2 { font-stretch: 112%; font-weight: 700; font-size: 11pt; margin: 4mm 0 0; display: flex; align-items: baseline; gap: 3mm; }
-  h2 .tag { background: var(--ink); color: #fff; font-size: 7.5pt; font-weight: 600; padding: .6mm 1.6mm; font-stretch: 100%; }
+  .party strong { font-weight: 650; font-size: 11pt; }
+  .object { margin-top: 4mm; border-top: 1px solid var(--rule); padding-top: 3mm; }
+  .object p { margin: 1mm 0 0; font-weight: 650; font-size: 12pt; letter-spacing: -0.01em; }
+  h2 { font-weight: 650; font-size: 11pt; margin: 4mm 0 0; display: flex; align-items: center; gap: 3mm; }
+  h2 .tag { background: var(--blush); color: var(--signal-dark); font-size: 7.5pt; font-weight: 600; padding: .6mm 2.4mm; border-radius: 99px; }
   table { width: 100%; border-collapse: collapse; margin-top: 2mm; }
-  th { text-align: left; font-size: 8pt; font-weight: 600; color: var(--steel); padding: 1.2mm 0; border-bottom: 2px solid var(--ink); }
+  th { text-align: left; font-size: 8pt; font-weight: 600; color: var(--steel); padding: 1.2mm 0; border-bottom: 1px solid var(--ink); }
   td { padding: 1.5mm 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
   td.desc small { display: block; color: var(--steel); font-size: 8.5pt; margin-top: .6mm; }
   .num { text-align: right; white-space: nowrap; padding-left: 4mm; }
-  .totals { margin-top: 2mm; }
+  .totals { margin-top: 3mm; }
   .totals table { margin: 0; }
-  .totals td { border: 0; padding: 1mm 0; }
-  .totals tr.grand td { border-top: 2px solid var(--ink); padding-top: 1.5mm; font-weight: 800; font-stretch: 112%; font-size: 11pt; }
-  .tot { grid-column: span 6; }
+  .totals td { border: 0; padding: .8mm 0; }
+  .totals tr.grand td { border-top: 1px solid var(--rule); padding-top: 1.5mm; font-weight: 700; font-size: 11pt; }
+  .tot { grid-column: span 6; background: var(--sand); border-radius: 4mm; padding: 2.5mm 4mm; }
   .tot h3 { margin: 0 0 1mm; font-size: 8pt; color: var(--steel); font-weight: 600; }
-  .terms { margin-top: 4mm; border-top: 2px solid var(--ink); padding-top: 3mm; }
+  .terms { margin-top: 4mm; border-top: 1px solid var(--rule); padding-top: 3mm; }
   .terms > div { grid-column: span 6; }
-  .terms ul { margin: 1mm 0 0; padding-left: 4mm; list-style: square; }
+  .terms ul { margin: 1mm 0 0; padding-left: 4mm; list-style: disc; }
   .terms li { margin-top: .3mm; }
   .sign { margin-top: 4mm; }
-  .sign-box { grid-column: 7 / span 6; border: 2px solid var(--ink); padding: 3mm; height: 20mm; display: flex; flex-direction: column; }
-  .sign-box strong { font-stretch: 112%; font-size: 11pt; }
+  .sign-box { grid-column: 7 / span 6; border: 1px solid var(--ink); border-radius: 4mm; padding: 3mm 4mm; height: 19mm; display: flex; flex-direction: column; }
+  .sign-box strong { font-weight: 650; font-size: 11pt; }
   .sign-left { grid-column: 1 / span 6; align-self: end; color: var(--steel); font-size: 8.5pt; }
   .franchise { color: var(--steel); font-size: 8pt; margin: 1.5mm 0 0; }
-  footer { margin-top: auto; padding-top: 2mm; border-top: 2px solid var(--ink); font-size: 7.5pt; color: var(--steel); display: flex; justify-content: space-between; gap: 6mm; }
+  footer { margin-top: auto; padding-top: 2mm; border-top: 1px solid var(--rule); font-size: 7.5pt; color: var(--steel); display: flex; justify-content: space-between; gap: 6mm; }
 </style>
 </head>
 <body>
 <div class="page">
-  <div class="bar" aria-hidden="true"></div>
-
   <div class="grid head">
     <div class="logo"><img src="../logos/fdc-logo-petit-couleur.svg" alt="FDC"></div>
     <div class="doc-title">Devis</div>

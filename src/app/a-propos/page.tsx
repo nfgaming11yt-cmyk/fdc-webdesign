@@ -38,7 +38,7 @@ export default function APropos() {
             </p>
           </div>
           <div
-            className="flex aspect-[4/5] w-full max-w-[420px] items-center justify-center border-2 border-dashed border-ink bg-white lg:col-span-4 lg:col-start-9"
+            className="panel flex aspect-[4/5] w-full max-w-[420px] items-center justify-center bg-sand lg:col-span-4 lg:col-start-9"
             role="img"
             aria-label="Emplacement pour la photo de Filip"
           >
@@ -49,10 +49,10 @@ export default function APropos() {
 
       <section className="container-x pt-24 sm:pt-32" aria-labelledby="valeurs">
         <SectionHead id="valeurs" title="Trois principes, tenus chaque mois." />
-        <ul className="mt-12 grid gap-x-5 gap-y-10 md:grid-cols-3">
+        <ul className="mt-12 grid gap-4 md:grid-cols-3">
           {values.map((v) => (
-            <li key={v.title} className="border-t-2 border-ink pt-5">
-              <h3 className="display text-[44px]">{v.title}</h3>
+            <li key={v.title} className="panel bg-sand p-7">
+              <h3 className="display text-[40px]">{v.title}</h3>
               <p className="mt-4 max-w-[36ch] text-steel">{v.text}</p>
             </li>
           ))}
@@ -65,11 +65,11 @@ export default function APropos() {
           title="Depuis Wavre, en Brabant wallon et à Bruxelles."
           intro="On peut se voir chez vous, ou autour d’un café."
         />
-        <ul className="mt-12 grid grid-cols-2 border-l-2 border-t-2 border-ink sm:grid-cols-3 lg:grid-cols-6">
+        <ul className="mt-12 flex flex-wrap gap-2">
           {towns.map((t) => (
             <li
               key={t}
-              className={`flex min-h-24 items-end border-b-2 border-r-2 border-ink p-4 font-semibold ${t === "Wavre" ? "bg-signal text-white" : "bg-white"}`}
+              className={`rounded-full px-5 py-3 font-semibold ${t === "Wavre" ? "bg-signal text-white" : "bg-white ring-1 ring-rule"}`}
             >
               {t}
             </li>

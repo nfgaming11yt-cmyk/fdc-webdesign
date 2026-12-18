@@ -18,13 +18,13 @@ const timeline = [
 export default function Contact() {
   return (
     <section className="container-x pb-24 pt-10 sm:pb-32 sm:pt-16">
-      <div className="grid gap-12 border-t-2 border-ink pt-6 lg:grid-cols-12">
+      <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h1 className="display text-[clamp(40px,4.8vw,72px)]">Votre maquette, gratuite, en 72 h.</h1>
           <ol className="mt-12">
             {timeline.map((t) => (
-              <li key={t.day} className="grid grid-cols-[5.5rem_1fr] gap-4 border-t-2 border-ink py-4">
-                <span className="title text-[22px] text-signal">{t.day}</span>
+              <li key={t.day} className="grid grid-cols-[5.5rem_1fr] gap-4 border-t border-rule py-4">
+                <span className="title text-[20px] text-signal-dark">{t.day}</span>
                 <span className="text-steel">{t.text}</span>
               </li>
             ))}
@@ -47,7 +47,7 @@ export default function Contact() {
           </dl>
         </div>
 
-        <div className="on-ink bg-ink p-6 text-white sm:p-10 lg:col-span-7">
+        <div className="on-ink panel bg-ink p-6 text-white sm:p-10 lg:col-span-7">
           <h2 className="title text-[24px]">Demande de maquette</h2>
           <div className="mt-8">
             <ContactForm />

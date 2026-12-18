@@ -42,7 +42,8 @@ export default function ContactForm() {
   if (status === "done") {
     return (
       <div className="stamp flex min-h-[480px] flex-col items-start justify-center" role="status">
-        <span className="h-12 w-12 bg-signal" aria-hidden="true" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/fdc-symbole-couleur.svg" alt="" width={48} height={48} />
         <p className="display mt-8 text-[clamp(40px,5vw,72px)]">Demande envoyée. On s’y met.</p>
         <p className="mt-5 max-w-sm text-on-ink">Vous recevez votre maquette par e-mail dans les 72 h.</p>
       </div>
@@ -50,7 +51,7 @@ export default function ContactForm() {
   }
 
   const input =
-    "mt-2 block w-full min-h-[52px] border-0 border-b-2 border-white/60 bg-white/[0.06] px-4 text-[16px] text-white placeholder:text-on-ink focus:border-white focus:bg-white/[0.12]";
+    "mt-2 block w-full min-h-[52px] rounded-[14px] border border-white/15 bg-white/[0.06] px-4 text-[16px] text-white placeholder:text-on-ink focus:border-white/60 focus:bg-white/[0.1]";
 
   return (
     <form onSubmit={onSubmit} className="space-y-6">
@@ -64,8 +65,8 @@ export default function ContactForm() {
               type="button"
               aria-pressed={sector === s}
               onClick={() => setSector(sector === s ? null : s)}
-              className={`min-h-11 border-2 px-4 text-[15px] font-medium ${
-                sector === s ? "border-signal bg-signal text-white" : "border-white/40 text-on-ink hover:border-white hover:text-white"
+              className={`min-h-11 rounded-full border px-4 text-[15px] font-medium transition-colors ${
+                sector === s ? "border-white bg-white text-ink" : "border-white/25 text-on-ink hover:border-white/60 hover:text-white"
               }`}
             >
               {s}
@@ -99,7 +100,7 @@ export default function ContactForm() {
         {status === "sending" ? "Envoi en cours…" : "Demander ma maquette"}
       </button>
       {status === "error" && (
-        <p role="alert" className="border-l-4 border-signal bg-white/[0.06] p-3 text-[15px] text-white">
+        <p role="alert" className="rounded-[14px] bg-white/[0.08] p-3 text-[15px] text-white">
           La demande n’est pas partie. Vérifiez votre connexion et réessayez, ou écrivez directement à {site.email}.
         </p>
       )}

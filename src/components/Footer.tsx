@@ -4,10 +4,10 @@ import Logo from "./Logo";
 
 export default function Footer() {
   return (
-    <footer className="on-ink bg-ink text-white">
-      <div className="container-x py-20 sm:py-28">
+    <footer className="container-x pb-5 sm:pb-8">
+      <div className="on-ink panel bg-ink px-6 py-16 text-white sm:px-12 sm:py-20">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <h2 className="display text-[clamp(44px,7vw,104px)] lg:col-span-8">Parlons de votre site.</h2>
+          <h2 className="display text-[clamp(40px,5.6vw,80px)] lg:col-span-8">Parlons de votre site.</h2>
           <div className="lg:col-span-4 lg:justify-self-end">
             <Link href="/contact/" className="btn btn-signal">
               Demander ma maquette
@@ -15,7 +15,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-20 grid gap-10 border-t-2 border-white pt-10 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="mt-16 grid gap-10 border-t border-white/15 pt-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Logo variant="grand" colorway="negatif" height={86} />
           </div>

@@ -1,15 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Figtree } from "next/font/google";
 import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 import { site } from "@/content/site";
 import "./globals.css";
 
-// One family, two widths: expanded for display, normal for reading.
-const archivo = Archivo({
+// One family: Figtree, a soft geometric sans (variable weight).
+const figtree = Figtree({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  variable: "--font-figtree",
   display: "swap",
 });
 
@@ -32,16 +31,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F4F4F2",
+  themeColor: "#FAF9F7",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr-BE" className={archivo.variable}>
+    <html lang="fr-BE" className={figtree.variable}>
       <body className="min-h-screen overflow-x-hidden">
         <a
           href="#contenu"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-3 focus:text-white"
         >
           Aller au contenu
         </a>

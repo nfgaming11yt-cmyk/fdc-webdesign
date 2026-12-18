@@ -1,8 +1,9 @@
 """Build the FDC logo SVGs.
 
 Usage:  pip install fonttools && python3 brand/_src/build_logos.py
-The wordmark is Archivo (SIL OFL) converted to outlines, so the SVGs need no font.
-The symbol is drawn on a 12-unit grid: the same 12 columns as the website.
+The wordmark is Figtree (SIL OFL) converted to outlines, so the SVGs need no font.
+The symbol is drawn on a 12-unit grid (the same 12 columns as the website), with soft corners:
+the square is rounded at 3 units, the three inner shapes at 1 unit.
 """
 import os
 import urllib.request
@@ -13,18 +14,18 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "logos")
-FONT = os.path.join(HERE, "Archivo.ttf")
-FONT_URL = "https://raw.githubusercontent.com/google/fonts/main/ofl/archivo/Archivo%5Bwdth,wght%5D.ttf"
+FONT = os.path.join(HERE, "Figtree.ttf")
+FONT_URL = "https://raw.githubusercontent.com/google/fonts/main/ofl/figtree/Figtree%5Bwght%5D.ttf"
 
-ROUGE, NOIR, BLANC = "#C1121C", "#0A0A0A", "#FFFFFF"
+ROUGE, NOIR, BLANC = "#D2352B", "#1D1D1F", "#FFFFFF"
 
 if not os.path.exists(FONT):
     urllib.request.urlretrieve(FONT_URL, FONT)
 
 
-def instance(wdth, wght):
+def instance(wght):
     f = TTFont(FONT)
-    return instantiateVariableFont(f, {"wdth": wdth, "wght": wght})
+    return instantiateVariableFont(f, {"wght": wght})
 
 
 def text_path(font, text, cap_height, x0, baseline, tracking=0.0):
@@ -62,15 +63,23 @@ def ink_bounds(font, text, cap_height, tracking):
 
 
 # ---- symbol: 12 x 12 grid, unit u ------------------------------------------
+def rrect(x, y, w, h, r):
+    """Rounded rectangle as a closed path."""
+    f = lambda v: f"{v:.3f}".rstrip("0").rstrip(".")
+    return (
+        f"M{f(x + r)},{f(y)}h{f(w - 2 * r)}a{f(r)},{f(r)} 0 0 1 {f(r)},{f(r)}"
+        f"v{f(h - 2 * r)}a{f(r)},{f(r)} 0 0 1 {f(-r)},{f(r)}"
+        f"h{f(-(w - 2 * r))}a{f(r)},{f(r)} 0 0 1 {f(-r)},{f(-r)}"
+        f"v{f(-(h - 2 * r))}a{f(r)},{f(r)} 0 0 1 {f(r)},{f(-r)}z"
+    )
+
+
 def symbol_path(size, x=0.0, y=0.0):
     u = size / 12
-    outer = f"M{x},{y}h{size}v{size}h{-size}z"
+    outer = rrect(x, y, size, size, 3 * u)
     # header bar, column, content block (a page layout that reads as an F)
     rects = [(2, 2, 8, 2), (2, 5, 2, 5), (5, 5, 3, 2)]
-    holes = "".join(
-        f"M{x + cx * u:.3f},{y + cy * u:.3f}v{h * u:.3f}h{w * u:.3f}v{-h * u:.3f}z"
-        for cx, cy, w, h in rects
-    )
+    holes = "".join(rrect(x + cx * u, y + cy * u, w * u, h * u, 1 * u) for cx, cy, w, h in rects)
     return outer + holes
 
 
@@ -89,12 +98,12 @@ COLORWAYS = {
     "blanc": (BLANC, BLANC),
 }
 
-heavy = instance(112, 800)    # wordmark: wide, extra bold
-medium = instance(100, 500)   # descriptor
+heavy = instance(700)    # wordmark: bold, round
+medium = instance(500)   # descriptor
 
 M = 120.0          # symbol size
-GAP = M / 12      # one grid unit between the symbol (the F) and "DC"
-TRACK = -0.02      # tight Swiss tracking, as a fraction of cap height
+GAP = M / 12 * 1.5  # one and a half grid units between the symbol (the F) and "DC"
+TRACK = -0.01      # slightly tight tracking, as a fraction of cap height
 
 
 def build():
@@ -127,13 +136,13 @@ def build():
             svg(w, h,
                 f'<path fill="{c_sym}" fill-rule="evenodd" d="{symbol_path(M)}"/>'
                 f'<path fill="{c_word}" d="{d}"/>'
-                f'<rect fill="{c_word}" x="0" y="{rule_y:.2f}" width="{w:.2f}" height="{u / 4:.2f}"/>'
+                f'<rect fill="{c_word}" x="0" y="{rule_y:.2f}" width="{w:.2f}" height="{u / 5:.2f}" rx="{u / 10:.2f}" opacity=".25"/>'
                 f'<path fill="{c_word}" d="{dd}"/>', "FDC, studio web à Wavre")
         )
 
     # favicon: symbol only, red
     open(os.path.join(HERE, "..", "..", "public", "favicon.svg"), "w").write(
-        svg(M, M, f'<rect width="{M}" height="{M}" fill="{BLANC}"/><path fill="{ROUGE}" fill-rule="evenodd" d="{symbol_path(M)}"/>', "FDC")
+        svg(M, M, f'<path fill="{ROUGE}" fill-rule="evenodd" d="{symbol_path(M)}"/>', "FDC")
     )
 
 

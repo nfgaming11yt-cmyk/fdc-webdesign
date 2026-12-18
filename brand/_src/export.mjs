@@ -15,7 +15,7 @@ const png = join(logos, "png");
 mkdirSync(png, { recursive: true });
 
 // Inline the font: a page built with setContent cannot load file:// URLs.
-const font = `data:font/ttf;base64,${readFileSync(join(here, "Archivo.ttf")).toString("base64")}`;
+const font = `data:font/ttf;base64,${readFileSync(join(here, "Figtree.ttf")).toString("base64")}`;
 const browser = await chromium.launch();
 const page = await browser.newPage();
 
@@ -32,16 +32,16 @@ for (const f of readdirSync(logos).filter((f) => f.endsWith(".svg"))) {
 // The e-mail layout and signature load this one from the live site
 copyFileSync(join(png, "fdc-logo-petit-couleur-400.png"), join(root, "public", "brand", "fdc-logo-petit-couleur.png"));
 
-// 2. Open Graph image, 1200 x 630: the home hero in miniature
+// 2. Open Graph image, 1200 x 630: the home hero in miniature (soft panels)
 await page.setViewportSize({ width: 1200, height: 630 });
 const logo = readFileSync(join(logos, "fdc-logo-petit-couleur.svg"), "utf8").replace("<svg ", '<svg height="44" ');
 await page.setContent(`<html><head><style>
-@font-face{font-family:A;src:url(${font});font-stretch:62% 125%;font-weight:100 900}
-body{margin:0;width:1200px;height:630px;background:#F4F4F2;font-family:A;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto 1fr auto;gap:20px;padding:48px 56px;box-sizing:border-box}
-.bar{grid-column:1/span 10;background:#C1121C;color:#fff;padding:96px 36px 30px;font-stretch:125%;font-weight:800;font-size:92px;line-height:.95;letter-spacing:-.03em}
-.col{grid-column:1/span 3;background:#0A0A0A}
-.blk{grid-column:4/span 4;background:#C1121C;color:#fff;font-stretch:112%;font-weight:700;font-size:30px;line-height:1.1;padding:24px;align-self:start}
-.txt{grid-column:8/span 5;align-self:end;font-size:24px;color:#0A0A0A}
+@font-face{font-family:F;src:url(${font});font-weight:300 900}
+body{margin:0;width:1200px;height:630px;background:#FAF9F7;font-family:F;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto 1fr;gap:16px;padding:40px 48px;box-sizing:border-box}
+.bar{grid-column:1/span 10;background:#FCE9E6;color:#1D1D1F;border-radius:28px;padding:110px 40px 36px;font-weight:650;font-size:96px;line-height:1;letter-spacing:-.035em}
+.col{grid-column:1/span 3;background:#1D1D1F;border-radius:28px}
+.blk{grid-column:4/span 4;background:#D2352B;color:#fff;border-radius:28px;font-weight:600;font-size:30px;line-height:1.15;padding:26px;align-self:start}
+.txt{grid-column:8/span 5;align-self:end;font-size:24px;color:#1D1D1F;padding-left:12px}
 .txt svg{display:block;margin-bottom:14px}
 </style></head><body>
 <div class="bar">Des sites web carrés.</div>

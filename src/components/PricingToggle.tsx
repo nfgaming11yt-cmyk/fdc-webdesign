@@ -14,14 +14,14 @@ export default function PricingToggle() {
   return (
     <div>
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-        <div role="group" aria-label="Type de formule" className="inline-flex w-fit border-2 border-ink">
+        <div role="group" aria-label="Type de formule" className="inline-flex w-fit gap-1 rounded-full bg-sand p-1">
           {options.map((o) => (
             <button
               key={o.id}
               type="button"
               aria-pressed={mode === o.id}
               onClick={() => setMode(o.id)}
-              className={`min-h-12 px-5 text-[15px] font-semibold ${mode === o.id ? "bg-ink text-white" : "hover:bg-white"}`}
+              className={`min-h-11 rounded-full px-5 text-[15px] font-semibold transition-colors ${mode === o.id ? "bg-white text-ink shadow-[0_1px_3px_rgba(29,29,31,0.12)]" : "text-steel hover:text-ink"}`}
             >
               {o.label}
             </button>

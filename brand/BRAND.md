@@ -1,6 +1,6 @@
 # FDC — Brand guidelines
 
-Version 1, December 2026. Replaces the "FDC Webdesign / Orbite" identity.
+Version 2 ("Carré doux"), December 2026. Replaces the "FDC Webdesign / Orbite" identity and the first, hard-edged Swiss version of this brand.
 Visual reference: open `brand/index.html` in a browser (logos, colours, type, grid on one page).
 
 ---
@@ -25,9 +25,9 @@ In Belgian French, *c’est carré* means: done properly, on time, no loose ends
 
 The identity takes the word literally:
 
-- **The symbol is a square.** Inside it, three white shapes: a full-width bar, a column and a block. It is the wireframe of a web page, and together the shapes read as an **F**. It is also a nod to the *F-pattern*, the way people actually scan a web page: across the top, across again, then down the left.
-- **The symbol is drawn on a 12-unit grid**, the same 12 columns as the website. Margins are 2 units, gutters 1 unit.
-- **The website's home hero is the symbol at page scale**: a red header bar with the headline, a black column, a red block with the offer, and empty space for the explanation.
+- **The symbol is a square with soft corners**: rigorous on the inside, friendly on the outside (*carré, sans la raideur*). Inside it, three white shapes: a full-width bar, a column and a block. It is the wireframe of a web page, and together the shapes read as an **F**. It is also a nod to the *F-pattern*, the way people actually scan a web page: across the top, across again, then down the left.
+- **The symbol is drawn on a 12-unit grid**, the same 12 columns as the website. Margins are 2 units, gutters 1 unit. Corners: 3 units on the square, 1 unit on the inner shapes (so the bar and column end in round caps).
+- **The website's home hero is the symbol at page scale**, in rounded panels: a pale-pink bar with the headline, an ink column, a red block with the offer, and open space for the explanation.
 
 What *carré* means in practice (use these as a checklist for every piece we publish):
 
@@ -69,9 +69,9 @@ In both lockups the red square **is** the F: the wordmark is the symbol followed
 
 | File suffix | Symbol | Letters | On |
 |---|---|---|---|
-| `-couleur` | Rouge | Noir | Paper or white (default) |
-| `-negatif` | Rouge | Blanc | Noir |
-| `-noir` | Noir | Noir | Light backgrounds when colour is not available (fax, stamp, engraving) |
+| `-couleur` | Rouge tomate | Encre | Lait, white, Sable, Rose pâle (default) |
+| `-negatif` | Rouge tomate | Blanc | Encre |
+| `-noir` | Encre | Encre | Light backgrounds when colour is not available (fax, stamp, engraving) |
 | `-blanc` | Blanc | Blanc | Rouge or photos |
 
 The F is cut out of the square (transparent), so the background always shows through it.
@@ -83,76 +83,79 @@ The F is cut out of the square (transparent), so the background always shows thr
 
 ### Don’t
 
-- Don’t round the square’s corners, add shadows, outlines or gradients.
-- Don’t recolour the symbol in anything other than Rouge, Noir or Blanc.
+- Don’t change the corner radii, add shadows, outlines or gradients.
+- Don’t recolour the symbol in anything other than Rouge tomate, Encre or Blanc.
 - Don’t retype "DC" in another font, or change the spacing.
-- Don’t put the colour logo on a red or a busy photo: use `-blanc` on red, `-negatif` on black.
+- Don’t put the colour logo on red or a busy photo: use `-blanc` on red, `-negatif` on Encre.
 - Don’t stretch, rotate or rearrange the three shapes.
 
 ---
 
 ## 5. Colour
 
-Named after RAL references, the colour system the trades we work for already use (painters, joiners, sign makers). Hex values are the screen versions.
+One warm red carries the brand; soft tints do the large surfaces, so pages feel calm rather than loud. Hex values are the screen versions.
 
 | Name | Ref. | HEX | RGB | CMYK (approx.) | Use |
 |---|---|---|---|---|---|
-| **Rouge signal** | RAL 3020 | `#C1121C` | 193 18 28 | 0 91 85 24 | Symbol, primary buttons, one block per screen. White text on it passes AA (6.2:1). |
-| Rouge foncé | — | `#9A0E16` | 154 14 22 | 0 91 86 40 | Hover/pressed state only |
-| **Noir** | RAL 9005 | `#0A0A0A` | 10 10 10 | 60 40 40 100 (rich black) | Text, dark sections, rules |
-| **Blanc signal** | RAL 9016 | `#F4F4F2` | 244 244 242 | 0 0 1 4 | Page background |
-| Blanc | — | `#FFFFFF` | 255 255 255 | — | Cards, form fields, tables |
-| Acier | — | `#5A5A58` | 90 90 88 | 0 0 2 65 | Secondary text on light (6.4:1) |
-| Trait | ≈ RAL 7035 | `#D6D6D2` | 214 214 210 | 0 0 2 16 | Thin dividers inside tables only |
-| Texte sur noir | — | `#BDBDB8` | 189 189 184 | — | Secondary text on Noir |
+| **Rouge tomate** | ≈ RAL 3028 | `#D2352B` | 210 53 43 | 0 85 85 10 | Symbol, primary buttons, one red block per screen. White text on it: 4.9:1 (AA). |
+| Rouge profond | — | `#B02A21` | 176 42 33 | 0 85 85 28 | Hover, small red text on light (prices, labels) |
+| **Encre** | — | `#1D1D1F` | 29 29 31 | 60 40 40 95 | Text, dark panels (column, plan Pro, form, footer) |
+| **Rose pâle** | — | `#FCE9E6` | 252 233 230 | 0 8 8 0 | Large soft panels (hero bar), badges, highlighted table column |
+| **Sable** | — | `#F1EFEA` | 241 239 234 | 0 1 3 5 | Neutral panels: steps, values, totals, nav pills |
+| Lait | — | `#FAF9F7` | 250 249 247 | 0 0 1 2 | Page background |
+| Blanc | — | `#FFFFFF` | 255 255 255 | — | Cards, fields, tables |
+| Gris doux | — | `#5F5E5B` | 95 94 91 | 0 1 4 63 | Secondary text (≥ 5.5:1 on Lait, Sable, Rose pâle) |
+| Trait | — | `#E7E4DF` | 231 228 223 | 0 1 3 9 | Hairline card outlines, table dividers |
+| Texte sur encre | — | `#C9C7C3` | 201 199 195 | — | Secondary text on Encre |
 
-**Proportions.** Roughly 60 % Blanc signal, 30 % Noir, 10 % Rouge. Red is a signal: if everything is red, nothing is. One red block or one red button per screen view.
+**Proportions.** Roughly 50 % Lait, 25 % Sable and Rose pâle, 15 % Encre, 10 % Rouge tomate. Red is still a signal: one red block or one red button per screen view.
 
-Rules: red text only at 15 px bold or larger; never red on black for text (3.2:1, fails); no tints, no gradients.
+Rules: red text only in Rouge profond and at 15 px semibold or larger; never red text on Encre; no gradients; Rose pâle never sits behind red text.
 
 ---
 
 ## 6. Typography
 
-One family: **Archivo** (Google Fonts, SIL Open Font License, free for commercial use). It is a grotesque with a width axis, so the brand uses **two widths of the same face** instead of two typefaces.
+One family: **Figtree** (Google Fonts, SIL Open Font License, free for commercial use). A geometric sans with soft, open curves: modern and friendly without being childish. Hierarchy comes from size and weight, not from a second typeface.
 
 | Role | Setting | Size (web) |
 |---|---|---|
-| Display (H1, big numbers) | Archivo **Expanded 125 %**, ExtraBold 800, tracking −3 %, line-height 0.96 | 52–136 px fluid |
-| Title (H2/H3, card titles) | Archivo 112 % width, Bold 700, tracking −1.5 %, line-height 1.1 | 20–36 px |
-| Body | Archivo 100 %, Regular 400, line-height 1.55 | 17–19 px |
-| Small / meta | Archivo 100 %, Regular or SemiBold 600 | 14–15 px |
+| Display (H1, big numbers) | Figtree 650, tracking −3.5 %, line-height 1.02 | 50–124 px fluid |
+| Title (H2/H3, card titles) | Figtree 600, tracking −1.5 %, line-height 1.2 | 20–36 px |
+| Body | Figtree 400, line-height 1.6 | 17–19 px |
+| Small / meta | Figtree 400 or 600 | 14–15 px |
 
-- Sentence case everywhere, including buttons and labels. No all-caps labels, no letter-spaced eyebrows.
+- Sentence case everywhere, including buttons and labels. No all-caps labels, no letter-spaced eyebrows, no monospace.
 - Numbers are tabular (`font-variant-numeric: tabular-nums`) so prices and dates line up.
 - Line length 45–75 characters for body text.
-- Office documents (Word, Google Docs) without Archivo installed: use **Arial** as fallback; install Archivo from Google Fonts to match.
+- Office documents (Word, Google Docs) without Figtree installed: use **Arial** as fallback; install Figtree from Google Fonts to match. E-mails fall back to Arial.
 
 ---
 
 ## 7. Grid and layout
 
-- **12 columns**, gutter 20 px (desktop) / 12 px (mobile), max width 1360 px, side margins 32 px / 20 px.
+- **12 columns**, gutter 16 px, max width 1280 px, side margins 32 px / 20 px.
 - **Flush left, ragged right.** No centred text blocks except a single button in a narrow column.
-- **Square corners, always.** Buttons, cards, fields, images, badges.
-- **Rules carry the structure**: a 2 px Noir rule sits above every section title; content blocks start under a 2 px rule. Thin 1 px Trait lines only inside tables.
-- Section title on 8 columns, optional intro on the remaining 4.
-- **Numbering only for real sequences** (the 4 steps of the method, the J+0 / J+3 / J+17 timeline). Never number things that are not in order.
-- Buttons: rectangles, min. 44 px tall (52 px for main calls to action). Primary = Rouge with white text; secondary = 2 px Noir outline.
-- Focus state: 3 px solid outline (Noir, or white on dark), offset 3 px.
+- **Soft corners, one scale:** panels 28 px, cards and FAQ items 20 px, fields 14 px, buttons, badges, tags and toggles fully round (pills).
+- **Surfaces, not lines.** Group content in Sable or Rose pâle panels, or white cards with a 1 px Trait outline. No heavy rules; hairlines only inside tables and forms.
+- Section title on 8 columns, optional intro on the remaining 4, bottom-aligned.
+- **Numbering only for real sequences** (the 4 steps of the method, the J+0 / J+3 / J+17 timeline), shown in small round white badges.
+- Buttons: pills, min. 44 px tall (52 px for main calls to action). Primary = Rouge tomate with white text; secondary = 1.5 px outline at 22 % Encre, solid on hover.
+- Focus state: 2 px solid outline (Encre, or white on dark), offset 3 px, following the element's radius.
+- Shadows: none, except the 1 px lift on the active segment of a toggle.
 
 ### Motion
 
-One orchestrated moment only: the home hero assembles like the symbol (bar grows from the left, column drops, block slides in, then the text appears). Everything else is still, apart from feedback on what the user does (pricing toggle, form sent). All motion is disabled under `prefers-reduced-motion`.
+One orchestrated moment only: the home hero's three panels settle in one after the other (a short rise and fade), then the text appears. Everything else is still, apart from feedback on what the user does (pricing toggle, form sent). All motion is disabled under `prefers-reduced-motion`.
 
 ---
 
 ## 8. Imagery
 
-- **Screens, not stock.** Show sites in plain square frames (a 2 px black border and a one-line address bar).
-- Photos, when there are some: real people and real places in Brabant wallon (Filip, client premises, actual job sites), shot in daylight, unfiltered. Black-and-white is fine; never tinted red.
+- **Screens, not stock.** Show sites in simple rounded browser frames (three grey dots and an address pill).
+- Photos, when there are some: real people and real places in Brabant wallon (Filip, client premises, actual job sites), shot in daylight, unfiltered. Black-and-white is fine; never tinted red or pink.
 - Never: handshakes, laptops on beaches, smiling call-centre models, 3D illustrations, generated images presented as real.
-- Icons: avoid. When unavoidable, solid squares and bars from the symbol's vocabulary (the comparison table uses a red square for "included").
+- Icons: avoid. When unavoidable, dots and pills from the symbol's vocabulary (the comparison table uses a red dot for "included").
 
 ---
 
